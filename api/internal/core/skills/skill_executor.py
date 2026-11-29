@@ -16,7 +16,7 @@ from typing import Any
 
 import requests
 
-from internal.core.agent.backends.baidu_cfc_sandbox_backend import BaiduCfcSandboxBackend
+from internal.core.agent.backends import create_sandbox_backend, is_sandbox_configured
 from internal.exception import FailException
 
 logger = logging.getLogger(__name__)
@@ -222,7 +222,7 @@ class SkillSandboxExecutor:
 
     @property
     def is_configured(self) -> bool:
-        return bool(_normalize_payload_text(os.getenv("E2B_API_KEY")) and _normalize_payload_text(os.getenv("E2B_DOMAIN")))
+        return is_sandbox_configured()
 
     def execute_skill(self, payload: dict[str, Any]) -> Any:
         if not self.is_configured:
@@ -256,7 +256,7 @@ class SkillSandboxExecutor:
         files_to_upload.append((f"{workspace_dir}/_skill_input.json", _coerce_json_text(input_payload).encode("utf-8")))
 
         try:
-            with BaiduCfcSandboxBackend(timeout=self.timeout_seconds, sandbox_timeout=self.sandbox_timeout) as backend:
+            with create_sandbox_backend(timeout=self.timeout_seconds, sandbox_timeout=self.sandbox_timeout) as backend:
                 quoted_workspace_dir = shlex.quote(workspace_dir)
                 backend.execute(f"mkdir -p {quoted_workspace_dir}")
                 upload_results = backend.upload_files(files_to_upload)

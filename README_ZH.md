@@ -228,6 +228,8 @@ npm run test:unit -- --run
 
 Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢复。事件生命周期和持久化行为请参阅[Trace 文档](docs/trace.zh-CN.md)。
 
+沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://boxd.sh?ref=openagent) 虚拟机，详见[沙箱文档](docs/sandbox.zh-CN.md)。
+
 ### 3. 可视化工作流编辑器
 
 <img width="2560" height="1599" alt="OpenAgent Workflow Editor" src="https://github.com/user-attachments/assets/23b510e2-1232-4f52-9262-812a7523ae21" />

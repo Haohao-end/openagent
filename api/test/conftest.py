@@ -24,6 +24,25 @@ def _disable_external_tracing(monkeypatch):
     yield
 
 
+_SANDBOX_PROVIDER_ENV = (
+    "SANDBOX_PROVIDER",
+    "BOXD_API_KEY",
+    "BOXD_ORG",
+    "BOXD_REGION",
+    "BOXD_SANDBOX_SNAPSHOT",
+    "BOXD_SANDBOX_NAME_PREFIX",
+)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_sandbox_provider_env(request, monkeypatch):
+    """单测不读取本地 .env 中的沙箱选择与 boxd 凭证，避免误连真实云端沙箱；集成测试除外。"""
+    if request.node.get_closest_marker("integration") is None:
+        for name in _SANDBOX_PROVIDER_ENV:
+            monkeypatch.delenv(name, raising=False)
+    yield
+
+
 def _build_fake_getaddrinfo_result(ip: str, port: int | None):
     family = socket.AF_INET6 if ":" in ip else socket.AF_INET
     if family == socket.AF_INET6:

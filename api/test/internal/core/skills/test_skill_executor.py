@@ -152,7 +152,7 @@ def test_skill_sandbox_executor_should_log_remote_success(monkeypatch, caplog):
         def upload_files(self, files):
             return [_FakeUploadResponse(path) for path, _content in files]
 
-    monkeypatch.setattr("internal.core.skills.skill_executor.BaiduCfcSandboxBackend", _FakeBackend)
+    monkeypatch.setattr("internal.core.skills.skill_executor.create_sandbox_backend", _FakeBackend)
 
     executor = SkillSandboxExecutor()
     with caplog.at_level(logging.INFO):
