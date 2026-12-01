@@ -1624,48 +1624,141 @@ class DeepThinkingAgent(FunctionCallAgent):
                 )
                 return {"messages": []}
 
-            if cancel_event is not None and cancel_event.is_set():
-                close_method = getattr(backend, "close", None)
-                if callable(close_method):
-                    try:
-                        close_method()
-                    except Exception:
-                        logger.debug("关闭已取消的深度执行 backend 时发生异常", exc_info=True)
-                raise AgentStreamCancelled()
+            # backend 创建成功后，任何退出路径（成功/异常/取消/BaseException）都在此 finally
+            # 统一释放沙箱，避免零散重复的 close 遗漏某条路径。
+            try:
+                if cancel_event is not None and cancel_event.is_set():
+                    raise AgentStreamCancelled()
 
-            deep_answer = ""
-            artifacts: list[dict[str, Any]] = []
-            structured_document_mode = self._should_use_structured_document_pipeline(query, route_decision)
-            skip_regular_deep_invoke = False
-            if structured_document_mode:
-                try:
-                    deep_answer, artifacts = self._generate_structured_document_artifact(
-                        backend=backend,
-                        artifact_root=artifact_root,
-                        query=query,
-                        route_decision=route_decision,
-                        timeline=timeline,
-                        task_id=task_id,
-                    )
-                except Exception as e:
+                deep_answer = ""
+                artifacts: list[dict[str, Any]] = []
+                structured_document_mode = self._should_use_structured_document_pipeline(query, route_decision)
+                skip_regular_deep_invoke = False
+                if structured_document_mode:
                     try:
+                        deep_answer, artifacts = self._generate_structured_document_artifact(
+                            backend=backend,
+                            artifact_root=artifact_root,
+                            query=query,
+                            route_decision=route_decision,
+                            timeline=timeline,
+                            task_id=task_id,
+                        )
+                    except Exception as e:
                         raise_if_cancelled()
-                    except AgentStreamCancelled:
-                        self._close_backend_quietly(backend)
+                        if self._is_recoverable_model_request_error(e):
+                            logger.warning("结构化文档流水线请求被模型提供方拒绝，切换到纯文本兜底: %s", e)
+                            timeline.publish_step(
+                                step_id=uuid.uuid4(),
+                                step_type="reflection",
+                                status="warning",
+                                title="结构化文档请求被拒，切换纯文本兜底",
+                                detail="结构化文档请求返回 bad request，已切换到无工具的纯文本生成模式",
+                                technical_detail=f"{type(e).__name__}: {e}",
+                                tool="model_fallback",
+                                tool_input={
+                                    "timeline": {
+                                        "phase": "structured_document_model_request_fallback",
+                                        "preview": "bad request -> plain text fallback",
+                                        "preview_kind": "summary",
+                                        "result_preview": "",
+                                        "result_kind": "text",
+                                        "error_kind": "model_request_bad_request",
+                                        "recovered": False,
+                                        "recoverable": True,
+                                        "output_empty": True,
+                                    }
+                                },
+                            )
+                            deep_answer = self._invoke_plain_text_fallback(query)
+                            if used_sandbox and route_decision.need_artifact_output and deep_answer:
+                                if self._recover_missing_artifact_from_deep_answer(
+                                    backend=backend,
+                                    artifact_root=artifact_root,
+                                    query=query,
+                                    deep_answer=deep_answer,
+                                    timeline=timeline,
+                                    allow_default_filename=True,
+                                ):
+                                    artifacts = self._collect_artifacts(
+                                        backend=backend,
+                                        artifact_root=artifact_root,
+                                        timeline=timeline,
+                                    )
+                            if not deep_answer:
+                                logger.error("纯文本兜底未能生成有效内容")
+                                self.agent_queue_manager.publish_failure(
+                                    task_id,
+                                    e,
+                                    context="深度执行过程中出现错误",
+                                )
+                                raise
+                            structured_document_mode = False
+                            skip_regular_deep_invoke = True
+                        else:
+                            logger.warning("结构化文档流水线失败，回退到常规深度执行: %s", e)
+                            timeline.publish_step(
+                                step_id=uuid.uuid4(),
+                                step_type="reflection",
+                                status="warning",
+                                title="结构化文档流水线失败",
+                                detail="已回退到常规深度执行流程",
+                                technical_detail=f"{type(e).__name__}: {e}",
+                                tool="structured_document_pipeline",
+                            )
+                            structured_document_mode = False
+
+                try:
+                    if not structured_document_mode and not skip_regular_deep_invoke:
+                        raise_if_cancelled()
+                        result = deep_agent.invoke({
+                            "messages": [HumanMessage(content=query)],
+                        })
+                        raise_if_cancelled()
+                        messages = result.get("messages", [])
+                        if messages:
+                            last = messages[-1]
+                            deep_answer = self._extract_llm_text(last)
+
+                        if used_sandbox:
+                            artifacts = self._collect_artifacts(
+                                backend=backend,
+                                artifact_root=artifact_root,
+                                timeline=timeline,
+                            )
+                            if not artifacts and route_decision.need_artifact_output:
+                                if self._recover_missing_artifact_from_deep_answer(
+                                    backend=backend,
+                                    artifact_root=artifact_root,
+                                    query=query,
+                                    deep_answer=deep_answer,
+                                    timeline=timeline,
+                                    allow_default_filename=True,
+                                ):
+                                    artifacts = self._collect_artifacts(
+                                        backend=backend,
+                                        artifact_root=artifact_root,
+                                        timeline=timeline,
+                                    )
+                except AgentStreamCancelled:
+                    raise
+                except Exception as e:
+                    raise_if_cancelled()
+                    if structured_document_mode:
                         raise
                     if self._is_recoverable_model_request_error(e):
-                        logger.warning("结构化文档流水线请求被模型提供方拒绝，切换到纯文本兜底: %s", e)
+                        logger.warning("deepagents 请求被模型提供方拒绝，切换到纯文本兜底: %s", e)
                         timeline.publish_step(
                             step_id=uuid.uuid4(),
                             step_type="reflection",
                             status="warning",
-                            title="结构化文档请求被拒，切换纯文本兜底",
-                            detail="结构化文档请求返回 bad request，已切换到无工具的纯文本生成模式",
+                            title="模型请求被拒，切换纯文本兜底",
+                            detail="当前模型请求返回 bad request，已切换到无工具的纯文本生成模式",
                             technical_detail=f"{type(e).__name__}: {e}",
                             tool="model_fallback",
                             tool_input={
                                 "timeline": {
-                                    "phase": "structured_document_model_request_fallback",
+                                    "phase": "model_request_fallback",
                                     "preview": "bad request -> plain text fallback",
                                     "preview_kind": "summary",
                                     "result_preview": "",
@@ -1699,123 +1792,17 @@ class DeepThinkingAgent(FunctionCallAgent):
                                 e,
                                 context="深度执行过程中出现错误",
                             )
-                            self._close_backend_quietly(backend)
                             raise
-                        structured_document_mode = False
-                        skip_regular_deep_invoke = True
                     else:
-                        logger.warning("结构化文档流水线失败，回退到常规深度执行: %s", e)
-                        timeline.publish_step(
-                            step_id=uuid.uuid4(),
-                            step_type="reflection",
-                            status="warning",
-                            title="结构化文档流水线失败",
-                            detail="已回退到常规深度执行流程",
-                            technical_detail=f"{type(e).__name__}: {e}",
-                            tool="structured_document_pipeline",
-                        )
-                        structured_document_mode = False
-
-            try:
-                if not structured_document_mode and not skip_regular_deep_invoke:
-                    raise_if_cancelled()
-                    result = deep_agent.invoke({
-                        "messages": [HumanMessage(content=query)],
-                    })
-                    raise_if_cancelled()
-                    messages = result.get("messages", [])
-                    if messages:
-                        last = messages[-1]
-                        deep_answer = self._extract_llm_text(last)
-
-                    if used_sandbox:
-                        artifacts = self._collect_artifacts(
-                            backend=backend,
-                            artifact_root=artifact_root,
-                            timeline=timeline,
-                        )
-                        if not artifacts and route_decision.need_artifact_output:
-                            if self._recover_missing_artifact_from_deep_answer(
-                                backend=backend,
-                                artifact_root=artifact_root,
-                                query=query,
-                                deep_answer=deep_answer,
-                                timeline=timeline,
-                                allow_default_filename=True,
-                            ):
-                                artifacts = self._collect_artifacts(
-                                    backend=backend,
-                                    artifact_root=artifact_root,
-                                    timeline=timeline,
-                                )
-            except AgentStreamCancelled:
-                raise
-            except Exception as e:
-                raise_if_cancelled()
-                if structured_document_mode:
-                    raise
-                if self._is_recoverable_model_request_error(e):
-                    logger.warning("deepagents 请求被模型提供方拒绝，切换到纯文本兜底: %s", e)
-                    timeline.publish_step(
-                        step_id=uuid.uuid4(),
-                        step_type="reflection",
-                        status="warning",
-                        title="模型请求被拒，切换纯文本兜底",
-                        detail="当前模型请求返回 bad request，已切换到无工具的纯文本生成模式",
-                        technical_detail=f"{type(e).__name__}: {e}",
-                        tool="model_fallback",
-                        tool_input={
-                            "timeline": {
-                                "phase": "model_request_fallback",
-                                "preview": "bad request -> plain text fallback",
-                                "preview_kind": "summary",
-                                "result_preview": "",
-                                "result_kind": "text",
-                                "error_kind": "model_request_bad_request",
-                                "recovered": False,
-                                "recoverable": True,
-                                "output_empty": True,
-                            }
-                        },
-                    )
-                    deep_answer = self._invoke_plain_text_fallback(query)
-                    if used_sandbox and route_decision.need_artifact_output and deep_answer:
-                        if self._recover_missing_artifact_from_deep_answer(
-                            backend=backend,
-                            artifact_root=artifact_root,
-                            query=query,
-                            deep_answer=deep_answer,
-                            timeline=timeline,
-                            allow_default_filename=True,
-                        ):
-                            artifacts = self._collect_artifacts(
-                                backend=backend,
-                                artifact_root=artifact_root,
-                                timeline=timeline,
-                            )
-                    if not deep_answer:
-                        logger.error("纯文本兜底未能生成有效内容")
+                        logger.error("deepagents 执行失败: %s", e)
                         self.agent_queue_manager.publish_failure(
                             task_id,
                             e,
                             context="深度执行过程中出现错误",
                         )
                         raise
-                else:
-                    logger.error("deepagents 执行失败: %s", e)
-                    self.agent_queue_manager.publish_failure(
-                        task_id,
-                        e,
-                        context="深度执行过程中出现错误",
-                    )
-                    raise
             finally:
-                close_method = getattr(backend, "close", None)
-                if callable(close_method):
-                    try:
-                        close_method()
-                    except Exception:
-                        logger.debug("关闭深度执行 backend 时发生异常", exc_info=True)
+                self._close_backend_quietly(backend)
 
         raise_if_cancelled()
         latency = time.perf_counter() - start_at

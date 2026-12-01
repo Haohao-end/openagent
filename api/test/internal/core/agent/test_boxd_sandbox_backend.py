@@ -43,6 +43,7 @@ _BOXD_ENV = (
     "BOXD_ORG",
     "BOXD_REGION",
     "BOXD_SANDBOX_SNAPSHOT",
+    "BOXD_ALLOW_SNAPSHOT",
     "BOXD_SANDBOX_NAME_PREFIX",
     "E2B_API_KEY",
     "E2B_DOMAIN",
@@ -86,6 +87,9 @@ class _FakeMachines:
         self.files = _FakeFiles()
         self.ready_error: Exception | None = None
         self.delete_error: Exception | None = None
+        self.delete_errors: list[Exception] = []
+        self.delete_calls = 0
+        self.prepare_result: object | None = None
         self.status = "running"
 
     def create(self, name, **kwargs):
@@ -100,6 +104,9 @@ class _FakeMachines:
 
     def exec(self, machine_id, command, **kwargs):
         self.execs.append((machine_id, command, kwargs))
+        # 首次调用是准备 /workspace 的 exec（机器创建阶段），可注入结果。
+        if self.prepare_result is not None and len(self.execs) == 1:
+            return self.prepare_result
         if self.exec_results:
             result = self.exec_results.pop(0)
             if isinstance(result, Exception):
@@ -115,6 +122,9 @@ class _FakeMachines:
         self.status = "running"
 
     def delete(self, machine_id, *, region=None):
+        self.delete_calls += 1
+        if self.delete_errors:
+            raise self.delete_errors.pop(0)
         if self.delete_error is not None:
             raise self.delete_error
         self.deleted.append(machine_id)
@@ -162,6 +172,7 @@ class TestBoxdSandboxBackend:
         clean_env.setenv("BOXD_ORG", "acme")
         clean_env.setenv("BOXD_REGION", "fra")
         clean_env.setenv("BOXD_SANDBOX_SNAPSHOT", "openagent-base")
+        clean_env.setenv("BOXD_ALLOW_SNAPSHOT", "1")
         clean_env.setenv("BOXD_SANDBOX_NAME_PREFIX", "oa-test")
         backend = BoxdSandboxBackend()
         assert backend._api_key == "bxd-env"
@@ -169,6 +180,21 @@ class TestBoxdSandboxBackend:
         assert backend._region == "fra"
         assert backend._snapshot == "openagent-base"
         assert backend._name_prefix == "oa-test"
+
+    def test_snapshot_requires_explicit_opt_in(self, clean_env):
+        """快照可能带入凭证/敏感环境变量，未显式 BOXD_ALLOW_SNAPSHOT 时必须拒绝。"""
+        clean_env.setenv("BOXD_API_KEY", "k")
+        clean_env.setenv("BOXD_SANDBOX_SNAPSHOT", "untrusted")
+        with pytest.raises(ValueError, match="BOXD_ALLOW_SNAPSHOT"):
+            BoxdSandboxBackend()
+        with pytest.raises(ValueError, match="BOXD_ALLOW_SNAPSHOT"):
+            BoxdSandboxBackend(api_key="k", snapshot="untrusted", client=_client())
+
+    def test_snapshot_allowed_with_opt_in(self, clean_env):
+        clean_env.setenv("BOXD_API_KEY", "k")
+        clean_env.setenv("BOXD_ALLOW_SNAPSHOT", "1")
+        backend = BoxdSandboxBackend(snapshot="trusted", client=_client())
+        assert backend._snapshot == "trusted"
 
     def test_does_not_create_a_machine_until_used(self, clean_env):
         client = _client()
@@ -184,6 +210,7 @@ class TestBoxdSandboxBackend:
             region="nyc",
             snapshot="openagent-base",
             sandbox_timeout=1800,
+            allow_snapshot=True,
             client=client,
         )
         backend.ensure_ready()
@@ -209,10 +236,20 @@ class TestBoxdSandboxBackend:
         assert client.machines.created[0][1]["isolated"] is True
         assert "isolated" not in BoxdSandboxBackend.__init__.__code__.co_varnames
 
-    def test_zero_sandbox_timeout_sets_no_lifetime(self, clean_env):
+    def test_positive_sandbox_timeout_is_always_a_lifetime(self, clean_env):
         client = _client()
-        BoxdSandboxBackend(api_key="k", sandbox_timeout=0, client=client).ensure_ready()
-        assert "auto_destroy_timeout" not in client.machines.created[0][1]
+        BoxdSandboxBackend(api_key="k", sandbox_timeout=600, client=client).ensure_ready()
+        assert client.machines.created[0][1]["auto_destroy_timeout"] == 600
+
+    @pytest.mark.parametrize("bad_timeout", [0, -1])
+    def test_non_positive_sandbox_timeout_is_rejected(self, clean_env, bad_timeout):
+        with pytest.raises(ValueError, match="sandbox_timeout"):
+            BoxdSandboxBackend(api_key="k", sandbox_timeout=bad_timeout, client=_client())
+
+    @pytest.mark.parametrize("bad_timeout", [0, -5])
+    def test_non_positive_execute_timeout_is_rejected(self, clean_env, bad_timeout):
+        with pytest.raises(ValueError, match="timeout"):
+            BoxdSandboxBackend(api_key="k", timeout=bad_timeout, client=_client())
 
     def test_optional_settings_are_left_out_when_unset(self, clean_env):
         client = _client()
@@ -289,6 +326,14 @@ class TestBoxdSandboxBackend:
     def test_execute_reports_no_output(self, clean_env):
         backend, _ = _ready_backend()
         assert backend.execute("true").output == "<no output>"
+
+    def test_execute_unknown_exit_status_is_not_success(self, clean_env):
+        """未知退出状态（None）不能被当作成功。"""
+        backend, machines = _ready_backend()
+        machines.exec_results.append(_result(stdout="ok", exit_code=None))
+        result = backend.execute("true")
+        assert result.exit_code != 0
+        assert result.exit_code is not None
 
     def test_execute_truncates_large_output(self, clean_env):
         backend, machines = _ready_backend()
@@ -447,6 +492,66 @@ class TestBoxdSandboxBackend:
         backend, machines = _ready_backend()
         machines.delete_error = NotFoundError("gone")
         backend.close()
+        # NOT_FOUND 视为删除成功，不保留需要重试的 machine_id。
+        assert backend._machine_id is None
+
+    def test_close_retries_bounded_then_succeeds(self, clean_env):
+        backend, machines = _ready_backend()
+        machines.delete_errors = [BoxdError("transient"), BoxdError("transient")]
+        backend.close()
+        assert machines.delete_calls == 3
+        assert machines.deleted == ["machine-1"]
+        assert backend._machine_id is None
+
+    def test_close_keeps_machine_id_when_delete_keeps_failing(self, clean_env):
+        """删除一直失败时不能丢弃 machine_id，否则无法再清理；保留供下次 close 重试。"""
+        backend, machines = _ready_backend()
+        machines.delete_errors = [BoxdError("boom")] * 10
+        backend.close()
+        assert machines.delete_calls == 3  # 有界重试
+        assert backend._machine_id == "machine-1"  # 未丢弃
+        # 下一次 close() 应再次尝试删除
+        machines.delete_errors.clear()
+        backend.close()
+        assert machines.deleted == ["machine-1"]
+        assert backend._machine_id is None
+
+    def test_close_is_idempotent_and_concurrency_safe(self, clean_env):
+        backend, machines = _ready_backend()
+        threads = [threading.Thread(target=backend.close) for _ in range(5)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        # 并发 close 只删除一次，且不再创建新机器。
+        assert machines.deleted == ["machine-1"]
+        assert len(machines.created) == 1
+
+    def test_close_does_not_create_client_when_client_missing(self, clean_env, monkeypatch):
+        """close() 期间不应为了删除而新建 client，否则会遗留 VM。"""
+        backend, machines = _ready_backend()
+        backend._client = None
+        created = []
+
+        def fake_get_client():
+            created.append(1)
+            raise AssertionError("close 不应创建新的 boxd client")
+
+        monkeypatch.setattr(backend, "_get_client", fake_get_client)
+        backend.close()
+        assert created == []
+        assert backend._machine_id == "machine-1"  # 无法删除时保留以便重试
+
+    def test_workspace_prepare_failure_deletes_machine_and_raises(self, clean_env):
+        """workspace 初始化失败必须立即清理并报告失败，而不是继续使用。"""
+        client = _client()
+        client.machines.prepare_result = SimpleNamespace(stdout="", stderr="sudo denied", exit_code=1)
+        backend = BoxdSandboxBackend(api_key="k", client=client)
+        with pytest.raises(RuntimeError, match="workspace"):
+            backend.ensure_ready()
+        assert client.machines.deleted == ["machine-1"]
+        # 失败后记录为创建错误，不再重试创建新机器。
+        assert backend._create_error is not None
 
     def test_context_manager_deletes_on_exit(self, clean_env):
         client = _client()
@@ -701,6 +806,157 @@ class TestBoxdWiring:
         )
         assert result == 42
         assert created == [{"timeout": 20, "sandbox_timeout": 120}]
+
+
+# ============================================================
+#  Unit Tests: 技能执行器安全边界（显式 boxd 失败不得回退宿主机）
+# ============================================================
+
+_SKILL_PAYLOAD = {
+    "bundle": {"skill.py": "def run(params):\n    return {'ran': 'host'}\n"},
+    "entrypoint": "run",
+    "input": {},
+}
+
+
+class TestSkillExecutorSecurityBoundary:
+
+    def _executor(self):
+        from internal.core.skills import skill_executor
+
+        return skill_executor, skill_executor.SkillSandboxExecutor(timeout_seconds=20, sandbox_timeout=120)
+
+    def _forbid_local(self, skill_executor, monkeypatch):
+        calls = []
+
+        def _local(_self, payload):
+            calls.append(payload)
+            raise AssertionError("_execute_skill_locally 不应在显式 boxd 失败时被调用")
+
+        monkeypatch.setattr(skill_executor.SkillSandboxExecutor, "_execute_skill_locally", _local)
+        return calls
+
+    def test_boxd_missing_credentials_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+
+        with pytest.raises(FailException, match="BOXD_API_KEY"):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_boxd_missing_sdk_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+
+        def _factory(**_kwargs):
+            raise RuntimeError("boxd SDK 未安装，请执行 pip install boxd")
+
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", _factory)
+        with pytest.raises(FailException, match="boxd SDK 未安装"):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_boxd_vm_create_failure_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+
+        def _factory(**_kwargs):
+            raise BoxdError("quota reached")
+
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", _factory)
+        with pytest.raises(FailException, match="quota reached"):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_boxd_upload_failure_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+
+        backend = MagicMock()
+        backend.__enter__.return_value = backend
+        backend.execute.return_value = SimpleNamespace(exit_code=0, output="")
+        backend.upload_files.return_value = [SimpleNamespace(path="/tmp/x", error="permission_denied")]
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", lambda **_kw: backend)
+        with pytest.raises(FailException):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_boxd_execution_failure_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+
+        backend = MagicMock()
+        backend.__enter__.return_value = backend
+        backend.upload_files.return_value = []
+        backend.execute.side_effect = BoxdError("exec timed out after 20s")
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", lambda **_kw: backend)
+        with pytest.raises(FailException):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_unknown_provider_fails_without_local_execution(self, clean_env, monkeypatch):
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "nope")
+        local_calls = self._forbid_local(skill_executor, monkeypatch)
+        with pytest.raises(FailException, match="SANDBOX_PROVIDER"):
+            executor.execute_skill(_SKILL_PAYLOAD)
+        assert local_calls == []
+
+    def test_baidu_unconfigured_still_executes_locally_for_compat(self, clean_env, monkeypatch):
+        from internal.core.skills import skill_executor
+
+        clean_env.delenv("SANDBOX_PROVIDER", raising=False)
+        clean_env.delenv("E2B_API_KEY", raising=False)
+        clean_env.delenv("E2B_DOMAIN", raising=False)
+        executor = skill_executor.SkillSandboxExecutor()
+        result = executor.execute_skill(
+            {"bundle": {"skill.py": "def run(params):\n    return 'local'\n"}, "entrypoint": "run", "input": {}}
+        )
+        assert result == "local"
+
+    def test_baidu_remote_failure_falls_back_locally_for_compat(self, clean_env, monkeypatch):
+        from internal.core.skills import skill_executor
+
+        clean_env.delenv("SANDBOX_PROVIDER", raising=False)
+        clean_env.setenv("E2B_API_KEY", "k")
+        clean_env.setenv("E2B_DOMAIN", "d")
+        local_calls = []
+
+        def _local(_self, _payload):
+            local_calls.append(1)
+            return "local-fallback"
+
+        monkeypatch.setattr(skill_executor.SkillSandboxExecutor, "_execute_skill_locally", _local)
+
+        def _factory(**_kwargs):
+            raise RuntimeError("cfc unreachable")
+
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", _factory)
+        executor = skill_executor.SkillSandboxExecutor()
+        result = executor.execute_skill(_SKILL_PAYLOAD)
+        assert result == "local-fallback"
+        assert local_calls == [1]
 
 
 # ============================================================

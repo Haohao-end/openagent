@@ -228,7 +228,7 @@ Key capabilities:
 
 Callable execution traces arrive with live runs and are not restored from message history. See the [Trace guide](docs/trace.md) for the event lifecycle and persistence behavior.
 
-The sandbox runs on Baidu CFC by default. Set `SANDBOX_PROVIDER=boxd` to run it on [boxd](https://boxd.sh?ref=openagent) VMs instead. See the [Sandbox guide](docs/sandbox.md).
+The sandbox runs on Baidu CFC by default. Set `SANDBOX_PROVIDER=boxd` to run it on [boxd](https://boxd.sh) VMs instead. See the [Sandbox guide](docs/sandbox.md).
 
 ### 3. Visual Workflow Editor
 

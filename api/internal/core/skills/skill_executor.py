@@ -16,7 +16,12 @@ from typing import Any
 
 import requests
 
-from internal.core.agent.backends import create_sandbox_backend, is_sandbox_configured
+from internal.core.agent.backends import (
+    SANDBOX_PROVIDER_BOXD,
+    create_sandbox_backend,
+    get_sandbox_provider,
+    is_sandbox_configured,
+)
 from internal.exception import FailException
 
 logger = logging.getLogger(__name__)
@@ -225,9 +230,28 @@ class SkillSandboxExecutor:
         return is_sandbox_configured()
 
     def execute_skill(self, payload: dict[str, Any]) -> Any:
-        if not self.is_configured:
-            return self._execute_skill_locally(payload)
+        """在沙箱中执行技能。显式选择的云端后端失败时安全失败，不回退宿主机。
 
+        - `SANDBOX_PROVIDER=boxd`：缺凭证、SDK 缺失、VM 创建/执行/上传失败都直接
+          抛错，绝不调用 `_execute_skill_locally`（否则模型生成的代码会在宿主机运行）。
+        - `SANDBOX_PROVIDER` 取值非法：同样抛错，不能静默当成“未配置”而在本地执行。
+        - 百度 CFC（默认）：保留原有兼容行为，未配置或远端失败时回退本地执行。
+        """
+        try:
+            provider = get_sandbox_provider()
+        except ValueError as exc:
+            raise FailException(f"技能沙箱执行失败：{exc}") from exc
+
+        if provider == SANDBOX_PROVIDER_BOXD:
+            if not is_sandbox_configured():
+                raise FailException("技能沙箱执行失败：SANDBOX_PROVIDER=boxd 但未配置 BOXD_API_KEY")
+            return self._execute_skill_remotely(payload, allow_local_fallback=False)
+
+        if not is_sandbox_configured():
+            return self._execute_skill_locally(payload)
+        return self._execute_skill_remotely(payload, allow_local_fallback=True)
+
+    def _execute_skill_remotely(self, payload: dict[str, Any], *, allow_local_fallback: bool) -> Any:
         bundle = payload.get("bundle")
         if not isinstance(bundle, dict) or not bundle:
             raise FailException("技能沙箱执行失败：缺少 bundle 内容")
@@ -258,7 +282,13 @@ class SkillSandboxExecutor:
         try:
             with create_sandbox_backend(timeout=self.timeout_seconds, sandbox_timeout=self.sandbox_timeout) as backend:
                 quoted_workspace_dir = shlex.quote(workspace_dir)
-                backend.execute(f"mkdir -p {quoted_workspace_dir}")
+                prepared = backend.execute(f"mkdir -p {quoted_workspace_dir}")
+                prepared_code = getattr(prepared, "exit_code", None)
+                if prepared_code not in (0, None):
+                    raise FailException(
+                        f"技能沙箱执行失败：创建工作目录失败 (exit_code={prepared_code}) "
+                        f"{getattr(prepared, 'output', '')}".strip()
+                    )
                 upload_results = backend.upload_files(files_to_upload)
                 failed_uploads = [item for item in upload_results if getattr(item, "error", None)]
                 if failed_uploads:
@@ -291,7 +321,12 @@ class SkillSandboxExecutor:
                 return result.get("result")
         except FailException:
             raise
-        except Exception:
+        except Exception as exc:
+            if not allow_local_fallback:
+                # 显式选择云端后端时不能在宿主机执行模型生成的代码；直接失败。
+                logger.error("技能沙箱执行失败且不允许本地回退: %s", type(exc).__name__)
+                raise FailException(f"技能沙箱执行失败: {type(exc).__name__}: {exc}") from exc
+            logger.warning("技能沙箱执行失败，回退本地执行: %s", type(exc).__name__)
             return self._execute_skill_locally(payload)
 
     def _execute_skill_locally(self, payload: dict[str, Any]) -> Any:
