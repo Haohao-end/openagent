@@ -16,6 +16,7 @@ bidict==0.23.1
 billiard==4.2.4
 bleach==6.3.0
 blinker==1.9.0
+boxd==0.3.7
 brotli==1.2.0
 celery==5.5.2
 certifi==2025.4.26
@@ -62,9 +63,9 @@ geojson==3.2.0
 google-auth==2.48.0
 google-genai==1.65.0
 greenlet==3.3.2
-grpcio==1.78.0
-grpcio-health-checking==1.78.0
-grpcio-tools==1.78.0
+grpcio==1.80.0
+grpcio-health-checking==1.80.0
+grpcio-tools==1.80.0
 gunicorn==21.2.0
 h11==0.16.0
 h2==4.3.0

@@ -29,7 +29,9 @@
     <img src="https://img.shields.io/badge/vue-3-4FC08D?logo=vue.js&logoColor=white" alt="Vue 3" />
     <img src="https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose" />
     <img src="https://img.shields.io/badge/weaviate-vector%20db-00C6A7" alt="Weaviate" />
-    <a href="https://deepwiki.com/Haohao-end/openagent"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
+  </p>
+
+  <p align="center">
     <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault server listing" /></a>
   </p>
 </div>
@@ -227,6 +229,8 @@ Key capabilities:
 - Debugging and result verification: use the right-side panel to run real conversations and inspect deep execution timelines, task state, produced artifacts, and final results.
 
 Callable execution traces arrive with live runs and are not restored from message history. See the [Trace guide](docs/trace.md) for the event lifecycle and persistence behavior.
+
+The sandbox runs on Baidu CFC by default. Set `SANDBOX_PROVIDER=boxd` to run it on [boxd](https://boxd.sh) VMs instead. See the [Sandbox guide](docs/sandbox.md).
 
 ### 3. Visual Workflow Editor
 

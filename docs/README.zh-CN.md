@@ -10,6 +10,7 @@
 - [可编辑架构图](architecture.drawio)：包含系统概览、API、前端、Agent 执行、工作流执行和 Compose 基础设施视图。
 - [English architecture guide](architecture.md)：对应的英文版本。
 - [English documentation index](README.md)：英文文档索引。
+- [深度思考沙箱](sandbox.zh-CN.md)：通过 `SANDBOX_PROVIDER` 选择沙箱后端（百度 CFC 或 boxd）及相关配置。
 
 ## 文档维护约定
 

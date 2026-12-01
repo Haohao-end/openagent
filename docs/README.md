@@ -10,6 +10,7 @@ This directory contains source-grounded documentation for OpenAgent.
 - [Editable architecture diagrams](architecture.drawio) — system overview, API, frontend, Agent execution, workflow execution, and Compose infrastructure views.
 - [中文架构说明](architecture.zh-CN.md) — Chinese version of the same guide.
 - [中文文档索引](README.zh-CN.md) — documentation index in Chinese.
+- [Deep thinking sandbox](sandbox.md) — choosing the sandbox backend with `SANDBOX_PROVIDER` (Baidu CFC or boxd) and its settings.
 
 ## Documentation maintenance
 

@@ -29,7 +29,9 @@
     <img src="https://img.shields.io/badge/vue-3-4FC08D?logo=vue.js&logoColor=white" alt="Vue 3" />
     <img src="https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose" />
     <img src="https://img.shields.io/badge/weaviate-vector%20db-00C6A7" alt="Weaviate" />
-    <a href="https://deepwiki.com/Haohao-end/openagent"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
+  </p>
+
+  <p align="center">
     <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault 项目目录" /></a>
   </p>
 </div>
@@ -227,6 +229,8 @@ npm run test:unit -- --run
 - 调试与结果验证：右侧调试区用于发起真实对话，查看深入思考轨迹、任务状态、生成产物和最终结果。
 
 Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢复。事件生命周期和持久化行为请参阅[Trace 文档](docs/trace.zh-CN.md)。
+
+沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://boxd.sh) 虚拟机，详见[沙箱文档](docs/sandbox.zh-CN.md)。
 
 ### 3. 可视化工作流编辑器
 
