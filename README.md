@@ -29,7 +29,9 @@
     <img src="https://img.shields.io/badge/vue-3-4FC08D?logo=vue.js&logoColor=white" alt="Vue 3" />
     <img src="https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose" />
     <img src="https://img.shields.io/badge/weaviate-vector%20db-00C6A7" alt="Weaviate" />
-    <a href="https://deepwiki.com/Haohao-end/openagent"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
+  </p>
+
+  <p align="center">
     <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault server listing" /></a>
   </p>
 </div>
