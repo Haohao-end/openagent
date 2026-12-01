@@ -245,13 +245,15 @@ class SkillSandboxExecutor:
         if provider == SANDBOX_PROVIDER_BOXD:
             if not is_sandbox_configured():
                 raise FailException("技能沙箱执行失败：SANDBOX_PROVIDER=boxd 但未配置 BOXD_API_KEY")
-            return self._execute_skill_remotely(payload, allow_local_fallback=False)
+            return self._execute_skill_remotely(payload, allow_local_fallback=False, strict=True)
 
         if not is_sandbox_configured():
             return self._execute_skill_locally(payload)
         return self._execute_skill_remotely(payload, allow_local_fallback=True)
 
-    def _execute_skill_remotely(self, payload: dict[str, Any], *, allow_local_fallback: bool) -> Any:
+    def _execute_skill_remotely(
+        self, payload: dict[str, Any], *, allow_local_fallback: bool, strict: bool = False
+    ) -> Any:
         bundle = payload.get("bundle")
         if not isinstance(bundle, dict) or not bundle:
             raise FailException("技能沙箱执行失败：缺少 bundle 内容")
@@ -297,10 +299,25 @@ class SkillSandboxExecutor:
                         + ", ".join(f"{item.path}: {item.error}" for item in failed_uploads)
                     )
 
+                # boxd 使用单次 python3 执行：不能 `|| python`，否则失败后会重复运行技能，
+                # 导致副作用执行两次。百度 CFC 保留原有的 python3/python 兜底行为。
+                runner_command = (
+                    f"cd {quoted_workspace_dir} && python3 _skill_runner.py"
+                    if strict
+                    else f"cd {quoted_workspace_dir} && python3 _skill_runner.py || python _skill_runner.py"
+                )
                 execution = backend.execute(
-                    f"cd {quoted_workspace_dir} && python3 _skill_runner.py || python _skill_runner.py",
+                    runner_command,
                     timeout=self.timeout_seconds,
                 )
+                if strict:
+                    # 非零或未知退出码都不能当作成功，即使输出里带了结果标记。
+                    execution_code = getattr(execution, "exit_code", None)
+                    if execution_code != 0:
+                        raise FailException(
+                            f"技能沙箱执行失败：技能进程退出码为 {execution_code}\n"
+                            f"{_normalize_payload_text(getattr(execution, 'output', ''))}"
+                        )
                 result = self._parse_runner_output(execution.output)
                 if not result.get("ok", False):
                     error_message = _normalize_payload_text(result.get("error")) or "沙箱执行失败"

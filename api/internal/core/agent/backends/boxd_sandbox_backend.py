@@ -222,6 +222,9 @@ class BoxdSandboxBackend(BaseSandbox):
 
         machine = client.machines.create(name, **create_kwargs)
         machine_id = machine.id
+        # 创建成功后立即保留 machine_id（此处由 _get_machine_id 持有 _machine_lock）。
+        # 后面任何初始化步骤失败时，close() 仍能据此清理这台机器。
+        self._machine_id = machine_id
         self._sandbox_id_val = machine_id
         try:
             client.machines.wait_until_ready(machine_id, timeout=_READY_TIMEOUT, region=self._region)
@@ -239,8 +242,17 @@ class BoxdSandboxBackend(BaseSandbox):
                     f"{(prepare.stderr or prepare.stdout or '').strip()}"
                 )
         except BaseException:
-            # 机器已创建但不可用：删除这台刚创建的机器，避免遗留；删除失败向上抛。
-            self._delete_machine_or_raise(machine_id)
+            # 机器已创建但不可用：尽力删除刚创建的机器，避免遗留。
+            # 删除成功则清除 machine_id；删除失败则保留 machine_id 与客户端，供后续
+            # close() 重试。无论删除结果如何，都重新抛出原始初始化异常，不掩盖真正原因。
+            if self._delete_machine(machine_id):
+                if self._machine_id == machine_id:
+                    self._machine_id = None
+            else:
+                logger.error(
+                    "boxd 沙箱初始化失败且未能删除，保留 machine_id 以便 close() 重试: %s",
+                    machine_id,
+                )
             raise
         logger.info("boxd 沙箱创建成功: machine_id=%s name=%s", machine_id, name)
         return machine_id
@@ -286,11 +298,6 @@ class BoxdSandboxBackend(BaseSandbox):
                 )
                 time.sleep(_DELETE_BACKOFF_SECONDS * (attempt + 1))
         return False
-
-    def _delete_machine_or_raise(self, machine_id: str) -> None:
-        """严格删除：失败时抛出，让调用方知道可能存在未释放的 VM。"""
-        if not self._delete_machine(machine_id):
-            raise RuntimeError(f"boxd 沙箱清理失败，可能存在未删除的机器: {machine_id}")
 
     def _run(self, machine_id: str, command: str, timeout: int):
         """用 bash 登录 shell 执行命令。

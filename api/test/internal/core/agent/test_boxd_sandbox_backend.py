@@ -550,8 +550,38 @@ class TestBoxdSandboxBackend:
         with pytest.raises(RuntimeError, match="workspace"):
             backend.ensure_ready()
         assert client.machines.deleted == ["machine-1"]
+        # 删除成功后清除 machine_id，避免后续 close() 重复删除。
+        assert backend._machine_id is None
         # 失败后记录为创建错误，不再重试创建新机器。
         assert backend._create_error is not None
+
+    def test_workspace_prepare_failure_keeps_machine_id_when_delete_fails(self, clean_env):
+        """初始化失败且删除失败时保留 machine_id，供后续 close() 重试。"""
+        client = _client()
+        client.machines.prepare_result = SimpleNamespace(stdout="", stderr="sudo denied", exit_code=1)
+        client.machines.delete_errors = [BoxdError("transient")] * 10
+        backend = BoxdSandboxBackend(api_key="k", client=client)
+        with pytest.raises(RuntimeError, match="workspace"):
+            backend.ensure_ready()
+        # 删除失败：保留 machine_id 与客户端，且不抛删除异常掩盖原始初始化错误。
+        assert backend._machine_id == "machine-1"
+        assert backend._client is client
+        # 后续 close() 能重试并真正删除。
+        client.machines.delete_errors.clear()
+        backend.close()
+        assert client.machines.deleted == ["machine-1"]
+        assert backend._machine_id is None
+
+    def test_create_failure_keeps_original_exception(self, clean_env):
+        """初始化异常必须按原样传播，不被清理逻辑替换。"""
+        client = _client()
+        client.machines.ready_error = BoxdError("machine never became ready")
+        backend = BoxdSandboxBackend(api_key="k", client=client)
+        with pytest.raises(BoxdError, match="never became ready"):
+            backend.ensure_ready()
+        # 删除成功（无 delete_errors）后清除 machine_id。
+        assert client.machines.deleted == ["machine-1"]
+        assert backend._machine_id is None
 
     def test_context_manager_deletes_on_exit(self, clean_env):
         client = _client()
@@ -794,7 +824,8 @@ class TestBoxdWiring:
             backend.__enter__.return_value = backend
             backend.upload_files.return_value = []
             backend.execute.return_value = SimpleNamespace(
-                output='__SKILL_RESULT__{"ok": true, "result": 42, "stdout": "", "stderr": ""}'
+                output='__SKILL_RESULT__{"ok": true, "result": 42, "stdout": "", "stderr": ""}',
+                exit_code=0,
             )
             return backend
 
@@ -957,6 +988,74 @@ class TestSkillExecutorSecurityBoundary:
         result = executor.execute_skill(_SKILL_PAYLOAD)
         assert result == "local-fallback"
         assert local_calls == [1]
+
+    def _boxd_executor_with_execution(self, skill_executor, monkeypatch, execution):
+        backend = MagicMock()
+        backend.__enter__.return_value = backend
+        backend.upload_files.return_value = []
+
+        def _execute(command, **_kwargs):
+            # 仅记录并返回预设执行结果；目录准备命令返回成功。
+            if "_skill_runner.py" in command:
+                return execution
+            return SimpleNamespace(exit_code=0, output="")
+
+        backend.execute.side_effect = _execute
+        monkeypatch.setattr(skill_executor, "create_sandbox_backend", lambda **_kw: backend)
+        return backend
+
+    def test_boxd_runs_python3_once_without_shell_fallback(self, clean_env, monkeypatch):
+        """boxd 只能用单次 python3 执行，不能出现 `|| python` 导致失败后重复运行。"""
+        from internal.core.skills import skill_executor
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        backend = self._boxd_executor_with_execution(
+            skill_executor,
+            monkeypatch,
+            SimpleNamespace(exit_code=0, output='__SKILL_RESULT__{"ok": true, "result": 7}'),
+        )
+
+        result = executor.execute_skill(_SKILL_PAYLOAD)
+
+        assert result == 7
+        runner_commands = [call.args[0] for call in backend.execute.call_args_list if "_skill_runner.py" in call.args[0]]
+        assert len(runner_commands) == 1
+        assert runner_commands[0].endswith("python3 _skill_runner.py")
+        assert "||" not in runner_commands[0]
+
+    def test_boxd_nonzero_exit_code_is_not_success(self, clean_env, monkeypatch):
+        """即使输出里有成功标记，非零退出码也必须判定失败。"""
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        self._boxd_executor_with_execution(
+            skill_executor,
+            monkeypatch,
+            SimpleNamespace(exit_code=1, output='__SKILL_RESULT__{"ok": true, "result": 7}'),
+        )
+
+        with pytest.raises(FailException, match="退出码"):
+            executor.execute_skill(_SKILL_PAYLOAD)
+
+    def test_boxd_unknown_exit_code_is_not_success(self, clean_env, monkeypatch):
+        """退出码未知（None）同样不能当作成功。"""
+        from internal.exception import FailException
+
+        skill_executor, executor = self._executor()
+        clean_env.setenv("SANDBOX_PROVIDER", "boxd")
+        clean_env.setenv("BOXD_API_KEY", "bxd-k")
+        self._boxd_executor_with_execution(
+            skill_executor,
+            monkeypatch,
+            SimpleNamespace(exit_code=None, output='__SKILL_RESULT__{"ok": true, "result": 7}'),
+        )
+
+        with pytest.raises(FailException, match="退出码"):
+            executor.execute_skill(_SKILL_PAYLOAD)
 
 
 # ============================================================
