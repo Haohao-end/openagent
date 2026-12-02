@@ -175,6 +175,7 @@ export default {
       options: {
         zhCN: 'Simplified Chinese',
         enUS: 'English',
+        zhTW: 'Traditional Chinese (Taiwan)',
       },
     },
     sessionMeta: {

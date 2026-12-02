@@ -4,17 +4,21 @@ import {
   APP_LOCALE_STORAGE_KEY,
   DEFAULT_LOCALE,
   FALLBACK_LOCALE,
+  SUPPORTED_LOCALES,
   type AppLocale,
   isSupportedLocale,
   resolveStoredLocale,
   syncDocumentLanguage,
+  LOCALE_NAMES,
 } from '@/i18n/locale'
 import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
+import zhTW from '@/i18n/messages/zh-TW'
 
 const messages = {
   'zh-CN': zhCN,
   'en-US': enUS,
+  'zh-TW': zhTW,
 } as const
 
 const createI18nOptions = (locale: AppLocale) => ({
@@ -75,4 +79,4 @@ export const createTestI18n = (locale: AppLocale = DEFAULT_LOCALE) => {
 export type AppI18nSchema = typeof zhCN
 export type { AppLocale } from '@/i18n/locale'
 
-export { APP_LOCALE_STORAGE_KEY, DEFAULT_LOCALE, FALLBACK_LOCALE, isSupportedLocale }
+export { APP_LOCALE_STORAGE_KEY, DEFAULT_LOCALE, FALLBACK_LOCALE, isSupportedLocale, SUPPORTED_LOCALES, LOCALE_NAMES }
