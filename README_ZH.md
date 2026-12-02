@@ -20,6 +20,8 @@
     ·
     <a href="README.md">English</a>
     ·
+    <a href="README_ZH_TW.md">繁體中文（台灣）</a>
+    ·
     <a href="https://github.com/Haohao-end/openagent">GitHub</a>
   </p>
 

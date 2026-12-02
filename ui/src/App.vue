@@ -11,13 +11,124 @@ import type { AgentNotification as AgentNotificationType } from '@/models/agent-
 import { useI18n } from 'vue-i18n'
 import arcoEnUS from '@arco-design/web-vue/es/locale/lang/en-us'
 import arcoZhCN from '@arco-design/web-vue/es/locale/lang/zh-cn'
+import arcoZhTW from '@arco-design/web-vue/es/locale/lang/zh-tw'
+import arcoJaJP from '@arco-design/web-vue/es/locale/lang/ja-jp'
+import arcoDeDE from '@arco-design/web-vue/es/locale/lang/de-de'
+import arcoKoKR from '@arco-design/web-vue/es/locale/lang/ko-kr'
+
+const { locale } = useI18n()
+
+const ARCO_LOCALE_MAP: Record<string, unknown> = {
+  'zh-CN': arcoZhCN,
+  'en-US': arcoEnUS,
+  'zh-TW': arcoZhTW,
+  'pt-BR': null,
+  'pt-PT': arcoEnUS,
+  'ja-JP': arcoJaJP,
+  'de-DE': arcoDeDE,
+  'ko-KR': arcoKoKR,
+}
+
+// Minimal local Brazilian Portuguese (pt-BR) patch — no new dependencies.
+// Extends the European Portuguese (pt-PT) module with Brazilian terms only.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let arcoPtBR: any = null
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires, @typescript-eslint/no-explicit-any
+  // @ts-ignore
+  const ptPtLang = (require as any)('@arco-design/web-vue/es/locale/lang/pt-pt').default as Record<string, any>
+  arcoPtBR = {
+    ...(ptPtLang ?? {}),
+    locale: 'pt-BR',
+    Calendar: {
+      ...(typeof ptPtLang?.Calendar === 'object' ? ptPtLang.Calendar : {}),
+      yearType: 'ano',
+      view: {
+        month: 'Mês',
+        year: 'Ano',
+        week: 'Semana',
+        day: 'Dia',
+      },
+      months: {
+        long: [
+          'janeiro',
+          'fevereiro',
+          'março',
+          'abril',
+          'maio',
+          'junho',
+          'julho',
+          'agosto',
+          'setembro',
+          'outubro',
+          'novembro',
+          'dezembro',
+        ],
+        short: [
+          'jan.',
+          'fev.',
+          'mar.',
+          'abr.',
+          'mai.',
+          'jun.',
+          'jul.',
+          'ago.',
+          'set.',
+          'out.',
+          'nov.',
+          'dez.',
+        ],
+      },
+      weeks: {
+        long: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+        short: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      },
+      today: 'Hoje',
+      weekBefore: 'Semana anterior',
+      weekAfter: 'Semana seguinte',
+      selectDate: 'Selecionar data',
+      selectTime: 'Selecionar hora',
+      startDate: 'Data inicial',
+      endDate: 'Data de término',
+      startTime: 'Hora de início',
+      endTime: 'Hora de término',
+      shortcut: 'Atalho',
+      yesterday: 'Ontem',
+      daysBefore: 'Anterior',
+      tomorrow: 'Amanhã',
+      daysAfter: 'Elegger um tempo',
+      now: 'Agora',
+      confirm: '确定',
+      arrowDown: '↓',
+      arrowUp: '↑',
+      weekdays: ['A', 'T', 'Q', 'Q', 'S', 'S', 'S'],
+      weekOfMonths: 'Semanas',
+    },
+    Transfer: {
+      ...(typeof ptPtLang?.Transfer === 'object' ? ptPtLang.Transfer : {}),
+      filterPlaceholder: 'Digite para buscar',
+      listNames: ['Disponível', 'Selecionado'],
+      renderItem: (item: { label?: unknown }) => (typeof item.label === 'string' ? item.label : ''),
+      checkAllName: 'Selecionar tudo',
+    },
+    Pagination: {
+      ...(typeof ptPtLang?.Pagination === 'object' ? ptPtLang.Pagination : {}),
+      itemsPerPage: 'pág./pág',
+      jumper: 'Ir para',
+    },
+  }
+} catch {
+  // Fall back to en-US if pt-PT module cannot be loaded
+}
+const arcoLocale = computed(() => {
+  if (locale.value === 'pt-BR') return arcoPtBR ?? arcoEnUS
+  return (ARCO_LOCALE_MAP[locale.value] as Record<string, unknown> | null) ?? arcoZhCN
+})
 
 // 获取通知组件的引用
 const documentNotificationRef = ref<InstanceType<typeof DocumentIndexNotification>>()
 const agentNotificationRef = ref<InstanceType<typeof AgentNotification>>()
 const POLLING_FALLBACK_DELAY = 3000
-const { locale } = useI18n()
-const arcoLocale = computed(() => (locale.value === 'en-US' ? arcoEnUS : arcoZhCN))
 
 // 初始化文档索引通知 WebSocket 监听
 const {

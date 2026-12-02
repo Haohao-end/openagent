@@ -24,7 +24,7 @@ import { copyTextToClipboard } from '@/utils/clipboard'
 import { type AccountLoginHistoryItem, type AccountSessionItem } from '@/models/account'
 import { getErrorMessage } from '@/utils/error'
 import { buildSessionMetaItems } from '@/views/layouts/components/setting-session-display'
-import { DEFAULT_LOCALE, type AppLocale, isSupportedLocale, setAppLocale } from '@/i18n'
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type AppLocale, isSupportedLocale, setAppLocale } from '@/i18n'
 
 type SettingsTabKey = 'profile' | 'security' | 'bindings' | 'devices' | 'language'
 
@@ -137,20 +137,14 @@ const currentLocale = computed<AppLocale>(() => {
   return isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
 })
 
-const languageOptions = computed(() => [
-  {
-    value: 'zh-CN' as AppLocale,
-    label: t('settings.language.options.zhCN'),
-    code: 'zh-CN',
-    isDefault: true,
-  },
-  {
-    value: 'en-US' as AppLocale,
-    label: t('settings.language.options.enUS'),
-    code: 'en-US',
-    isDefault: false,
-  },
-])
+const languageOptions = computed(() =>
+  SUPPORTED_LOCALES.map((code: AppLocale) => ({
+    value: code,
+    label: t('settings.language.options.' + code.replace(/-/g, '').replace(/([A-Z])/g, (c) => c.toUpperCase())),
+    code,
+    isDefault: code === DEFAULT_LOCALE,
+  })),
+)
 
 const oauthBindings = computed(() => accountStore.account.oauth_bindings ?? [])
 const boundProviderCount = computed(

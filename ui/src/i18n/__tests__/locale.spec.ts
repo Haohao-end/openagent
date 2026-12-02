@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { APP_LOCALE_STORAGE_KEY, DEFAULT_LOCALE, getAppLocale, setAppLocale } from '@/i18n'
-import { resolveStoredLocale } from '@/i18n/locale'
+import {
+  APP_LOCALE_STORAGE_KEY,
+  DEFAULT_LOCALE,
+  getAppLocale,
+  setAppLocale,
+  SUPPORTED_LOCALES,
+  createTestI18n,
+} from '@/i18n'
+import { isSupportedLocale, resolveStoredLocale, syncDocumentLanguage, LOCALE_NAMES } from '@/i18n/locale'
 
 describe('i18n locale management', () => {
   beforeEach(() => {
@@ -27,5 +34,54 @@ describe('i18n locale management', () => {
     localStorage.setItem(APP_LOCALE_STORAGE_KEY, 'fr-FR')
 
     expect(resolveStoredLocale()).toBe(DEFAULT_LOCALE)
+  })
+
+  it('supports zh-CN, en-US and zh-TW in SUPPORTED_LOCALES', () => {
+    expect(SUPPORTED_LOCALES).toContain('zh-CN')
+    expect(SUPPORTED_LOCALES).toContain('en-US')
+    expect(SUPPORTED_LOCALES).toContain('zh-TW')
+  })
+
+  it('recognises zh-TW as a supported locale', () => {
+    expect(isSupportedLocale('zh-TW')).toBe(true)
+    expect(isSupportedLocale('pt-BR')).toBe(false)
+    expect(isSupportedLocale('fr-FR')).toBe(false)
+  })
+
+  it('resolves zh-TW from localStorage and applies it', () => {
+    localStorage.setItem(APP_LOCALE_STORAGE_KEY, 'zh-TW')
+    expect(resolveStoredLocale()).toBe('zh-TW')
+
+    setAppLocale('zh-TW')
+    expect(getAppLocale()).toBe('zh-TW')
+    expect(document.documentElement.lang).toBe('zh-TW')
+  })
+
+  it('restores zh-TW after page reload simulation', () => {
+    localStorage.setItem(APP_LOCALE_STORAGE_KEY, 'zh-TW')
+    expect(resolveStoredLocale()).toBe('zh-TW')
+  })
+
+  it('LOCALE_NAMES contains entries for all supported locales', () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(LOCALE_NAMES[locale]).toBeDefined()
+      expect(LOCALE_NAMES[locale].length).toBeGreaterThan(0)
+    }
+  })
+
+  it('resolves a translation for zh-TW without using fallback', () => {
+    const twI18n = createTestI18n('zh-TW')
+    expect(twI18n.global.t('common.actions.cancel')).toBe('取消')
+    expect(twI18n.global.t('common.actions.save')).toBe('儲存')
+    expect(twI18n.global.t('common.actions.create')).toBe('建立')
+    expect(twI18n.global.t('settings.language.title')).toBe('語言設定')
+  })
+
+  it('syncDocumentLanguage sets document.documentElement.lang', () => {
+    syncDocumentLanguage('zh-TW')
+    expect(document.documentElement.lang).toBe('zh-TW')
+
+    syncDocumentLanguage('en-US')
+    expect(document.documentElement.lang).toBe('en-US')
   })
 })
