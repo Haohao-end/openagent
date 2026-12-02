@@ -170,6 +170,7 @@ export default {
         zhCN: '简体中文',
         enUS: 'English',
         zhTW: '繁體中文（台灣）',
+        ptBR: 'Português (Brasil)',
       },
     },
     sessionMeta: {
