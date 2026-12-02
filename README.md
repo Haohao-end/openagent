@@ -22,6 +22,8 @@
     ·
     <a href="README_ZH_TW.md">繁體中文</a>
     ·
+    <a href="README_PT_BR.md">Português (Brasil)</a>
+    ·
     <a href="https://github.com/Haohao-end/openagent">GitHub</a>
   </p>
 

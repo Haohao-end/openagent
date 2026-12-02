@@ -44,7 +44,7 @@ describe('i18n locale management', () => {
 
   it('recognises zh-TW as a supported locale', () => {
     expect(isSupportedLocale('zh-TW')).toBe(true)
-    expect(isSupportedLocale('pt-BR')).toBe(false)
+    expect(isSupportedLocale('pt-BR')).toBe(true)
     expect(isSupportedLocale('fr-FR')).toBe(false)
   })
 
