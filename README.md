@@ -41,11 +41,11 @@
 - [About The Project](#about-the-project)
 - [Architecture](#architecture)
 - [Built With](#built-with)
+- [Sponsored By](#sponsored-by)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
 - [Testing](#testing)
 - [Contact](#contact)
-- [Sponsored By](#sponsored-by)
 - [Acknowledgments](#acknowledgments)
 
 ## About The Project
