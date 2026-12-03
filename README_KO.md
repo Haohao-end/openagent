@@ -64,6 +64,8 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 - 스토어 스타일 뷰를 통해 공개 앱, 도구, 워크플로우를 브라우징할 수 있습니다.
 - `POST /api/openapi/chat`를 통해 REST 및 SSE로 게시된 앱을 제공할 수 있습니다.
 
+설정 → 언어에서 중국어 간체, 영어, 중국어 번체, 브라질 포르투갈어, 일본어, 독일어, 한국어를 선택할 수 있습니다. 선택한 언어는 브라우저에 저장되며 기본 언어는 중국어 간체입니다.
+
 ## 아키텍처
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
@@ -130,7 +132,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 2. 런타임 환경 파일을 생성합니다.
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. `api/.env`의 최소 필수 설정을 확인합니다.
@@ -143,6 +145,8 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
    - 최소한 하나의 제공업체 키 (예: `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY`, `DASHSCOPE_API_KEY`)
 
    Docker Compose의 경우 `docker/.env`에도 동일한 `WEAVIATE_API_KEY`를 설정하세요. Compose가 해당 파일을 읽어 Weaviate의 허용 키 목록을 구성하며, `api/.env`는 OpenAgent 서비스에 키를 제공합니다.
+
+   **기존 설치 업그레이드:** PostgreSQL과 Weaviate 데이터를 백업하고 기존 환경 설정 파일을 보존하세요. 새 버전을 시작하기 전에 Weaviate의 마이너 버전을 하나씩 업그레이드해야 합니다. [Docker 설정](docker/README.md)을 참조하세요.
 
 4. Docker 스택을 시작합니다.
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 로컬 `api/.env` 구성에서 PostgreSQL, Redis, Weaviate에 대해 localhost와 공개된 포트를 사용하세요. 자세한 내용은 [Docker 설정](docker/README.md)을 참조하세요. 전체 스택 `docker compose up -d --build`는 컨테이너화된 배포용으로 유지하고, 이 로컬 워크플로우에는 사용하지 마세요.
 
+`api/.env`의 `SQLALCHEMY_DATABASE_URI`를 로컬 PostgreSQL 사용자 이름, 비밀번호, 데이터베이스 이름 및 공개 포트와 일치하도록 설정하세요. 아래 API, Celery, 프론트엔드 명령은 저장소 루트에서 각각 별도의 터미널로 실행하세요. 마이그레이션은 대상 로컬 데이터베이스에만 적용하고 기존 데이터는 먼저 백업하세요.
+
 백엔드:
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery 워커(백그라운드 작업):
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 프론트엔드:
@@ -218,13 +232,13 @@ npm run test:unit -- --run
 
 <img width="1920" height="1080" alt="OpenAgent App Workspace Deep Research" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-앱 워크스페이스는 독립적인 설정 페이지가 아닌 AI 앱의 주요 작업 영역입니다. 왼쪽은 모델, 프롬프트, 능력 바인딩을 처리하고, 오른쪽은 실시간 디버깅, 실행 추적 및 결과 확인에 사용됩니다. 현재 코드베이스에서 README의 `Deep Research` 용어는 `enable_deep_thinking` 뒤에 있는 딥Thinking 모드에 매핑됩니다.
+앱 워크스페이스는 독립적인 설정 페이지가 아닌 AI 앱의 주요 작업 영역입니다. 왼쪽은 모델, 프롬프트, 능력 바인딩을 처리하고, 오른쪽은 실시간 디버깅, 실행 추적 및 결과 확인에 사용됩니다. 현재 코드베이스에서 README의 `Deep Research` 용어는 `enable_deep_thinking` 뒤에 있는 심층 사고 모드에 매핑됩니다.
 
 주요 기능:
 
 - 구성 및 버전 관리: 모델 변경, 프롬프트 로직, 초안, 게시, 버전 비교, 프롬프트 비교, 앱 복사를 한 곳에서 관리할 수 있습니다.
 - 능력 통합: 플러그인, MCP, 스킬, 자식 Agent 앱, 워크플로우, 데이터셋을 단일 워크스페이스를 통해 바인딩할 수 있습니다.
-- 복잡한 작업 실행: `Deep Research`를 활성화하면 앱을 작업을 단계로 분할하고 더 긴 실행 체인 전반에 걸쳐 결합된 능력을 조정할 수 있습니다.
+- 복잡한 작업 실행: `Deep Research`를 활성화하면 앱이 작업을 단계로 분할하고 더 긴 실행 체인 전반에 걸쳐 결합된 능력을 조정할 수 있습니다.
 - 샌드박스 및 아티팩트 출력: 구체적인 출력이 필요한 작업을 위해 스크립트 실행, 코드 처리, 파일 생성, 첨부 파일 내보내기를 지원합니다.
 - 디버깅 및 결과 검증: 오른쪽 패널을 사용하여 실제 대화를 실행하고 심층 실행 타임라인, 작업 상태, 생성된 아티팩트 및 최종 결과를 검사할 수 있습니다.
 

@@ -64,6 +64,8 @@ Was der aktuelle Codestand bereits unterstützt:
 - Durchsuchen Sie öffentliche Apps, Tools und Workflows über store-artige Ansichten.
 - Stellen Sie veröffentlichte Apps über REST und SSE über `POST /api/openapi/chat` bereit.
 
+Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, traditionelles Chinesisch, brasilianisches Portugiesisch, Japanisch, Deutsch und Koreanisch zur Auswahl. Die Auswahl wird im Browser gespeichert; vereinfachtes Chinesisch bleibt die Standardsprache.
+
 ## Architektur
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
@@ -130,7 +132,7 @@ Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.
 2. Laufzeitumgebungsdatei erstellen.
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. Überprüfen Sie die minimal erforderlichen Einstellungen in `api/.env`.
@@ -143,6 +145,8 @@ Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.
    - Mindestens ein Anbieter-Schlüssel wie `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY` oder `DASHSCOPE_API_KEY`
 
    Für Docker Compose setzen Sie auch den gleichen `WEAVIATE_API_KEY` in `docker/.env`. Compose liest diese Datei, um die zulässige Schlüsselliste von Weaviate zu konfigurieren; `api/.env` liefert den Schlüssel an die OpenAgent-Dienste.
+
+   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise über jede Minor-Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
 
 4. Den Docker-Stack starten.
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 Verwenden Sie localhost und die veröffentlichten Ports für PostgreSQL, Redis und Weaviate in Ihrer lokalen `api/.env`-Konfiguration. Einzelheiten finden Sie in der [Docker-Einrichtung](docker/README.md). Verwenden Sie `docker compose up -d --build` für die Container-basierte Bereitstellung, nicht diesen lokalen Arbeitsablauf.
 
+Setzen Sie `SQLALCHEMY_DATABASE_URI` in `api/.env` passend zu Benutzername, Passwort, Datenbankname und veröffentlichtem Port der lokalen PostgreSQL-Instanz. Führen Sie die Befehle für API, Celery und Frontend jeweils in einem eigenen Terminal aus dem Stammverzeichnis des Repositorys aus. Wenden Sie Migrationen nur auf die vorgesehene lokale Datenbank an; sichern Sie vorhandene Daten vorher.
+
 Backend:
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery-Worker (Hintergrundaufgaben):
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 Frontend:
@@ -226,9 +240,9 @@ Wichtige Fähigkeiten:
 - Fähigkeit-Integration: Binden Sie Plugins, MCP, Skills, Child-Agent-Apps, Workflows und Datensätze über einen einzigen Arbeitsbereich.
 - Komplexe Aufgaben-Ausführung: Mit aktiviertem `Deep Research` kann die App Arbeit in Schritte aufteilen und gebundene Fähigkeiten über eine längere Ausführungskette koordinieren.
 - Sandbox und Artefakt-Ausgabe: Unterstützen Sie Script-Ausführung, Code-Handhabung, Dateigenerierung und Anhangsexport für Aufgaben, die konkrete Ausgaben benötigen.
-- Debugging und Ergebnisüberprüfung: Nutzen Sie das rechten Panel, um echte Gespräche auszuführen und tiefe Ausführungs-Zeitströme, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
+- Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungs-Zeitströme, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
 
-Aufrufbare Ausführungsprotokolle kommen mit Live-Läufen und werden nicht aus der Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
+Aufrufbare Ausführungsprotokolle kommen mit Live-Läufen und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
 Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://boxd.sh)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
 
@@ -236,7 +250,7 @@ Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=b
 
 <img width="2560" height="1599" alt="OpenAgent Workflow Editor" src="https://github.com/user-attachments/assets/23b510e2-1232-4f52-9262-812a7523ae21" />
 
-Autorisieren Sie Workflows mit Knoten wie LLM, Tool, Datensatzabfrage, Code, HTTP-Anfrage, Vorlagen-Transformation, Textprozessor, Variablen-Zuordner, Parameter-Extraktor, if/else, Start und Ende.
+Erstellen Sie Workflows mit Knoten wie LLM, Tool, Datensatzabfrage, Code, HTTP-Anfrage, Vorlagen-Transformation, Textprozessor, Variablen-Zuordner, Parameter-Extraktor, if/else, Start und Ende.
 
 ### 4. Datensatz und Abfrage
 

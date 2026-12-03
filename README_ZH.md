@@ -64,6 +64,8 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 - 通过类似应用商店的页面浏览公共应用、工具和工作流。
 - 通过 `POST /api/openapi/chat` 以 REST 或流式方式调用已发布应用。
 
+在设置 → 语言中可切换简体中文、英语、繁体中文、巴西葡萄牙语、日语、德语和韩语。语言选择保存在浏览器中，默认仍为简体中文。
+
 ## 架构图
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
@@ -130,7 +132,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 2. 创建运行时环境文件。
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. 检查 `api/.env` 中的最小必填项。
@@ -143,6 +145,8 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
    - 至少一个模型提供商 Key，例如 `OPENAI_API_KEY`、`ATLASCLOUD_API_KEY`、`DEEPSEEK_API_KEY` 或 `DASHSCOPE_API_KEY`
 
    使用 Docker Compose 时，还要在 `docker/.env` 中设置相同的 `WEAVIATE_API_KEY`。Compose 从该文件读取 Weaviate 的允许密钥列表；`api/.env` 则向 OpenAgent 服务提供密钥。
+
+   **升级现有部署：** 请先备份 PostgreSQL 和 Weaviate 数据，并保留现有环境配置文件。启动新版本前，Weaviate 必须逐个小版本升级。详见 [Docker 配置说明](docker/README.md)。
 
 4. 启动 Docker 编排。
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 本地 `api/.env` 中的 PostgreSQL、Redis、Weaviate 连接地址应使用 `localhost` 和映射端口，详细配置见 [Docker 配置说明](docker/README.md)。完整的 `docker compose up -d --build` 属于容器化部署流程，不适用于此本地开发方式。
 
+在 `api/.env` 中设置 `SQLALCHEMY_DATABASE_URI`，确保与本地 PostgreSQL 用户名、密码、库名和映射端口一致。以下 API、Celery 和前端命令分别在独立终端中从仓库根目录执行。仅对指定的本地数据库执行迁移，已有数据时先备份。
+
 后端：
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery Worker（后台任务）：
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 前端：

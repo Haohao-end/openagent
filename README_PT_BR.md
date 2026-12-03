@@ -64,6 +64,8 @@ O que a base de código atual já oferece:
 - Navegue por apps, ferramentas e fluxos de trabalho públicos através de visualizações estilo loja.
 - Exponha apps publicados em REST e SSE através de `POST /api/openapi/chat`.
 
+Em Configurações → Idioma, escolha entre chinês simplificado, inglês, chinês tradicional, português do Brasil, japonês, alemão e coreano. A preferência é salva no navegador; o idioma padrão continua sendo o chinês simplificado.
+
 ## Arquitetura
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
@@ -130,7 +132,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 2. Crie o arquivo de ambiente de execução.
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. Revise as configurações mínimas necessárias em `api/.env`.
@@ -143,6 +145,8 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
    - Pelo menos uma chave de provedor como `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY` ou `DASHSCOPE_API_KEY`
 
    Para o Docker Compose, defina também o mesmo `WEAVIATE_API_KEY` em `docker/.env`. O Compose lê esse arquivo para configurar a lista de chaves permitidas do Weaviate; `api/.env` fornece a chave para os serviços OpenAgent.
+
+   **Atualização de uma instalação existente:** Faça backup dos dados do PostgreSQL e do Weaviate e preserve os arquivos de configuração existentes. Antes de iniciar a nova versão, atualize o Weaviate uma versão secundária por vez. Consulte o [guia de configuração do Docker](docker/README.md).
 
 4. Inicie a stack Docker.
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 Use `localhost` e as portas publicadas para PostgreSQL, Redis e Weaviate na sua configuração local `api/.env`. Veja [Configuração Docker](docker/README.md) para detalhes. Mantenha o `docker compose up -d --build` em stack completa para implantação em contêineres, não para este fluxo local.
 
+Defina `SQLALCHEMY_DATABASE_URI` em `api/.env` de acordo com o usuário, a senha, o banco de dados e a porta publicada do PostgreSQL local. Execute os comandos de API, Celery e frontend em terminais separados, a partir da raiz do repositório. Aplique as migrações apenas ao banco local desejado; faça backup dos dados existentes antes.
+
 Backend:
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Worker do Celery (tarefas em segundo plano):
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 Frontend:
@@ -212,7 +226,7 @@ npm run test:unit -- --run
 
 <img width="2560" height="1418" alt="OpenAgent Assistente Inicial" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de apps de AI. A mesma superfície também suporta chat multi-roda, prompts sugeridos, upload de imagens e entrada de áudio.
+Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de apps de AI. A mesma superfície também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
 
 ### 2. Workspace de App e Pesquisa Profunda
 
@@ -230,7 +244,7 @@ Capacidades principais:
 
 Os rastros de execução callable chegam com execuções em tempo real e não são restaurados a partir do histórico de mensagens. Veja o [Guia de Trace](docs/trace.md) para o ciclo de vida dos eventos e comportamento de persistência.
 
-A sandbox é executada no Baidu CFC por padrão. Defina `SANDBOX_PROVIDER=boxd` para executá-la em VMs [boxd](https://boxd.sh) invece. Veja o [Guia da Sandbox](docs/sandbox.md).
+A sandbox é executada no Baidu CFC por padrão. Defina `SANDBOX_PROVIDER=boxd` para executá-la em VMs do [boxd](https://boxd.sh) em vez do Baidu CFC. Veja o [Guia da Sandbox](docs/sandbox.md).
 
 ### 3. Editor Visual de Fluxos de Trabalho
 
@@ -248,7 +262,7 @@ Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós d
 
 <img width="2560" height="1418" alt="OpenAgent OpenAPI" src="https://github.com/user-attachments/assets/40769d35-89e1-4b76-9686-a431a77a42c7" />
 
-Publique um app e chame-o através de `POST /api/openapi/chat` com respostas padrão ou em streaming, incluindo suporte para identificadores de conversa multi-roda.
+Publique um app e chame-o através de `POST /api/openapi/chat` com respostas padrão ou em streaming, incluindo suporte para identificadores de conversas com várias interações.
 
 Gerencie credenciais e escopos de API Key suportados no [Guia de API Key](docs/api-keys.md).
 

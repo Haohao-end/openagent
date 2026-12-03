@@ -64,6 +64,8 @@ What the current codebase already supports:
 - Browse public apps, tools, and workflows through store-style views.
 - Expose published apps over REST and SSE through `POST /api/openapi/chat`.
 
+Choose from Simplified Chinese, English, Traditional Chinese, Brazilian Portuguese, Japanese, German, and Korean in Settings → Language. The selected language is saved in the browser; Simplified Chinese remains the default.
+
 ## Architecture
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
@@ -130,7 +132,7 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 2. Create the runtime environment file.
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. Review the minimum required settings in `api/.env`.
@@ -143,6 +145,8 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
    - At least one provider key such as `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY`, or `DASHSCOPE_API_KEY`
 
    For Docker Compose, also set the same `WEAVIATE_API_KEY` in `docker/.env`. Compose reads that file to configure Weaviate's allowed-key list; `api/.env` supplies the key to OpenAgent services.
+
+   **Upgrading an existing installation:** Back up PostgreSQL and Weaviate data and preserve existing environment files. Upgrade Weaviate one minor version at a time before starting the newer stack. See the [Docker setup guide](docker/README.md).
 
 4. Start the Docker stack.
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 Use localhost and the published ports for PostgreSQL, Redis, and Weaviate in your local `api/.env` configuration. See [Docker setup](docker/README.md) for details. Keep full-stack `docker compose up -d --build` for containerized deployment, not this local workflow.
 
+Set `SQLALCHEMY_DATABASE_URI` in `api/.env` to match your local PostgreSQL credentials, database and published port. Run API, Celery and frontend commands in separate terminals from the repository root. Apply migrations only to the intended local database; back up existing data first.
+
 Backend:
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery worker (background tasks):
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 Frontend:
