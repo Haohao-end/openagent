@@ -45,6 +45,7 @@
 - [快速開始](#快速開始)
 - [功能展示](#功能展示)
 - [測試](#測試)
+- [聯繫方式](#聯繫方式)
 - [鳴謝](#鳴謝)
 
 ## 專案簡介
@@ -261,6 +262,10 @@ Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還�
 - 前端單元測試：`cd ui && npm run test:unit -- --run`
 - 前端型別檢查：`cd ui && npm run type-check`
 - 前端建構驗證：`cd ui && npm run build`
+
+## 聯繫方式
+
+- DeepWiki：https://deepwiki.com/Haohao-end/openagent
 
 ## 鳴謝
 

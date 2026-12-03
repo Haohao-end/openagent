@@ -45,6 +45,7 @@
 - [Erste Schritte](#erste-schritte)
 - [Nutzung](#nutzung)
 - [Tests](#tests)
+- [Kontakt](#kontakt)
 - [Danksagungen](#danksagungen)
 
 ## Über das Projekt
@@ -261,6 +262,10 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 - Frontend-Unit-Tests: `cd ui && npm run test:unit -- --run`
 - Frontend-Typüberprüfung: `cd ui && npm run type-check`
 - Frontend-Build-Validierung: `cd ui && npm run build`
+
+## Kontakt
+
+- DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## Danksagungen
 
