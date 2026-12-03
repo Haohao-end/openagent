@@ -4,7 +4,7 @@
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    Eine end-toend-KI-Agent-Plattform zum Erstellen, Orchestrieren, Veröffentlichen und Betreiben von KI-Anwendungen.
+    Eine End-to-End-Plattform für KI-Agenten zum Erstellen, Orchestrieren, Veröffentlichen und Betreiben von KI-Anwendungen.
     <br />
     Flask + LangChain/LangGraph-Backend, Vue-3-Arbeitsbereich, visuelle Workflows, Datensätze, Tools und OpenAPI-Zustellung.
   </p>
@@ -52,7 +52,7 @@
 
 <img alt="OpenAgent-Produktübersicht" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent ist eine Full-Stack-Plattform für Teams, die KI-Anwendungen entwickeln, und kein reines Chat-Demo-Projekt. Das Repository kombiniert ein Flask-Backend, Celery-Worker, ein Vue-3-Frontend, visuelle Workflow-Autorisierung, Daten Satz- und Dokumentenverwaltung, die Veröffentlichung öffentlicher Apps und Workflows sowie die Bereitstellung über OpenAPI.
+OpenAgent ist eine Full-Stack-Plattform für Teams, die KI-Anwendungen entwickeln, und kein reines Chat-Demo-Projekt. Das Repository kombiniert ein Flask-Backend, Celery-Worker, ein Vue-3-Frontend, visuelle Workflow-Erstellung, Datensatz- und Dokumentenverwaltung, die Veröffentlichung öffentlicher Apps und Workflows sowie die Bereitstellung über OpenAPI.
 
 Was der aktuelle Codestand bereits unterstützt:
 
@@ -61,7 +61,7 @@ Was der aktuelle Codestand bereits unterstützt:
 - Aktivieren Sie Deep Research, damit die App komplexe Aufgaben zerlegt und gebundene Fähigkeiten über eine mehrstufige Ausführung koordiniert, geeignet für Szenarien, die tiefgreifendes Schlussfolgern und konkrete Ausgaben erfordern.
 - Entwerfen Sie Workflows visuell mit Knoten für LLMs, Tool-Aufrufe, Datensatzabfrage, Codeausführung, HTTP-Anfragen, Verzweigungen, Textverarbeitung, Vorlagen-Transformationen und strukturierte Parametererkennung.
 - Verwalten Sie Datensätze, laden Sie Dokumente hoch, inspizieren Sie Segmente und verbinden Sie die Abfrage mit Agenten und Workflows.
-- Durchstötern Sie öffentliche Apps, Tools und Workflows über store-artige Ansichten.
+- Durchsuchen Sie öffentliche Apps, Tools und Workflows über store-artige Ansichten.
 - Stellen Sie veröffentlichte Apps über REST und SSE über `POST /api/openapi/chat` bereit.
 
 ## Architektur

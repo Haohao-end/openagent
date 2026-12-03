@@ -54,11 +54,11 @@
 
 OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, autoria visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
 
-O que o codebase atual já suporta:
+O que a base de código atual já oferece:
 
 - Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de apps de AI.
 - Crie e gerencie apps de AI a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
-- Ative a Pesquisa Profunda (Deep Research) para que o app de componha tarefas complexas e coordene capacidades vinculadas através de execução multi-etapa, adequado para cenários que exigem raciocínio profundo e resultados concretos.
+- Ative a Pesquisa Profunda (Deep Research) para que o app decomponha tarefas complexas e coordene capacidades vinculadas através de execução multi-etapa, adequado para cenários que exigem raciocínio profundo e resultados concretos.
 - Crie fluxos de trabalho visualmente com nós para LLMs, chamadas de ferramentas, recuperação de conjuntos de dados, execução de código, requisições HTTP, ramificação, processamento de texto, transformações de template e extração estruturada de parâmetros.
 - Gerencie conjuntos de dados, envie documentos, inspecione segmentos e conecte recuperação a agentes e fluxos de trabalho.
 - Navegue por apps, ferramentas e fluxos de trabalho públicos através de visualizações estilo loja.
