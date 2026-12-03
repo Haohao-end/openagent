@@ -70,7 +70,7 @@ export default {
             expand: 'Expandir'
         },
         account: {
-            settings: 'Account Configurações',
+            settings: 'Conta Configurações',
             logout: 'Sair',
             login: 'Entrar',
             oauthBindSuccess: '{provider} vinculado com sucesso',
@@ -78,20 +78,20 @@ export default {
         }
     },
     settings: {
-        title: 'Modelo de linguagem grande',
+        title: 'Configurações',
         tabs: {
             profile: 'Perfil',
             security: 'Segurança',
-            bindings: 'Linked Accounts',
+            bindings: 'Contas vinculadas',
             devices: 'Dispositivos',
             language: 'Idioma'
         },
         profile: {
-            title: 'Modelo de linguagem grande',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            title: 'Perfil',
+            description: 'Gerencie seu perfil público, detalhes básicos da conta e e-mail vinculado.',
             avatar: 'Avatar',
-            name: 'Display Nãome',
-            email: 'Vinculado Email',
+            name: 'Nome de exibição',
+            email: 'E-mail vinculado',
             updateNamePlaceholder: 'Digite seu nome de exibição',
             changeEmail: 'Alterar e-mail',
             newEmailPlaceholder: 'Digite um novo endereço de e-mail',
@@ -99,14 +99,14 @@ export default {
             codePlaceholder: 'Digite o código de verificação de 6 dígitos',
             emailHintWithoutPassword: 'O código de verificação será enviado para seu novo e-mail e aplicado imediatamente após a verificação.',
             emailHintWithPassword: 'O código de verificação será enviado para seu novo e-mail. Você também precisa de sua senha atual para confirmar a alteração.',
-            confirmChangeEmail: 'Confirmar Email Change',
+            confirmChangeEmail: 'Confirmar alteração de e-mail',
             accountId: 'ID da conta',
-            registeredAt: 'Registered At',
-            lastLoginAt: 'Last Login',
-            lastLoginIp: 'Last Login IP'
+            registeredAt: 'Registrado em',
+            lastLoginAt: 'Último login',
+            lastLoginIp: 'IP do último login'
         },
         security: {
-            title: 'Modelo de linguagem grande',
+            title: 'Segurança',
             description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             passwordStatus: 'Password Status',
             passwordUnset: 'Não definida',
@@ -119,13 +119,13 @@ export default {
             confirmNewPassword: 'Confirmar New Password',
             currentPasswordPlaceholder: 'Digite sua senha atual para confirmação',
             newPasswordPlaceholder: 'Use 8 to 16 characters with at least one letter and one number',
-            confirmNewPasswordPlaceholder: 'Enter the new password again',
+            confirmNewPasswordPlaceholder: 'Digite a nova senha novamente',
             forgotPasswordHint: 'Se você esquecer sua senha, pode redefini-la pela página de login com um código de verificação por e-mail.',
             submitSetPassword: 'Set Password',
             submitUpdatePassword: 'Atualizar Password'
         },
         bindings: {
-            title: 'Modelo de linguagem grande',
+            title: 'Contas Vinculadas',
             description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             boundAt: 'Linked at {time}',
             unboundHint: 'Ainda não vinculado. Você pode usá-lo para um login mais rápido.',
@@ -136,7 +136,7 @@ export default {
             unbind: 'Unlink'
         },
         devices: {
-            title: 'Modelo de linguagem grande',
+            title: 'Dispositivos',
             description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             legacySessionCapableWarning: 'Sua credencial atual é legada. Faça login novamente antes de usar "Sair de outros dispositivos". Você ainda pode revisar sessões atuais e sair delas uma por uma.',
             currentLegacyWarning: 'Este dispositivo ainda usa uma credencial legada, então o primeiro horário de login e a expiração da sessão podem estar incompletos. Faça login novamente para ver os detalhes completos da sessão.',
@@ -157,15 +157,16 @@ export default {
             newIpTag: 'Novo IP'
         },
         language: {
-            title: 'Modelo de linguagem grande',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            title: 'Idioma',
+            description: 'Escolha o idioma de exibição da interface. As alterações são aplicadas imediatamente e salvas neste navegador.',
             label: 'Idioma de exibição',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+            help: 'Se nenhum idioma for salvo, o aplicativo sempre usará o Chinês Simplificado como padrão e não seguirá o idioma do navegador automaticamente.',
             defaultTag: 'Padrão',
             options: {
                 zhCN: 'Simplified Chinese',
                 enUS: 'English',
-                zhTW: 'Traditional Chinese (Taiwan)'
+                zhTW: 'Traditional Chinese (Taiwan)',
+                ptBR: 'Português (Brasil)'
             }
         },
         sessionMeta: {
@@ -197,7 +198,7 @@ export default {
         }
     },
     space: {
-        title: 'Modelo de linguagem grande',
+        title: 'My Space',
         createApp: 'Criar AI App',
         createTool: 'Criar Personalizado Plugin',
         createWorkflow: 'Criar Workflow',
@@ -353,7 +354,7 @@ export default {
             }
         },
         datasets: {
-            title: 'Modelo de linguagem grande',
+            title: 'Datasets',
             empty: 'Nenhum aplicativo ainda',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
@@ -381,7 +382,7 @@ export default {
                 descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
             },
             documents: {
-                title: 'Modelo de linguagem grande',
+                title: 'Knowledge Base Documents',
                 loadFailed: 'Falha ao carregar aplicativo',
                 recallTest: 'Recall Test',
                 addFile: 'Adicionar arquivo',
@@ -418,7 +419,7 @@ export default {
                     segments: 'Não segments available'
                 },
                 create: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Add File',
                     steps: {
                         upload: 'Enviar',
                         segment: 'Segment Configurações',
@@ -433,7 +434,7 @@ export default {
                     automaticTitle: 'Automatic segmentation and cleaning',
                     automaticDescription: 'Regras automáticas de segmentação e pré-processamento',
                     customTitle: 'Personalizado',
-                    customDescription: 'Personalizado segmentation rules, chunk length, and preprocessing rules',
+                    customDescription: 'Personalizado regras de segmentação, tamanho do chunk e regras de pré-processamento',
                     separatorLabel: 'Segment separators',
                     separatorRequired: 'Segment separator is required',
                     separatorPlaceholder: 'Digite um separador e pressione Enter',
@@ -455,7 +456,7 @@ export default {
                     confirm: 'Confirmar'
                 },
                 hitTesting: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Recall Test',
                     description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
                     sourceText: 'Textoo fonte',
                     retrievalSettings: 'Configurações de recuperação',
@@ -476,7 +477,7 @@ export default {
                     save: 'Salvar'
                 },
                 renameModal: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Rename',
                     nameLabel: 'Nãome',
                     nameRequired: 'Digite um nome para o MCP',
                     detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
@@ -486,7 +487,7 @@ export default {
                     save: 'Salvar'
                 },
                 segments: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Document Segments',
                     documentPrefix: 'Documento /',
                     segmentCount: '{count} segments',
                     hitCount: '{count} acessos',
@@ -515,7 +516,7 @@ export default {
                 }
             },
             tools: {
-                title: 'Modelo de linguagem grande',
+                title: 'Plugin Marketplace',
                 createButton: 'Adicionar MCP',
                 empty: 'Nenhum aplicativo ainda',
                 loading: 'Carregando',
@@ -605,13 +606,13 @@ export default {
             tryQuestion3: 'O que você pode fazer?'
         },
         intent: {
-            title: 'Modelo de linguagem grande',
+            title: 'I have identified a current intent from your recent conversation:',
             confidence: 'Confiança: {percent}%',
             cta: 'Você pode continuar clicando nas ações recomendadas abaixo:',
             fallback: 'Continue explorando o que você precisa'
         },
         conversation: {
-            title: 'Modelo de linguagem grande',
+            title: 'Current conversation',
             loading: 'Carregando conversation info...',
             empty: 'Nenhum aplicativo ainda',
             idLabel: 'Conversation ID',
@@ -641,7 +642,7 @@ export default {
         }
     },
     conversationSearch: {
-        title: 'Modelo de linguagem grande',
+        title: 'Conversation Search',
         placeholder: 'Como o prompt deve ser escrito ou melhorado?',
         searchFailed: 'Não foi possível pesquisar conversas. Tente novamente.',
         loadFailed: 'Falha ao carregar aplicativo',
@@ -651,7 +652,7 @@ export default {
         questionPrefix: 'Q',
         answerPrefix: 'A',
         matchedLabels: {
-            title: 'Modelo de linguagem grande',
+            title: 'Title',
             app: 'App',
             agent: 'Agent · {name}'
         }
@@ -665,7 +666,7 @@ export default {
         noRunResults: 'This workflow has no debug results yet',
         nodeResults: 'Nãode outputs',
         callableTrace: {
-            title: 'Modelo de linguagem grande',
+            title: 'Callable trace',
             types: {
                 chain: 'Chain',
                 llm: 'LLM',
@@ -779,7 +780,7 @@ export default {
             trim: 'Trim spaces',
             lower: 'Lowercase',
             upper: 'Uppercase',
-            title: 'Modelo de linguagem grande'
+            title: 'Title case'
         },
         requestTitle: 'Solicitação basics',
         requestHeaders: 'HEADERS',
@@ -787,7 +788,7 @@ export default {
         requestBody: 'BODY',
         outputFields: 'Output fields',
         ifElse: {
-            title: 'Modelo de linguagem grande',
+            title: 'Condition branches',
             conditions: 'Conditions',
             addCondition: 'Adicionar condição',
             deleteCondition: 'Excluir condition',
@@ -797,7 +798,7 @@ export default {
         modelConfig: {
             loadFailed: 'Falha ao carregar aplicativo',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
-            title: 'Modelo de linguagem grande',
+            title: 'Model Settings',
             model: 'Model',
             placeholder: 'Como o prompt deve ser escrito ou melhorado?',
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
@@ -812,7 +813,7 @@ export default {
             editorTitle: 'Editar Código',
             editTooltip: 'Clique na área de código para editar o código',
             valid: 'ID de mensagem exclusivo',
-            invalid: 'ID de mensagem exclusivo',
+            invalid: '{count} erros',
             openEditor: 'Clique para editar código',
             rule1: 'O nome da função deve ser `main(params)`',
             rule2: 'Build logic from the input parameters and return a dictionary with `return`',
@@ -820,17 +821,17 @@ export default {
             python: 'Python'
         },
         templateTransform: {
-            title: 'Modelo de linguagem grande',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?'
+            title: 'Transformação de Template',
+            help: 'Um template de string para processar e transformar. O formato deve seguir as convenções do jinja2, e você pode usar {{parameter_name}} para referenciar variáveis.',
+            placeholder: 'Você pode concatenar os parâmetros inseridos abaixo com separadores para produzir uma saída de string. Insira {{parameter_name}} para referenciar o valor do parâmetro correspondente.',
         },
         prompt: {
-            title: 'Modelo de linguagem grande',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?'
+            title: 'Prompt',
+            help: 'Envie como uma mensagem humana para o LLM. Você pode usar {{parameter_name}} para inserir variáveis referenciadas ou criadas.',
+            placeholder: 'Escreva o prompt para o modelo para que ele possa realizar a tarefa alvo. Insira {{parameter_name}} para referenciar o valor do parâmetro correspondente.',
         },
         datasetRetrieval: {
-            title: 'Modelo de linguagem grande',
+            title: 'Retrieval Settings',
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
             strategyHybrid: 'ID de mensagem exclusivo',
             strategyFullText: 'Textoo completo',
@@ -852,7 +853,7 @@ export default {
             limitExceeded: 'Você já vinculou mais de 5 bases de conhecimento.'
         },
         toolNode: {
-            title: 'Modelo de linguagem grande',
+            title: 'Bind Plugin',
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
             customTool: 'Personalizado Plugins',
             builtinTool: 'Built-in Plugins',
@@ -907,7 +908,7 @@ export default {
             requiredLabel: 'Obrigatório'
         },
         variableAssigner: {
-            title: 'Modelo de linguagem grande',
+            title: 'Assigned Variables',
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
             outputHelp: 'A saída corresponderá automaticamente às variáveis atribuídas.'
         },
@@ -925,57 +926,57 @@ export default {
         },
         nodePalette: {
             start: {
-                title: 'Modelo de linguagem grande',
+                title: 'Start Node',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             llm: {
-                title: 'Modelo de linguagem grande',
+                title: 'Large Language Model',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             tool: {
-                title: 'Modelo de linguagem grande',
+                title: 'Plugin',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             datasetRetrieval: {
-                title: 'Modelo de linguagem grande',
+                title: 'Knowledge Search',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             templateTransform: {
-                title: 'Modelo de linguagem grande',
+                title: 'Template Transform',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             httpRequest: {
-                title: 'Modelo de linguagem grande',
+                title: 'HTTP Request',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             code: {
-                title: 'Modelo de linguagem grande',
+                title: 'Python Code',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             textProcessor: {
-                title: 'Modelo de linguagem grande',
+                title: 'Text Processing',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             variableAssigner: {
-                title: 'Modelo de linguagem grande',
+                title: 'Assign Variable',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             parameterExtractor: {
-                title: 'Modelo de linguagem grande',
+                title: 'Parameter Extraction',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             ifElse: {
-                title: 'Modelo de linguagem grande',
+                title: 'Condition Branch',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             end: {
-                title: 'Modelo de linguagem grande',
+                title: 'End Node',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             }
         }
     },
     openapi: {
-        title: 'Modelo de linguagem grande',
+        title: 'Open API',
         nav: {
             quickStart: 'Início rápido',
             apiKeys: 'API Chaves'
@@ -1043,7 +1044,7 @@ export default {
             overviewTitle: 'Overview',
             overviewDescription: 'Principais métricas para os últimos 7 dias',
             prerequisitesTitle: 'Prerequisites',
-            prerequisitesDescription: 'Before you start, make sure you have completed the following steps:',
+            prerequisitesDescription: 'Antes de começar, certifique-se de que concluiu os seguintes passos:',
             prerequisite1: 'Crie um token de acesso pessoal (chave de API)',
             prerequisite2: 'Crie e publique um aplicativo de IA no OpenAgent',
             prerequisite3: 'Get the app_id from the app URL',
@@ -1053,7 +1054,7 @@ export default {
             apiEndpointTitle: 'API Fimpoint',
             requestParamsTitle: 'Solicitação Parâmetros',
             queryDescription: 'A pergunta do usuário ou conteúdo de entrada',
-            streamDescription: 'Whether to use streaming responses. Padrãos to false.',
+            streamDescription: 'Se deve usar respostas em streaming. O padrão é false.',
             responseFieldsTitle: 'Resposta Fields',
             examplesTitle: 'Exemplos',
             responseFields: {
@@ -1110,7 +1111,7 @@ export default {
     },
     chat: {
         callableTrace: {
-            title: 'Modelo de linguagem grande',
+            title: 'Callable trace',
             types: {
                 chain: 'Chain',
                 llm: 'LLM',
@@ -1134,7 +1135,7 @@ export default {
             parent: 'Parent call: {id}'
         },
         messageTrace: {
-            title: 'Modelo de linguagem grande',
+            title: 'Message Trace',
             status: 'Status',
             latency: 'Latência de resposta em segundos',
             tokens: 'Total Tokens',
@@ -1146,7 +1147,7 @@ export default {
             noSpans: 'Não span execution data available'
         },
         compareMessages: {
-            title: 'Modelo de linguagem grande',
+            title: 'Compare Messages',
             target: 'Target Run',
             base: 'Base Run',
             metric: 'Metric',
@@ -1167,7 +1168,7 @@ export default {
             loadFailed: 'Falha ao carregar aplicativo'
         },
         replayMessage: {
-            title: 'Modelo de linguagem grande',
+            title: 'Replay Message & Config Patch',
             query: 'Input Consulta',
             presetPrompt: 'Preset Prompt Patch',
             presetPromptPlaceholder: 'Deixe vazio para manter o prompt original',
@@ -1178,7 +1179,7 @@ export default {
             executeFailed: 'Falha ao executar a reprodução'
         },
         feedback: {
-            title: 'Modelo de linguagem grande',
+            title: 'Submit Feedback',
             like: 'Gostei',
             dislike: 'Não gostei',
             contentPlaceholder: 'Adicione o conteúdo do segmento do documento aqui',
@@ -1268,7 +1269,7 @@ export default {
             fallbackStepTitle: 'Deep execution step',
             todoSummary: '{count} todos',
             totalSteps: '{count} deep execution steps',
-            title: 'Modelo de linguagem grande',
+            title: 'Deep Thinking Timeline',
             empty: 'Nenhum aplicativo ainda',
             running: 'Em execução',
             generatedImages: 'Generated images',
@@ -1287,7 +1288,7 @@ export default {
         deepThinking: {
             collapse: 'Recolher thinking',
             thinking: 'Pensando...',
-            finished: 'Pensamento profundo concluído ({latência}s)',
+            finished: 'Pensamento profundo concluído ({latency}s)',
             waiting: 'Pensamento profundo em andamento. Aguarde...'
         },
         gallery: {
@@ -1303,7 +1304,7 @@ export default {
     },
     store: {
         workflows: {
-            title: 'Modelo de linguagem grande',
+            title: 'Workflow Marketplace',
             tags: 'Etiquetas:',
             searchPlaceholder: 'Pesquisar aplicativos',
             loadFailed: 'Falha ao carregar aplicativo',
@@ -1324,7 +1325,7 @@ export default {
             loadGraphFailed: 'Falha ao carregar o gráfico do fluxo de trabalho'
         },
         skills: {
-            title: 'Modelo de linguagem grande',
+            title: 'Skills Marketplace',
             all: 'Todos',
             searchPlaceholder: 'Pesquisar aplicativos',
             empty: 'Nenhum aplicativo ainda',
@@ -1347,7 +1348,7 @@ export default {
             }
         },
         tools: {
-            title: 'Modelo de linguagem grande',
+            title: 'Plugin Marketplace',
             createButton: 'Adicionar MCP',
             all: 'Todos',
             searchPlaceholder: 'Pesquisar aplicativos',
@@ -1360,7 +1361,7 @@ export default {
             required: 'Obrigatório'
         },
         mcp: {
-            title: 'Modelo de linguagem grande',
+            title: 'MCP Marketplace',
             createButton: 'Adicionar MCP',
             all: 'Todos',
             searchPlaceholder: 'Pesquisar aplicativos',
@@ -1429,12 +1430,12 @@ export default {
             notDebugged: 'Não depurado'
         },
         detail: {
-            title: 'Modelo de linguagem grande',
+            title: 'App Orchestration',
             configLoadFailed: 'Falha ao carregar a configuração do aplicativo. Tente novamente.',
             autoLayout: 'Auto layout'
         },
         debug: {
-            title: 'Modelo de linguagem grande',
+            title: 'Preview & Debug',
             longTermMemory: 'Long-Term Memory',
             longTermMemoryPlaceholder: 'Digite a memória de longo prazo para esta sessão de depuração',
             summaryLoadFailed: 'Falha ao carregar a memória de longo prazo. Tente novamente.',
@@ -1450,69 +1451,69 @@ export default {
         },
         analysis: {
             loadFailed: 'Falha ao carregar aplicativo',
-            title: 'Modelo de linguagem grande',
+            title: 'Analytics Dashboard',
             description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             recentSevenDays: 'Intervalo: Últimos 7 dias',
             overviewTitle: 'Overview Metrics',
             overviewDescription: 'Principais métricas para os últimos 7 dias',
             detailsTitle: 'Detailed Metrics',
-            detailsDescription: 'Trend distribution and key statistical signals',
+            detailsDescription: 'Distribuição de tendências e principais sinais estatísticos',
             cardPeriod: 'Últimos 7 dias',
             peakAndAverage: 'Peak {peak} · Avg {average}',
             noTrendData: 'Não trend data',
             trendCards: {
                 totalMessages: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Total Sessions',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'sessions'
                 },
                 activeAccounts: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Active Users',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'users'
                 },
                 avgConversationMessages: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Avg Session Interactions',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'times'
                 },
                 averageLatency: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Avg Response Latency',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'seconds'
                 },
                 ragRetrievalLatency: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Avg RAG Retrieval Latency',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'seconds'
                 },
                 ragHitRate: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'RAG Hit Rate',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: '%'
                 },
                 ragEmptyResultRate: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'RAG Empty Result Rate',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: '%'
                 },
                 ragFailureRate: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'RAG Retrieval Failure Rate',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: '%'
                 },
                 toolCallSuccessRate: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Tool Call Success Rate',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: '%'
                 },
                 tokenOutputRate: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Token Output Rate',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'Ts/s'
                 },
                 costConsumption: {
-                    title: 'Modelo de linguagem grande',
+                    title: 'Cost Consumption',
                     help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
                     unit: 'RMB'
                 }
@@ -1533,7 +1534,7 @@ export default {
                 configured: 'Configured'
             },
             web: {
-                title: 'Modelo de linguagem grande',
+                title: 'Web App',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
                 noUrl: 'O aplicativo não foi publicado, então não há link disponível',
                 regenerate: 'Regenerar',
@@ -1541,7 +1542,7 @@ export default {
                 visit: 'Visit now'
             },
             square: {
-                title: 'Modelo de linguagem grande',
+                title: 'App Marketplace',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
                 share: 'Share to Marketplace',
                 unshare: 'Remove from Marketplace',
@@ -1562,10 +1563,10 @@ export default {
                 actionFailed: 'Ação falhou'
             },
             wechat: {
-                title: 'Modelo de linguagem grande',
+                title: 'WeChat Official Account (Subscription / Service)',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
                 configureNow: 'Configure now',
-                modalTitle: 'WeChat Official Account Configuration',
+                modalTitle: 'Configuração do WeChat Official Account',
                 serverIp: 'Server IP',
                 serverUrl: 'Server URL',
                 appIdOptional: 'Developer ID (AppID) - Optional',
@@ -1579,7 +1580,7 @@ export default {
             }
         },
         versions: {
-            title: 'Modelo de linguagem grande',
+            title: 'Version Comparison',
             description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             loadFailed: 'Falha ao carregar aplicativo',
             currentApp: 'Current app: {name}',
@@ -1646,7 +1647,7 @@ export default {
                 unnamedTool: 'Unnamed plugin',
                 unnamedWorkflow: 'Unnamed workflow',
                 unnamedDataset: 'Unnamed dataset',
-                noTools: 'Não plugins configured',
+                noTools: 'Não há plugins configurados',
                 noWorkflows: 'Não workflows configured',
                 noDatasets: 'Não datasets configured',
                 openingStatement: 'Opening message',
@@ -1667,7 +1668,7 @@ export default {
                 suggestedAfterAnswerEnabled: 'Acompanhamento sugerido questions will be generated.',
                 suggestedAfterAnswerDisabled: 'Acompanhamento sugerido questions will not be generated.',
                 unknownProvider: 'Desconhecido provider',
-                noToolDescription: 'Não plugin description',
+                noToolDescription: 'Não há descrição de ferramentas',
                 noDescription: 'Sem descrição',
                 reviewConfig: 'Revisar configuração',
                 inputReview: 'Input Review',
@@ -1747,7 +1748,7 @@ export default {
             descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
         },
         publishHistory: {
-            title: 'Modelo de linguagem grande',
+            title: 'Publish History',
             recentEdited: 'Last edited · {time}',
             totalRecords: '{count} publish records',
             version: 'Version',
@@ -1761,7 +1762,7 @@ export default {
             loadFailed: 'Falha ao carregar aplicativo',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
             unsetModel: 'Não model selected',
-            title: 'Modelo de linguagem grande',
+            title: 'Model Settings',
             modelLabel: 'Model',
             modelPlaceholder: 'Escolha o modelo de linguagem para este agente',
             parametersTitle: 'Parâmetros',
@@ -1790,7 +1791,7 @@ export default {
         promptCompareModel: {
             loadFailed: 'Falha ao carregar aplicativo',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
-            title: 'Modelo de linguagem grande',
+            title: 'Compare Model',
             modelLabel: 'Model',
             modelPlaceholder: 'Escolha o modelo de linguagem para este agente',
             parametersTitle: 'Parâmetros',
@@ -1800,7 +1801,7 @@ export default {
             unsetModel: 'Não model selected'
         },
         presetPrompt: {
-            title: 'Modelo de linguagem grande',
+            title: 'Prompt & Reply Logic',
             compareDebug: 'Prompt Comparar Depurar',
             placeholder: 'Como o prompt deve ser escrito ou melhorado?',
             replaceFailed: 'Falha ao substituir o prompt predefinido',
@@ -1808,7 +1809,7 @@ export default {
             readonlyEmpty: 'Nenhum prompt ou lógica de resposta configurado'
         },
         abilities: {
-            title: 'Modelo de linguagem grande',
+            title: 'App Capabilities',
             previewMode: 'Preview Mode',
             status: 'Status',
             emptyDescription: 'Sem descrição',
@@ -1819,7 +1820,7 @@ export default {
             invokeA2A: 'A2A',
             invokeTool: 'Ferramenta',
             tools: {
-                title: 'Modelo de linguagem grande',
+                title: 'Plugins',
                 empty: 'Nenhum aplicativo ainda',
                 addTitle: 'Vincular agentes',
                 createCustomPlugin: 'Criar plugin personalizado',
@@ -1841,7 +1842,7 @@ export default {
                 loadFailed: 'Falha ao carregar aplicativo'
             },
             mcp: {
-                title: 'Modelo de linguagem grande',
+                title: 'MCP',
                 empty: 'Nenhum aplicativo ainda',
                 loadFailed: 'Falha ao carregar aplicativo',
                 deleteConfirmTitle: 'Excluir este MCP?',
@@ -1921,9 +1922,9 @@ export default {
                 }
             },
             skills: {
-                title: 'Modelo de linguagem grande',
+                title: 'Skills',
                 empty: 'Nenhum aplicativo ainda',
-                noDescription: 'Sem descrição provided',
+                noDescription: 'Sem descrição fornecida',
                 duplicateWarning: 'This skill has already been added to the app',
                 addedSuccess: 'Skill added',
                 detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
@@ -1944,7 +1945,7 @@ export default {
                 noAvailable: 'Não skills available'
             },
             agents: {
-                title: 'Modelo de linguagem grande',
+                title: 'Agent Apps',
                 empty: 'Nenhum aplicativo ainda',
                 duplicateWarning: 'This agent has already been added to the app',
                 addedSuccess: 'Agent app added',
@@ -1963,7 +1964,7 @@ export default {
                 noAvailable: 'Não bindable agent apps'
             },
             workflows: {
-                title: 'Modelo de linguagem grande',
+                title: 'Workflows',
                 empty: 'Nenhum aplicativo ainda',
                 maxReached: 'At most 5 workflows can be linked',
                 selectTitle: 'Selecionar conjuntos de dados referenciados',
@@ -1973,7 +1974,7 @@ export default {
                 add: 'Add'
             },
             datasets: {
-                title: 'Modelo de linguagem grande',
+                title: 'Datasets',
                 empty: 'Nenhum aplicativo ainda',
                 maxReached: 'At most 5 datasets can be linked',
                 selectTitle: 'Selecionar conjuntos de dados referenciados',
@@ -1991,13 +1992,13 @@ export default {
                 minScore: 'Min Match Score'
             },
             longTermMemory: {
-                title: 'Modelo de linguagem grande',
+                title: 'Long-Term Memory',
                 on: 'On',
                 off: 'Off',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             opening: {
-                title: 'Modelo de linguagem grande',
+                title: 'Opening',
                 statementLabel: 'Opening message',
                 statementTooltip: 'A mensagem de abertura é a primeira mensagem exibida pelo agente quando uma conversa começa.',
                 statementPlaceholder: 'Digite a mensagem de abertura para este aplicativo de IA',
@@ -2006,30 +2007,30 @@ export default {
                 questionPlaceholder: 'Digite uma pergunta de abertura sugerida'
             },
             suggestedAfterAnswer: {
-                title: 'Modelo de linguagem grande',
+                title: 'Suggested Questions',
                 on: 'On',
                 off: 'Off',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             speechToText: {
-                title: 'Modelo de linguagem grande',
+                title: 'Speech-to-Text',
                 on: 'On',
                 off: 'Off',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
             },
             textToSpeech: {
-                title: 'Modelo de linguagem grande',
+                title: 'Text-to-Speech',
                 on: 'On',
                 off: 'Off',
                 description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
-                settings: 'Voice Configurações',
+                settings: 'Configurações de voz',
                 voiceSettings: 'Voice',
                 voiceHelp: 'Diferentes vozes se adequam a cenários diferentes. Escolha a que corresponde ao seu caso de uso.',
                 autoPlay: 'Auto play',
                 autoPlayHelp: 'Automatically play audio after the agent finishes responding'
             },
             review: {
-                title: 'Modelo de linguagem grande',
+                title: 'Content Review',
                 modalTitle: 'Content Review',
                 on: 'On',
                 off: 'Off',
@@ -2046,7 +2047,7 @@ export default {
             readonly: {
                 unnamedTool: 'Unnamed tool',
                 unknownProvider: 'Desconhecido provider',
-                noTools: 'Não plugins configured',
+                noTools: 'Não há plugins configurados',
                 unnamedMcpBinding: 'Unnamed MCP binding',
                 noDescription: 'Sem descrição',
                 unsetAddress: 'Não address configured',
@@ -2055,7 +2056,7 @@ export default {
                 toolCount: '{count} ferramentas',
                 noSkills: 'Não skills configured',
                 unnamedAgent: 'Unnamed agent',
-                noAgentBindings: 'Não agent apps configured',
+                noAgentBindings: 'Não há aplicativos agent configurados',
                 unnamedWorkflow: 'Unnamed workflow',
                 noWorkflows: 'Não workflows configured',
                 unnamedDataset: 'Unnamed dataset',
@@ -2073,7 +2074,7 @@ export default {
     },
     publicApps: {
         list: {
-            title: 'Modelo de linguagem grande',
+            title: 'App Marketplace',
             tags: 'Etiquetas:',
             searchPlaceholder: 'Pesquisar aplicativos',
             loadAppsFailed: 'Falha ao carregar aplicativos',
