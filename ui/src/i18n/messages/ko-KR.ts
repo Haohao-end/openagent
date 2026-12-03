@@ -177,6 +177,9 @@ export default {
         enUS: '영어',
         zhTW: '중국어 번체(대만)',
         ptBR: '포르투갈어(브라질)',
+        jaJP: '일본어',
+        deDE: '독일어',
+        koKR: '한국어',
       },
     },
     sessionMeta: {

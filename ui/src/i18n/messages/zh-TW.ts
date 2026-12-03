@@ -166,7 +166,10 @@ export default {
                 zhCN: '簡體中文',
                 enUS: 'English',
                 zhTW: '繁體中文（台灣）',
-                ptBR: 'Português (Brasil)'
+                ptBR: 'Português (Brasil)',
+                jaJP: '日文',
+                deDE: '德文',
+                koKR: '韓文'
             }
         },
         sessionMeta: {

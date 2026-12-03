@@ -177,6 +177,9 @@ export default {
         enUS: '英語',
         zhTW: '繁体字中国語（台湾）',
         ptBR: 'ポルトガル語（ブラジル）',
+        jaJP: '日本語',
+        deDE: 'ドイツ語',
+        koKR: '韓国語',
       },
     },
     sessionMeta: {

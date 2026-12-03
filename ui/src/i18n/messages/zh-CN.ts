@@ -171,6 +171,9 @@ export default {
         enUS: 'English',
         zhTW: '繁體中文（台灣）',
         ptBR: 'Português (Brasil)',
+        jaJP: '日语',
+        deDE: '德语',
+        koKR: '韩语',
       },
     },
     sessionMeta: {
