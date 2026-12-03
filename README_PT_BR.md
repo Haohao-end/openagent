@@ -265,6 +265,9 @@ O repositório já inclui testes automatizados de backend e frontend.
 
 ## Contato
 
+- Link do Projeto: https://github.com/Haohao-end/openagent
+- Site: https://openllm.cloud
+- Documentação da API: https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
 - DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## Agradecimentos
