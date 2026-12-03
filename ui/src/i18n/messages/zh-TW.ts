@@ -821,13 +821,13 @@ export default {
         },
         templateTransform: {
             title: '轉換模板',
-            help: '需要處理並轉換字串的模板，格式必須符合 jinja2 的模板要求，可以使用 {\'{{参数名}}\'} 引用變數。',
-            placeholder: '支援使用連線符拼接輸入框中輸入的參數，組合成字串輸出。透過插入 {\'{{参数名}}\'} 可以引用對應的參數值。'
+            help: '需要處理並轉換字串的模板，格式必須符合 jinja2 的模板要求，可以使用 {\'{{parameter_name}}\'} 引用變數。',
+            placeholder: '支援使用連線符拼接輸入框中輸入的參數，組合成字串輸出。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。'
         },
         prompt: {
             title: '提示詞',
-            help: '作為人類訊息傳遞給大語言模型，可以使用 {\'{{参数名}}\'} 插入引用/建立的變數。',
-            placeholder: '編寫大模型的提示詞，使大模型實現對應的功能。透過插入 {\'{{参数名}}\'} 可以引用對應的參數值。'
+            help: '作為人類訊息傳遞給大語言模型，可以使用 {\'{{parameter_name}}\'} 插入引用/建立的變數。',
+            placeholder: '編寫大模型的提示詞，使大模型實現對應的功能。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。'
         },
         datasetRetrieval: {
             title: '搜尋設定',
@@ -1459,7 +1459,7 @@ export default {
             detailsTitle: '詳細指標',
             detailsDescription: '趨勢分布與關鍵統計特徵',
             cardPeriod: '近 7 天',
-            peakAndAverage: '峰值 {peak} · 均值 {average}',
+            peakAndAverage: '最高值 {peak} · 平均值 {average}',
             noTrendData: '目前沒有趨勢資料',
             trendCards: {
                 totalMessages: {

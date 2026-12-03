@@ -809,7 +809,7 @@ export default {
       title: 'Modelleinstellungen',
       model: 'Modell',
       placeholder: 'Wählen Sie die von diesem Agenten verwendete LLM',
-      help: 'Wählen Sie ein anderes Large Language Model als Basis-Modell für diesen Knoten.',
+      help: 'Wählen Sie ein anderes großes Sprachmodell als Basismodell für diesen Knoten.',
       parameters: 'Parameter',
       parameterValue: 'Wählen Sie einen Parameterwert',
       stringValue: 'Geben Sie einen Parameterwert ein',
@@ -948,7 +948,7 @@ export default {
         description: 'Der Einstiegsknoten des Workflows, verwendet zur Definition von Workflow-Eingaben und weiteren Informationen.',
       },
       llm: {
-        title: 'Large Language Model',
+        title: 'Großes Sprachmodell',
         description: 'Ruft eine LLM auf, um basierend auf den Eingangsparametern und dem Prompt eine Antwort zu generieren.',
       },
       tool: {

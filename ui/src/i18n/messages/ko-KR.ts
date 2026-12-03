@@ -763,8 +763,8 @@ export default {
       not_equals: '다름',
       contains: '포함',
       not_contains: '미포함',
-      starts_with: '시작 (Starts with)',
-      ends_with: '끝남 (Ends with)',
+      starts_with: '다음으로 시작',
+      ends_with: '다음으로 끝남',
       is_empty: '비어 있음',
       is_not_empty: '비어 있지 않음',
       greater_than: '더 큼',
@@ -838,7 +838,7 @@ export default {
     },
     prompt: {
       title: '프롬프트',
-      help: 'LLM 에_human 메시지_로 전달됩니다. {\'{{parameter_name}}\'} 을 사용하여 참조하거나 생성된 변수를 삽입할 수 있습니다.',
+      help: 'LLM에 사용자 메시지로 전달합니다. {\'{{parameter_name}}\'}을 사용하여 참조하거나 생성한 변수를 삽입할 수 있습니다.',
       placeholder:
         '모델의 프롬프트를 작성하여 대상 작업을 수행하게 합니다. {\'{{parameter_name}}\'} 을 삽입하여 해당 매개변수 값을 참조하세요.',
     },
@@ -1669,7 +1669,7 @@ export default {
         disabled: '비활성',
         added: '추가됨',
         removed: '제거됨',
-        retained: '보유',
+        retained: '유지됨',
         retrievalStrategy: '검색 전략',
         retrievalStrategies: {
           fullText: '전체 텍스트',
