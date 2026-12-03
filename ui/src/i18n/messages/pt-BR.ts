@@ -35,7 +35,7 @@ export default {
         status: {
             noRecord: 'Nenhum registro',
             unknown: 'Desconhecido',
-            unknownIp: 'Desconhecido IP',
+            unknownIp: 'IP desconhecido',
             unknownDevice: 'Dispositivo desconhecido',
             currentDevice: 'Dispositivo atual',
             onlineSession: 'Sessão online',
@@ -107,7 +107,7 @@ export default {
         },
         security: {
             title: 'Segurança',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            description: 'Defina sua senha e verifique o status de segurança da conta.',
             passwordStatus: 'Status da senha',
             passwordUnset: 'Não definida',
             passwordSet: 'Definida',
@@ -116,17 +116,17 @@ export default {
             currentPassword: 'Senha atual',
             newPassword: 'Nova senha',
             setPassword: 'Definir senha',
-            confirmNewPassword: 'Confirmar New Password',
+            confirmNewPassword: 'Confirmar nova senha',
             currentPasswordPlaceholder: 'Digite sua senha atual para confirmação',
             newPasswordPlaceholder: 'Use de 8 a 16 caracteres, com pelo menos uma letra e um número',
             confirmNewPasswordPlaceholder: 'Digite a nova senha novamente',
             forgotPasswordHint: 'Se você esquecer sua senha, pode redefini-la pela página de login com um código de verificação por e-mail.',
             submitSetPassword: 'Definir senha',
-            submitUpdatePassword: 'Atualizar Password'
+            submitUpdatePassword: 'Atualizar senha'
         },
         bindings: {
             title: 'Contas Vinculadas',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            description: 'Gerencie os métodos de login de terceiros e evite perder o acesso à sua conta.',
             boundAt: 'Vinculado em {time}',
             unboundHint: 'Ainda não vinculado. Você pode usá-lo para um login mais rápido.',
             lockoutWarning: 'Esta conta não tem senha nem outro método de login vinculado. Defina uma senha ou vincule outro método antes de desvincular este.',
@@ -137,15 +137,15 @@ export default {
         },
         devices: {
             title: 'Dispositivos',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            description: 'Consulte os dispositivos ativos, o histórico recente de login e os alertas de risco de novos IPs.',
             legacySessionCapableWarning: 'Sua credencial atual é legada. Faça login novamente antes de usar "Sair de outros dispositivos". Você ainda pode revisar sessões atuais e sair delas uma por uma.',
             currentLegacyWarning: 'Este dispositivo ainda usa uma credencial legada, então o primeiro horário de login e a expiração da sessão podem estar incompletos. Faça login novamente para ver os detalhes completos da sessão.',
             latestUnusualLoginAlert: 'Foi detectado um login recente de um IP novo: {ip} às {time}. Se não foi você, altere sua senha e saia de outros dispositivos imediatamente. Uma notificação também será enviada para seu e-mail vinculado.',
             onlineDevices: 'Dispositivos online',
             noManageableDevices: 'Nenhum dispositivo gerenciável',
             recentLoginHistory: 'Histórico recente de login',
-            searchPlaceholder: 'Pesquisar aplicativos',
-            noLoginHistory: 'Não sign-in history',
+            searchPlaceholder: 'Pesquisar por IP, local, dispositivo ou navegador',
+            noLoginHistory: 'Nenhum histórico de login',
             loginAt: 'Login em {time}',
             lastActiveAt: 'Última atividade em {time}',
             revoke: 'Encerrar sessão',
@@ -187,23 +187,23 @@ export default {
             enterCurrentPasswordForEmailChange: 'Digite sua senha atual para confirmar a alteração de e-mail',
             enterNewPassword: 'Digite uma nova senha',
             passwordMismatch: 'As duas novas senhas não coincidem',
-            passwordRuleInvalid: 'ID de mensagem exclusivo',
+            passwordRuleInvalid: 'Use de 8 a 16 caracteres, com pelo menos uma letra e um número',
             deviceLoadError: 'Falha ao carregar dados do dispositivo. Atualize a página e tente novamente.',
             confirmUnbind: 'Desvincular {provider}? Você não poderá mais usá-lo para fazer login nesta conta.',
             confirmRevokeSession: 'Sair de {device}? Ele precisará fazer login novamente em seguida.',
             confirmRevokeOthers: 'Sair de todos os outros dispositivos exceto o atual?'
         },
         history: {
-            statusAll: 'Todos Statuses'
+            statusAll: 'Todos os status'
         }
     },
     space: {
         title: 'Meu Espaço',
-        createApp: 'Criar AI App',
-        createTool: 'Criar Personalizado Plugin',
-        createWorkflow: 'Criar Workflow',
+        createApp: 'Criar aplicativo de IA',
+        createTool: 'Criar plugin personalizado',
+        createWorkflow: 'Criar fluxo de trabalho',
         createMcp: 'Criar MCP',
-        createDataset: 'Criar Conjunto de dados',
+        createDataset: 'Criar base de conhecimento',
         nav: {
             apps: 'Faça login para ver seus agentes.',
             tools: 'Faça login para ver seus plugins.',
@@ -211,7 +211,7 @@ export default {
             mcp: 'Faça login para ver seus recursos de MCP.',
             datasets: 'Faça login para ver seus conjuntos de dados.'
         },
-        searchPlaceholder: 'Pesquisar aplicativos',
+        searchPlaceholder: 'Pesquisar por palavra-chave',
         tools: {
             openapiSchemaExampleTitle: 'Esquema OpenAPI Exemplo',
             showExample: 'Show Exemplo',
@@ -221,11 +221,11 @@ export default {
             schemaHint: 'Você pode colar JSON Schema diretamente ou deixar a IA preenchê-lo.',
             aiHint: 'Descrição da solicitação de IA (suporte a várias linhas)',
             aiDescriptionRequired: 'Digite uma descrição de capacidade do plugin antes de usar o preenchimento de IA.',
-            aiPlaceholder: 'Por exemplo: criar um MCP de clima que suporte clima atual e previsões de 3 dias por HTTP, com ferramentas get_current_weather e get_forecast.',
+            aiPlaceholder: 'Descreva sua solicitação, por exemplo:\n1. Criar um plugin de busca de filmes\n2. Permitir a busca por palavra-chave\n3. Consultar detalhes de filmes pelo ID',
             aiAssist: 'AI Fill Esquema OpenAPI',
             aiFilled: 'Esquema OpenAPI filled by AI',
             aiFillFailed: 'Falha no preenchimento de IA. Ajuste a descrição e tente novamente.',
-            enterNameFirst: 'Digite um nome de aplicativo primeiro',
+            enterNameFirst: 'Informe primeiro o nome do plugin',
             iconUploadSuccess: 'Ícone enviado com sucesso',
             iconUploadFailed: 'Falha ao enviar o ícone',
             iconGenerateSuccess: 'Ícone gerado com sucesso',
@@ -238,8 +238,8 @@ export default {
             openapiSchemaPlaceholder: 'Paste or enter Esquema OpenAPI (JSON) here',
             availableTools: 'Ferramentas disponíveis',
             columns: {
-                name: 'Nãome',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                name: 'Nome',
+                description: 'Descrição',
                 method: 'Método',
                 path: 'Caminho',
                 key: 'Chave',
@@ -253,7 +253,7 @@ export default {
             delete: 'Excluir',
             cancel: 'Cancelar',
             save: 'Salvar',
-            createTitle: 'Criar fluxo de trabalho',
+            createTitle: 'Criar plugin',
             updateTitle: 'Atualizar segmento',
             iconPlaceholder: 'Plugin',
             toolCount: '{count} ferramentas',
@@ -261,19 +261,19 @@ export default {
             recentEdited: 'Editarado recentemente',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum plugin disponível',
             detailTitle: 'Detalhes do plugin',
             providerSummary: '{name} · {count} ferramentas',
             publishedAt: 'Publicado em {time}',
             containsTools: 'Contém {count} ferramentas',
             required: 'Obrigatório',
             noDescription: 'Sem descrição',
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar os plugins',
             edit: 'Editar Ferramenta',
             parameters: 'Parâmetros'
         },
         mcp: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar a lista de MCP',
             aiDescriptionRequired: 'Digite uma descrição de capacidade do plugin antes de usar o preenchimento de IA.',
             deleteConfirmTitle: 'Excluir este MCP?',
             deleteConfirmContent: 'A exclusão de um MCP não pode ser desfeita e a configuração vinculada não será restaurada automaticamente.',
@@ -283,12 +283,12 @@ export default {
             bindable: 'Vinculável',
             viewOnly: 'Apenas visualização',
             edit: 'Editar',
-            publish: 'Publicar to Marketplace',
+            publish: 'Publicar na loja',
             unpublish: 'Despublicar',
             recentEdited: 'Editarado recentemente · {time}',
             toolCount: '{count} ferramentas',
-            empty: 'Nenhum aplicativo ainda',
-            createTitle: 'Criar fluxo de trabalho',
+            empty: 'Nenhum provedor MCP disponível',
+            createTitle: 'Criar MCP',
             updateTitle: 'Atualizar segmento',
             iconUploadSuccess: 'Ícone enviado com sucesso',
             iconUploadFailed: 'Falha ao enviar o ícone',
@@ -296,12 +296,12 @@ export default {
             iconGenerateFailed: 'Falha ao gerar o ícone',
             iconRequired: 'O ícone do MCP é obrigatório',
             iconPlaceholder: 'MCP',
-            nameLabel: 'Nãome do MCP',
+            nameLabel: 'Nome do MCP',
             nameRequired: 'Digite um nome para o MCP',
-            namePlaceholder: 'Digite um nome para o fluxo de trabalho',
+            namePlaceholder: 'Informe o nome do MCP',
             descriptionLabel: 'Descrição do MCP',
             descriptionRequired: 'Digite uma descrição para o MCP',
-            descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.',
+            descriptionPlaceholder: 'Descreva o que este MCP faz',
             categoryLabel: 'Categoria',
             categoryPlaceholder: 'Escolha uma categoria',
             transportLabel: 'Transporte',
@@ -327,7 +327,7 @@ export default {
             fillHint: 'Use uma URL para HTTP / SSE / Streamable HTTP, e um comando para stdio. Preencha configurações avançadas apenas quando necessário.',
             advancedHintTitle: 'Configurações avançadas',
             advancedHint: 'tool_names, args, headers e env são opcionais. No modo stdio, informe primeiro o comando.',
-            detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
+            detailLoadFailed: 'Falha ao carregar os detalhes do MCP',
             jsonError: 'Configuração JSON avançada inválida: {message}',
             stdioCommandRequired: 'O modo stdio requer um commando',
             urlRequired: 'Ingrese a URL do MCP',
@@ -335,10 +335,10 @@ export default {
             arrayExpected: 'Deve ser um array',
             createSuccess: 'MCP criado',
             updateSuccess: 'MCP atualizado',
-            saveFailed: 'Falha ao salvar o segmento',
+            saveFailed: 'Falha ao salvar o MCP',
             aiConfigSuccess: 'Configuração de MCP gerada por IA',
             aiConfigFailed: 'Falha na geração de IA. Ajuste a descrição e tente novamente.',
-            namePlaceholderExample: 'Nãome do MCP, for example 12306 MCP'
+            namePlaceholderExample: 'Nome do MCP, por exemplo: 12306 MCP'
         },
         workflows: {
             list: {
@@ -350,12 +350,12 @@ export default {
                 loading: 'Carregando',
                 loaded: 'Todos data loaded',
                 nodeCount: '{count} nós',
-                loadFailed: 'Falha ao carregar aplicativo'
+                loadFailed: 'Falha ao carregar os fluxos de trabalho'
             }
         },
         datasets: {
             title: 'Bases de conhecimento',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhuma base de conhecimento disponível',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
             recentEdited: 'Editarado recentemente',
@@ -363,30 +363,30 @@ export default {
             settings: 'Configurações',
             delete: 'Excluir',
             uploadSuccess: 'Ícone enviado',
-            uploadFailed: 'Falha ao enviar a imagem',
+            uploadFailed: 'Falha ao enviar o ícone. Tente novamente.',
             generateSuccess: 'Ícone gerado',
-            enterNameFirst: 'Digite um nome de aplicativo primeiro',
+            enterNameFirst: 'Informe primeiro o nome da base de conhecimento',
             loadDetailFailed: 'Falha ao carregar os detalhes do documento',
-            loadFailed: 'Falha ao carregar aplicativo',
-            saveFailed: 'Falha ao salvar o segmento',
+            loadFailed: 'Falha ao carregar as bases de conhecimento',
+            saveFailed: 'Falha ao salvar a base de conhecimento',
             stats: '{documents} documentos · {characters} mil caracteres · {apps} aplicativos relacionados',
             modal: {
-                createTitle: 'Criar fluxo de trabalho',
+                createTitle: 'Criar base de conhecimento',
                 updateTitle: 'Atualizar segmento',
                 iconRequired: 'O ícone da base de conhecimento é obrigatório',
                 iconPlaceholder: 'Conjunto de dados',
-                nameLabel: 'Conjunto de dados Nãome',
-                nameRequired: 'Digite um nome para o MCP',
-                namePlaceholder: 'Digite um nome para o fluxo de trabalho',
-                descriptionLabel: 'Conjunto de dados Descrição',
-                descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
+                nameLabel: 'Nome da base de conhecimento',
+                nameRequired: 'O nome da base de conhecimento é obrigatório',
+                namePlaceholder: 'Informe o nome da base de conhecimento',
+                descriptionLabel: 'Descrição da base de conhecimento',
+                descriptionPlaceholder: 'Descreva o conteúdo da base de conhecimento'
             },
             documents: {
                 title: 'Documentos da base de conhecimento',
-                loadFailed: 'Falha ao carregar aplicativo',
+                loadFailed: 'Falha ao carregar os detalhes do documento',
                 recallTest: 'Teste de recuperação',
                 addFile: 'Adicionar arquivo',
-                searchPlaceholder: 'Pesquisar aplicativos',
+                searchPlaceholder: 'Pesquisar documentos',
                 columns: {
                     index: 'Não.',
                     document: 'Documento',
@@ -429,7 +429,7 @@ export default {
                     uploadRequired: 'Envie os arquivos que deseja adicionar à base de conhecimento',
                     uploadingWarning: 'Os arquivos ainda estão sendo enviados. Aguarde um momento.',
                     invalidFile: 'Arquivo inválido',
-                    uploadFailed: 'Falha ao enviar a imagem',
+                    uploadFailed: 'Falha no envio',
                     uploadMissingId: 'Falha no envio: file ID missing',
                     automaticTitle: 'Segmentação e limpeza automáticas',
                     automaticDescription: 'Regras automáticas de segmentação e pré-processamento',
@@ -457,19 +457,19 @@ export default {
                 },
                 hitTesting: {
                     title: 'Teste de recuperação',
-                    description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                    description: 'Teste a recuperação de informações da base de conhecimento com um texto de consulta.',
                     sourceText: 'Textoo fonte',
                     retrievalSettings: 'Configurações de recuperação',
                     retrievalStrategy: 'Estratégia de recuperação',
                     strategies: {
                         semantic: 'Busca semântica',
                         full_text: 'Pesquisa de texto completo',
-                        hybrid: 'ID de mensagem exclusivo'
+                        hybrid: 'Busca híbrida'
                     },
                     queryPlaceholder: 'Digite uma mensagem do usuário e ambos os prompts transmitir suas respostas lado a lado',
                     recall: 'Teste de recuperação',
                     recentQueries: 'Consultas recentes',
-                    loadFailed: 'Falha ao carregar aplicativo',
+                    loadFailed: 'Falha ao carregar as consultas recentes. Tente novamente.',
                     noQuery: 'Textoo fonte cannot be empty',
                     maxRecall: 'Contagem máx. de recuperação',
                     minScore: 'Pontuação mínima',
@@ -478,11 +478,11 @@ export default {
                 },
                 renameModal: {
                     title: 'Renomear',
-                    nameLabel: 'Nãome',
-                    nameRequired: 'Digite um nome para o MCP',
-                    detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
-                    saveFailed: 'Falha ao salvar o segmento',
-                    namePlaceholder: 'Digite um nome para o fluxo de trabalho',
+                    nameLabel: 'Nome',
+                    nameRequired: 'O nome do documento é obrigatório',
+                    detailLoadFailed: 'Falha ao carregar os detalhes do documento. Tente novamente.',
+                    saveFailed: 'Falha ao renomear o documento. Tente novamente.',
+                    namePlaceholder: 'Informe o nome do documento',
                     cancel: 'Cancelar',
                     save: 'Salvar'
                 },
@@ -494,15 +494,15 @@ export default {
                     lastEdited: 'Última edição em {time}',
                     enabled: 'Ativado',
                     disabled: 'Desativado',
-                    searchPlaceholder: 'Pesquisar aplicativos',
+                    searchPlaceholder: 'Pesquisar segmentos por palavra-chave',
                     addSegment: 'Adicionar segmento',
-                    empty: 'Nenhum aplicativo ainda',
+                    empty: 'Nenhum segmento disponível',
                     loading: 'Carregando',
-                    loadFailed: 'Falha ao carregar aplicativo',
+                    loadFailed: 'Falha ao carregar os segmentos do documento',
                     loadedAll: 'Todos data loaded'
                 },
                 segmentsModal: {
-                    createTitle: 'Criar fluxo de trabalho',
+                    createTitle: 'Adicionar segmento',
                     updateTitle: 'Atualizar segmento',
                     contentLabel: 'Conteúdo do segmento',
                     contentRequired: 'Conteúdo do segmento is required',
@@ -511,16 +511,16 @@ export default {
                     keywordsPlaceholder: 'Digite palavras-chave para este segmento, até 10, pressione Enter para adicionar',
                     cancel: 'Cancelar',
                     save: 'Salvar',
-                    detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
+                    detailLoadFailed: 'Falha ao carregar o segmento',
                     saveFailed: 'Falha ao salvar o segmento'
                 }
             },
             tools: {
                 title: 'Loja de plugins',
                 createButton: 'Adicionar MCP',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Nenhum plugin de API disponível',
                 loading: 'Carregando',
-                loadFailed: 'Falha ao carregar aplicativo',
+                loadFailed: 'Falha ao carregar os plugins de API',
                 loadedAll: 'Todos data loaded',
                 providerSummary: 'Provedor {name} · {count} plugins',
                 recentEdited: 'Editarado recentemente',
@@ -538,11 +538,11 @@ export default {
                 schemaHint: 'Você pode colar JSON Schema diretamente ou deixar a IA preenchê-lo.',
                 aiHint: 'Descrição da solicitação de IA (suporte a várias linhas)',
                 aiDescriptionRequired: 'Digite uma descrição de capacidade do plugin antes de usar o preenchimento de IA.',
-                aiPlaceholder: 'Por exemplo: criar um MCP de clima que suporte clima atual e previsões de 3 dias por HTTP, com ferramentas get_current_weather e get_forecast.',
+                aiPlaceholder: 'Descreva sua solicitação, por exemplo:\n1. Criar um plugin de busca de filmes\n2. Buscar filmes por palavra-chave\n3. Consultar detalhes de filmes pelo ID',
                 aiAssist: 'Fill Esquema OpenAPI with AI',
                 aiFilled: 'Esquema OpenAPI filled by AI',
                 aiFillFailed: 'Falha no preenchimento de IA. Ajuste a descrição e tente novamente.',
-                enterNameFirst: 'Digite um nome de aplicativo primeiro',
+                enterNameFirst: 'Informe primeiro o nome do plugin',
                 iconUploadSuccess: 'Ícone enviado com sucesso',
                 iconGenerateSuccess: 'Ícone gerado com sucesso',
                 iconRequired: 'O ícone do plugin é obrigatório',
@@ -554,8 +554,8 @@ export default {
                 openapiSchemaPlaceholder: 'Paste or enter Esquema OpenAPI (JSON) here',
                 availableTools: 'Ferramentas disponíveis',
                 columns: {
-                    name: 'Nãome',
-                    description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                    name: 'Nome',
+                    description: 'Descrição',
                     method: 'Método',
                     path: 'Caminho',
                     key: 'Chave',
@@ -569,7 +569,7 @@ export default {
                 delete: 'Excluir',
                 cancel: 'Cancelar',
                 save: 'Salvar',
-                createTitle: 'Criar fluxo de trabalho',
+                createTitle: 'Criar plugin',
                 updateTitle: 'Atualizar segmento',
                 iconPlaceholder: 'Plugin',
                 toolCount: '{count} ferramentas',
@@ -591,7 +591,7 @@ export default {
             titlePrefix: 'Seu',
             titleAccent: 'Aplicativo nativo de IA',
             titleSuffix: 'criador',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            description: 'Compartilhe suas ideias e crie rapidamente aplicativos personalizados, compartilhe-os com amigos ou publique-os no OpenAgent, no WeChat e em outros canais.',
             ctaPrimary: 'Comece',
             ctaSecondary: 'Saiba mais'
         },
@@ -614,13 +614,13 @@ export default {
         conversation: {
             title: 'Conversa atual',
             loading: 'Carregando conversation info...',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Conversa sem título',
             idLabel: 'ID da conversa',
             renameFailed: 'Falha ao renomear a conversa. Tente novamente.'
         },
         messages: {
             imageCount: 'Esta mensagem contém {count} imagens',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Esta mensagem está vazia',
             startNewConversationFailed: 'Falha ao iniciar uma nova conversa. Tente novamente.',
             stopResponse: 'Parar resposta',
             clearConversation: 'Limpar conversation',
@@ -643,11 +643,11 @@ export default {
     },
     conversationSearch: {
         title: 'Pesquisar conversas',
-        placeholder: 'Como o prompt deve ser escrito ou melhorado?',
+        placeholder: 'Pesquisar conversas, mensagens, aplicativos ou agentes',
         searchFailed: 'Não foi possível pesquisar conversas. Tente novamente.',
-        loadFailed: 'Falha ao carregar aplicativo',
+        loadFailed: 'Falha ao carregar o histórico de conversas. Tente novamente.',
         loading: 'Pesquisaing',
-        empty: 'Nenhum aplicativo ainda',
+        empty: 'Nenhum resultado encontrado',
         keywordMatch: 'Encontrado em: {labels}',
         questionPrefix: 'P',
         answerPrefix: 'R',
@@ -661,7 +661,7 @@ export default {
         previewMode: 'Modo de pré-visualização: all settings are read-only',
         addNodeButton: 'Nãode',
         titlePlaceholder: 'Digite um título',
-        descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.',
+        descriptionPlaceholder: 'Informe uma descrição...',
         noInputData: 'Este fluxo de trabalho ainda não tem dados de entrada',
         noRunResults: 'Este fluxo de trabalho ainda não tem resultados de depuração',
         nodeResults: 'Nãode outputs',
@@ -756,8 +756,8 @@ export default {
             not_contains: 'Não contém',
             starts_with: 'Começa com',
             ends_with: 'Fims with',
-            is_empty: 'Nenhum aplicativo ainda',
-            is_not_empty: 'Nenhum aplicativo ainda',
+            is_empty: 'Está vazio',
+            is_not_empty: 'Não está vazio',
             greater_than: 'Maior que',
             less_than: 'Menor que',
             greater_than_or_equal: 'Maior ou igual a',
@@ -796,12 +796,12 @@ export default {
         },
         logicRelation: 'Lógica',
         modelConfig: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar os parâmetros do modelo. Tente novamente.',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
             title: 'Configurações do modelo',
             model: 'Modelo',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+            placeholder: 'Escolha o modelo de linguagem usado por este agente',
+            help: 'Escolha outro modelo de linguagem de grande porte como modelo base deste nó.',
             parameters: 'Parâmetros',
             parameterValue: 'Escolha um valor de parâmetro',
             stringValue: 'Digite um valor de parâmetro',
@@ -812,7 +812,7 @@ export default {
             previewTitle: 'Código Preview',
             editorTitle: 'Editar Código',
             editTooltip: 'Clique na área de código para editar o código',
-            valid: 'ID de mensagem exclusivo',
+            valid: 'Válido',
             invalid: '{count} erros',
             openEditor: 'Clique para editar código',
             rule1: 'O nome da função deve ser `main(params)`',
@@ -832,8 +832,8 @@ export default {
         },
         datasetRetrieval: {
             title: 'Configurações de recuperação',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
-            strategyHybrid: 'ID de mensagem exclusivo',
+            help: 'Configure as regras de recuperação da base de conhecimento. São aceitas buscas semântica, híbrida e por texto completo.',
+            strategyHybrid: 'Híbrida',
             strategyFullText: 'Textoo completo',
             strategySemantic: 'Semântica',
             maxRecallTitle: 'Máximo de resultados',
@@ -846,7 +846,7 @@ export default {
             chooseDatasetTitle: 'Escolha bases de conhecimento',
             chooseDatasetButton: 'Confirmar',
             noAvailable: 'Não knowledge bases available',
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar as bases de conhecimento',
             loading: 'Carregando',
             loaded: 'Todos data loaded',
             emptyTip: 'Use dados baseados em texto para perguntas e respostas. Um fluxo de trabalho pode vincular até 5 bases de conhecimento.',
@@ -854,7 +854,7 @@ export default {
         },
         toolNode: {
             title: 'Vincular plugin',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+            help: 'Vincule um plugin específico a este nó. São aceitos plugins da loja e plugins de API personalizados.',
             customTool: 'Personalizado Plugins',
             builtinTool: 'Plugins integrados',
             categoryTitle: 'Categoria',
@@ -864,7 +864,7 @@ export default {
             directInput: 'Entrada direta',
             noBuiltinTools: 'Não built-in plugins available',
             noApiTools: 'Não API plugins available',
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar a lista de plugins',
             loading: 'Carregando',
             loaded: 'Todos data loaded',
             add: 'Adicionar',
@@ -886,30 +886,30 @@ export default {
             iconUploadFailed: 'Falha ao enviar o ícone',
             iconGenerateSuccess: 'Ícone gerado com sucesso',
             iconGenerateFailed: 'Falha ao gerar o ícone',
-            saveFailed: 'Falha ao salvar o segmento',
-            detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
-            enterNameFirst: 'Digite um nome de aplicativo primeiro',
+            saveFailed: 'Falha ao salvar o fluxo de trabalho. Tente novamente mais tarde.',
+            detailLoadFailed: 'Falha ao carregar os detalhes do fluxo de trabalho. Tente novamente.',
+            enterNameFirst: 'Informe primeiro o nome do fluxo de trabalho',
             iconRequired: 'O ícone do fluxo de trabalho é obrigatório',
-            nameLabel: 'Workflow Nãome',
-            nameRequired: 'Digite um nome para o MCP',
+            nameLabel: 'Nome do fluxo de trabalho',
+            nameRequired: 'O nome do fluxo de trabalho é obrigatório',
             namePlaceholder: 'Digite um nome para o fluxo de trabalho',
-            toolCallNameLabel: 'English Nãome',
+            toolCallNameLabel: 'Nome em inglês',
             toolCallNameRequired: 'O nome em inglês é obrigatório',
             toolCallNameRule: 'O nome em inglês aceita apenas letras, números e sublinhados e deve começar com uma letra ou sublinhado',
             toolCallNamePlaceholder: 'Nome em inglês usado pelo agente para identificar e chamar o fluxo',
             descriptionLabel: 'Workflow Descrição',
-            descriptionRequired: 'Digite uma descrição para o MCP',
+            descriptionRequired: 'A descrição do fluxo de trabalho é obrigatória',
             descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
         },
         startNode: {
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+            help: 'Defina os parâmetros de entrada em tempo de execução. Ao chamar este nó, o modelo de linguagem extrairá as entradas com base nessas informações.',
             descriptionLabel: 'Parâmetro Descrição',
-            descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.',
+            descriptionPlaceholder: 'Descreva com precisão o significado deste parâmetro para que o modelo de linguagem entenda melhor a intenção do usuário.',
             requiredLabel: 'Obrigatório'
         },
         variableAssigner: {
             title: 'Variáveis atribuídas',
-            help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+            help: 'Defina variáveis e valores para os nós seguintes. Os valores podem ser literais ou referências a variáveis de nós anteriores.',
             outputHelp: 'A saída corresponderá automaticamente às variáveis atribuídas.'
         },
         parameterExtractor: {
@@ -927,47 +927,47 @@ export default {
         nodePalette: {
             start: {
                 title: 'Nó inicial',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Nó de entrada do fluxo de trabalho, usado para definir as entradas e informações relacionadas.'
             },
             llm: {
                 title: 'Modelo de linguagem de grande porte',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Chama um modelo de linguagem para gerar uma resposta com base nos parâmetros de entrada e no prompt.'
             },
             tool: {
                 title: 'Plugin',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Chama plugins da loja ou de API personalizados para ampliar e reutilizar recursos.'
             },
             datasetRetrieval: {
                 title: 'Busca na base de conhecimento',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Recupera segmentos relevantes da base de conhecimento selecionada com base nos parâmetros de entrada.'
             },
             templateTransform: {
                 title: 'Transformação de modelo',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Transforma o formato de várias variáveis de texto.'
             },
             httpRequest: {
                 title: 'Requisição HTTP',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Configura um serviço de API externo e envia uma requisição.'
             },
             code: {
                 title: 'Código Python',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Executa código para processar variáveis de entrada e saída e gerar um resultado.'
             },
             textProcessor: {
                 title: 'Processamento de texto',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Executa operações comuns de limpeza de texto, como remover espaços e alterar maiúsculas e minúsculas.'
             },
             variableAssigner: {
                 title: 'Atribuição de variável',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Atribui valores a variáveis usando literais ou referências a nós anteriores.'
             },
             parameterExtractor: {
                 title: 'Extração de parâmetros',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Extrai campos estruturados de um texto. Aceita os formatos JSON e chave=valor.'
             },
             ifElse: {
                 title: 'Ramificação condicional',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Seleciona caminhos de execução diferentes conforme o resultado da condição.'
             },
             end: {
                 title: 'Nó final',
@@ -994,7 +994,7 @@ export default {
             copyFailed: 'Falha na cópia',
             createButton: 'Adicionar MCP',
             editTitle: 'Editar Chave',
-            createTitle: 'Criar fluxo de trabalho',
+            createTitle: 'Criar chave de API',
             updateDescription: 'Atualize a configuração da chave',
             createDescription: 'Crie uma nova chave de acesso à API',
             statusLabel: 'Chave Status',
@@ -1036,8 +1036,8 @@ export default {
             editRemark: 'Editar remark',
             deleteKey: 'Excluir key',
             noRemark: 'Não remark',
-            loadFailed: 'Falha ao carregar aplicativo',
-            saveFailed: 'Falha ao salvar o segmento',
+            loadFailed: 'Falha ao carregar as chaves de API. Tente novamente mais tarde.',
+            saveFailed: 'Falha ao salvar a chave de API. Tente novamente mais tarde.',
             toggleFailed: 'Falha ao atualizar o status da chave de API. Tente novamente mais tarde.'
         },
         quickStart: {
@@ -1073,7 +1073,7 @@ export default {
                 required: 'Obrigatório',
                 optional: 'Opcional',
                 autoGenerated: 'Gerado automaticamente',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Descrição'
             },
             tips: 'Dica:',
             firstConversationTip: 'Para a primeira solicitação, apenas app_id e consulta são necessários. O backend gerará automaticamente end_user_id, ID da conversa e message_id. Para rodadas subsequentes, inclua o end_user_id e o ID da conversa retornados pela primeira resposta.',
@@ -1137,7 +1137,7 @@ export default {
         messageTrace: {
             title: 'Rastreamento da mensagem',
             status: 'Status',
-            latency: 'Latência de resposta em segundos',
+            latency: 'Latência total',
             tokens: 'Total de tokens',
             price: 'Custo',
             spans: 'Etapas de execução',
@@ -1153,7 +1153,7 @@ export default {
             metric: 'Métrica',
             diff: 'Diferença',
             status: 'Status',
-            latency: 'Latência de resposta em segundos',
+            latency: 'Latência',
             tokens: 'Tokens',
             price: 'Custo',
             answerLength: 'Resposta Length',
@@ -1165,7 +1165,7 @@ export default {
             same: 'Igual',
             seconds: '{n}s',
             tokensUnit: '{n} tokens',
-            loadFailed: 'Falha ao carregar aplicativo'
+            loadFailed: 'Falha ao carregar a comparação de mensagens'
         },
         replayMessage: {
             title: 'Reexecutar mensagem e aplicar alterações à configuração',
@@ -1187,7 +1187,7 @@ export default {
             selectRating: 'Escolha uma classificação'
         },
         composer: {
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
+            placeholder: 'Enviar uma mensagem',
             uploadDisabled: 'Envio de imagem is not supported here',
             imageLimit: 'Você pode enviar no máximo {count} imagens em uma conversa',
             uploadSuccess: 'Envio de imagemed',
@@ -1210,8 +1210,8 @@ export default {
             aiGeneratedDisclaimer: 'Conteúdo gerado por IA, sujeito a imprecisões. Use apenas como referência.'
         },
         markdown: {
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
-            empty: 'Nenhum aplicativo ainda',
+            placeholder: 'Insira conteúdo em Markdown',
+            empty: 'Nenhum conteúdo ainda',
             copyCode: 'Copiar código',
             linkText: 'texto do link',
             listItem: 'item da lista',
@@ -1270,7 +1270,7 @@ export default {
             todoSummary: '{count} tarefas',
             totalSteps: '{count} etapas de execução aprofundada',
             title: 'Linha do tempo do raciocínio aprofundado',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Linha do tempo da execução aprofundada',
             running: 'Em execução',
             generatedImages: 'Imagens geradas',
             imageCount: 'Esta mensagem contém {count} imagens',
@@ -1306,8 +1306,8 @@ export default {
         workflows: {
             title: 'Loja de Fluxos de Trabalho',
             tags: 'Etiquetas:',
-            searchPlaceholder: 'Pesquisar aplicativos',
-            loadFailed: 'Falha ao carregar aplicativo',
+            searchPlaceholder: 'Pesquisar fluxos de trabalho',
+            loadFailed: 'Falha ao carregar os fluxos de trabalho',
             loadTagsFailed: 'Falha ao carregar as tags',
             forkSuccess: 'Adicionado ao Meu Espaço: {name}',
             actionFailed: 'Ação falhou',
@@ -1316,7 +1316,7 @@ export default {
             addToSpace: 'Adicionar ao meu espaço',
             unknownUser: 'Usuário desconhecido',
             unknownTime: 'Desconhecido time',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum fluxo de trabalho disponível',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
             previewMode: 'Modo de visualização',
@@ -1327,9 +1327,9 @@ export default {
         skills: {
             title: 'Loja de skills',
             all: 'Todos',
-            searchPlaceholder: 'Pesquisar aplicativos',
-            empty: 'Nenhum aplicativo ainda',
-            loadFailed: 'Falha ao carregar aplicativo',
+            searchPlaceholder: 'Pesquisar skills',
+            empty: 'Nenhuma skill disponível',
+            loadFailed: 'Falha ao carregar as skills',
             detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
             noBody: 'Não content yet',
             detailTitle: 'Detalhes da skill',
@@ -1351,10 +1351,10 @@ export default {
             title: 'Loja de plugins',
             createButton: 'Adicionar MCP',
             all: 'Todos',
-            searchPlaceholder: 'Pesquisar aplicativos',
+            searchPlaceholder: 'Pesquisar plugins',
             providerSummary: '{name} · {count} ferramentas',
             publishedAt: 'Publicado {time}',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum plugin disponível',
             detailTitle: 'Detalhes do plugin',
             containsTools: 'Contém {count} ferramentas',
             parameters: 'Parâmetros',
@@ -1364,12 +1364,12 @@ export default {
             title: 'Loja de MCP',
             createButton: 'Adicionar MCP',
             all: 'Todos',
-            searchPlaceholder: 'Pesquisar aplicativos',
+            searchPlaceholder: 'Pesquisar MCP',
             bindable: 'Vinculável',
             providerSummary: '{name} · {count} ferramentas',
             publicDirectory: 'Diretório público',
             publicSource: 'Public Fonte',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum provedor MCP disponível',
             detailTitle: 'Detalhes do MCP',
             transport: 'Transporte',
             toolCountLabel: 'Ferramenta Count',
@@ -1381,8 +1381,8 @@ export default {
             parameters: 'Parâmetros',
             required: 'Obrigatório',
             noTools: 'Nenhuma ferramenta',
-            loadFailed: 'Falha ao carregar aplicativo',
-            detailLoadFailed: 'Falha ao carregar os detalhes da habilidade'
+            loadFailed: 'Falha ao carregar os provedores MCP',
+            detailLoadFailed: 'Falha ao carregar os detalhes do MCP'
         }
     },
     appStudio: {
@@ -1422,7 +1422,7 @@ export default {
             workflowNotDebuggedContentConfigOnly: 'Este fluxo de trabalho não foi depurado com sucesso. Publicar mesmo assim? Isso atualizará a configuração do rascunho.',
             confirmPublish: 'Confirmar publish',
             workflowPublishedToSquare: 'Fluxo de trabalho publicado na loja',
-            workflowConfigUpdated: 'Configuração do fluxo de trabalhouration updated',
+            workflowConfigUpdated: 'Configuração do fluxo de trabalho atualizada',
             addToMySpaceFailed: 'Falha ao adicionar',
             workflowIdMissing: 'O ID do fluxo de trabalho está ausente e não é possível adicioná-lo',
             addToMySpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
@@ -1441,7 +1441,7 @@ export default {
             summaryLoadFailed: 'Falha ao carregar a memória de longo prazo. Tente novamente.',
             summarySaveFailed: 'Falha ao salvar a memória de longo prazo. Tente novamente.',
             clearSession: 'Limpar debug session',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
+            placeholder: 'Enviar uma mensagem de depuração',
             emptyQuery: 'Digite uma pergunta',
             previousRequestPending: 'A solicitação anterior ainda está em execução. Aguarde.',
             imageInputUnsupported: 'Este modelo não aceita imagens como entrada. Troque para um modelo de visão ou remova a imagem.',
@@ -1450,9 +1450,9 @@ export default {
             audioToTextSuccess: 'Áudio convertido em texto'
         },
         analysis: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar as métricas do aplicativo. Tente novamente mais tarde.',
             title: 'Painel de análise',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+            description: 'Acompanhe as tendências de sessões, atividade e custos dos últimos 7 dias para avaliar a qualidade e o consumo de recursos.',
             recentSevenDays: 'Intervalo: Últimos 7 dias',
             overviewTitle: 'Visão geral das métricas',
             overviewDescription: 'Principais métricas para os últimos 7 dias',
@@ -1464,57 +1464,57 @@ export default {
             trendCards: {
                 totalMessages: {
                     title: 'Total de sessões',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Total de interações com a IA por dia no período selecionado. Uma mensagem do usuário e uma resposta contam como uma interação. Mede a atividade dos usuários.',
                     unit: 'sessões'
                 },
                 activeAccounts: {
                     title: 'Usuários ativos',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Número de usuários que concluíram pelo menos uma interação no canal e no período selecionados. Mede a capacidade de atrair usuários.',
                     unit: 'usuários'
                 },
                 avgConversationMessages: {
                     title: 'Média de interações por sessão',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Média de interações por sessão. Se um usuário conversar com a IA por 10 rodadas, esta métrica será 10. Indica a retenção.',
                     unit: 'vezes'
                 },
                 averageLatency: {
                     title: 'Latência média de resposta',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Tempo médio, em segundos, das respostas concluídas, calculado a partir da latência registrada em cada mensagem nos últimos 7 dias.',
                     unit: 'segundos'
                 },
                 ragRetrievalLatency: {
                     title: 'Latência média de recuperação RAG',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Duração média das chamadas de recuperação da base de conhecimento nos últimos 7 dias. Exibe um traço quando não há amostras.',
                     unit: 'segundos'
                 },
                 ragHitRate: {
                     title: 'Taxa de acerto do RAG',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Proporção de consultas que recuperaram segmentos relevantes nos últimos 7 dias. Exibe um traço quando não há amostras.',
                     unit: '%'
                 },
                 ragEmptyResultRate: {
                     title: 'Taxa de resultados vazios do RAG',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Proporção de consultas que não retornaram segmentos nos últimos 7 dias. Exibe um traço quando não há amostras.',
                     unit: '%'
                 },
                 ragFailureRate: {
                     title: 'Taxa de falhas de recuperação RAG',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Proporção de consultas que falharam ou apresentaram erros nos últimos 7 dias. Exibe um traço quando não há amostras.',
                     unit: '%'
                 },
                 toolCallSuccessRate: {
                     title: 'Taxa de sucesso das chamadas de ferramentas',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Percentual de chamadas de ferramentas concluídas com sucesso nos últimos 7 dias. Exibe um traço quando não há chamadas registradas.',
                     unit: '%'
                 },
                 tokenOutputRate: {
                     title: 'Taxa de geração de tokens',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Mede o desempenho do modelo de linguagem pela velocidade de geração de tokens, do início ao fim da requisição.',
                     unit: 'tokens/s'
                 },
                 costConsumption: {
                     title: 'Custos',
-                    help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
+                    help: 'Custo diário dos tokens utilizados pelo aplicativo ao chamar modelos de linguagem. Ajuda a controlar os gastos.',
                     unit: 'RMB'
                 }
             }
@@ -1535,7 +1535,7 @@ export default {
             },
             web: {
                 title: 'Aplicativo web',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Os usuários podem iniciar conversas imediatamente pela página web para desktop.',
                 noUrl: 'O aplicativo não foi publicado, então não há link disponível',
                 regenerate: 'Regenerar',
                 regenerateSuccess: 'O link de acesso do WebApp foi regenerado.',
@@ -1543,7 +1543,7 @@ export default {
             },
             square: {
                 title: 'Loja de aplicativos',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Compartilhe o aplicativo na loja para que mais usuários possam encontrá-lo e utilizá-lo.',
                 share: 'Compartilhar na loja',
                 unshare: 'Remover da loja',
                 viewSquare: 'Abrir a loja',
@@ -1564,7 +1564,7 @@ export default {
             },
             wechat: {
                 title: 'Conta oficial do WeChat (assinatura/serviço)',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Vincule uma conta oficial do WeChat para responder automaticamente e gerenciar canais privados com mais eficiência.',
                 configureNow: 'Configurar agora',
                 modalTitle: 'Configuração do WeChat Official Account',
                 serverIp: 'IP do servidor',
@@ -1575,14 +1575,14 @@ export default {
                 appSecretPlaceholder: 'Digite o WeChat AppSecret',
                 tokenLabel: 'Token (gerado aleatoriamente)',
                 tokenPlaceholder: 'Digite o token do WeChat',
-                saveFailed: 'Falha ao salvar o segmento',
-                loadFailed: 'Falha ao carregar aplicativo'
+                saveFailed: 'Falha ao salvar a configuração do WeChat. Tente novamente.',
+                loadFailed: 'Falha ao carregar a configuração do WeChat'
             }
         },
         versions: {
             title: 'Comparação de versões',
-            description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
-            loadFailed: 'Falha ao carregar aplicativo',
+            description: 'Compare as configurações das versões de rascunho e publicada para verificar as alterações atuais.',
+            loadFailed: 'Falha ao carregar as versões',
             currentApp: 'Aplicativo atual: {name}',
             versionCount: '{count} versões disponíveis',
             changedSectionCount: '{count} seções alteradas',
@@ -1619,8 +1619,8 @@ export default {
                     temperature: 'Temperatura',
                     topP: 'Controla a massa de probabilidade dos tokens mais prováveis. Valores mais baixos tornam a saída mais conservadora; valores mais altos tornam mais aberta.',
                     maxTokens: 'Saída máxima',
-                    frequencyPenalty: 'Reduz a probabilidade de repetição de tokens frequentes e ajuda a evitar repetição.',
-                    presencePenalty: 'Reduz a chance de conteúdo já visto aparecer novamente e incentiva conteúdo novo.'
+                    frequencyPenalty: 'Penalidade de frequência',
+                    presencePenalty: 'Penalidade de presença'
                 },
                 unset: 'Não definida',
                 enabled: 'Ativado',
@@ -1631,7 +1631,7 @@ export default {
                 retrievalStrategy: 'Recuperação Strategy',
                 retrievalStrategies: {
                     fullText: 'Texto completo',
-                    hybrid: 'ID de mensagem exclusivo',
+                    hybrid: 'Híbrida',
                     semantic: 'Semântica'
                 },
                 recallCount: 'Número de recuperações',
@@ -1717,11 +1717,11 @@ export default {
             duplicateSuccess: 'Cópia do aplicativo criada',
             delete: 'Excluir',
             recentEdited: 'Editarado recentemente',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum aplicativo de IA disponível',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
             unknownUser: 'Usuário desconhecido',
-            loadFailed: 'Falha ao carregar aplicativo'
+            loadFailed: 'Falha ao carregar os aplicativos'
         },
         createModal: {
             uploadIconSuccess: 'Ícone enviado',
@@ -1729,23 +1729,23 @@ export default {
             enterNameFirst: 'Digite um nome de aplicativo primeiro',
             generateIconSuccess: 'Ícone gerado',
             createSuccess: 'Aplicativo de agente criado',
-            saveFailed: 'Falha ao salvar o segmento',
-            detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
+            saveFailed: 'Falha ao salvar o aplicativo. Tente novamente mais tarde.',
+            detailLoadFailed: 'Falha ao carregar os detalhes do aplicativo. Tente novamente mais tarde.',
             regenerateIconFailed: 'Falha ao gerar o ícone. Tente novamente mais tarde.',
             generateIconFailed: 'Falha ao gerar o ícone. Tente novamente mais tarde.',
             iconServiceUnavailable: 'O serviço de geração de ícones não está disponível. Peça a um administrador para configurar uma chave de API.',
             iconServiceUnavailableRetry: 'O serviço de geração de ícones não está disponível. Tente novamente mais tarde.',
             iconServiceUnavailableUpload: 'O serviço de geração de ícones não está disponível. Tente novamente mais tarde ou envie um ícone manualmente.',
-            createTitle: 'Criar fluxo de trabalho',
+            createTitle: 'Criar aplicativo de IA',
             editTitle: 'Editar AI App',
             iconFileName: 'Ícone do aplicativo',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
-            nameLabel: 'App Nãome',
-            nameRequired: 'Digite um nome para o MCP',
+            placeholder: 'Aplicativo',
+            nameLabel: 'Nome do aplicativo',
+            nameRequired: 'O nome do aplicativo é obrigatório',
             nameTooLong: 'O nome do aplicativo deve ter no máximo 40 caracteres',
-            namePlaceholder: 'Digite um nome para o fluxo de trabalho',
+            namePlaceholder: 'Informe o nome do aplicativo',
             descriptionLabel: 'App Descrição',
-            descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
+            descriptionPlaceholder: 'Informe uma descrição para este aplicativo'
         },
         publishHistory: {
             title: 'Histórico de publicações',
@@ -1759,7 +1759,7 @@ export default {
             loadedAll: 'Todos data loaded'
         },
         modelConfig: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar os parâmetros do modelo. Tente novamente.',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
             unsetModel: 'Não model selected',
             title: 'Configurações do modelo',
@@ -1777,8 +1777,8 @@ export default {
                 temperature: 'Temperatura',
                 topP: 'Controla a massa de probabilidade dos tokens mais prováveis. Valores mais baixos tornam a saída mais conservadora; valores mais altos tornam mais aberta.',
                 maxTokens: 'Saída máxima',
-                frequencyPenalty: 'Reduz a probabilidade de repetição de tokens frequentes e ajuda a evitar repetição.',
-                presencePenalty: 'Reduz a chance de conteúdo já visto aparecer novamente e incentiva conteúdo novo.'
+                frequencyPenalty: 'Penalidade de frequência',
+                presencePenalty: 'Penalidade de presença'
             },
             parameterHelps: {
                 temperature: 'Controla a aleatoriedade. Valores menores geram respostas mais estáveis. Próximo de 0, o modelo é mais determinístico; valores maiores geram respostas mais variadas.',
@@ -1789,7 +1789,7 @@ export default {
             }
         },
         promptCompareModel: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar os parâmetros do modelo. Tente novamente.',
             loadOptionsFailed: 'Falha ao carregar os modelos. Tente novamente.',
             title: 'Comparar modelos',
             modelLabel: 'Modelo',
@@ -1803,7 +1803,7 @@ export default {
         presetPrompt: {
             title: 'Prompt e lógica de resposta',
             compareDebug: 'Prompt Comparar Depurar',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
+            placeholder: 'Descreva aqui o prompt e a lógica de resposta do agente. É possível usar Markdown.\n\nExemplo:\n# Função\nVocê é um assistente de IA profissional...\n\n## Estilo\n- Cordial e profissional\n- Conciso\n- Empático\n\n## Capacidades principais\n1. Entender a intenção do usuário\n2. Fornecer informações precisas\n3. Aprender e melhorar continuamente',
             replaceFailed: 'Falha ao substituir o prompt predefinido',
             blurUpdateFailed: 'Falha ao atualizar o editor ao perder o foco',
             readonlyEmpty: 'Nenhum prompt ou lógica de resposta configurado'
@@ -1821,7 +1821,7 @@ export default {
             invokeTool: 'Ferramenta',
             tools: {
                 title: 'Plugins',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Os plugins permitem que o agente chame APIs externas, como busca, navegação na web ou geração de imagens, para ampliar suas capacidades.',
                 addTitle: 'Vincular agentes',
                 createCustomPlugin: 'Criar plugin personalizado',
                 customPlugin: 'Personalizado Plugins',
@@ -1830,7 +1830,7 @@ export default {
                 all: 'Todos',
                 info: 'Informações',
                 settings: 'Configurações',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Descrição da ferramenta',
                 params: 'Parâmetros',
                 required: 'Obrigatório',
                 parameterValuePlaceholder: 'Digite um valor',
@@ -1839,12 +1839,12 @@ export default {
                 noBuiltinPlugins: 'Não built-in plugins available',
                 noApiPlugins: 'Não API plugins available',
                 maxReached: 'Um agente pode vincular no máximo 5 plugins',
-                loadFailed: 'Falha ao carregar aplicativo'
+                loadFailed: 'Falha ao carregar a lista de plugins'
             },
             mcp: {
                 title: 'MCP',
-                empty: 'Nenhum aplicativo ainda',
-                loadFailed: 'Falha ao carregar aplicativo',
+                empty: 'Clique em + no canto superior direito para adicionar um MCP da loja, ou selecione um item existente para editá-lo. As ferramentas MCP vinculadas podem ser carregadas dinamicamente durante a execução.',
+                loadFailed: 'Falha ao carregar a lista de MCP',
                 deleteConfirmTitle: 'Excluir este MCP?',
                 deleteConfirmContent: 'A exclusão de um MCP não pode ser desfeita e a configuração vinculada não será restaurada automaticamente.',
                 deleteFailed: 'Falha ao excluir o MCP',
@@ -1853,28 +1853,28 @@ export default {
                 bindable: 'Vinculável',
                 viewOnly: 'Apenas visualização',
                 edit: 'Editar',
-                publish: 'Publicar to Marketplace',
+                publish: 'Publicar na loja',
                 unpublish: 'Despublicar',
                 recentEdited: 'Editarado recentemente · {time}',
                 toolCount: '{count} ferramentas',
                 addTitle: 'Vincular agentes',
-                addDescription: 'Selecionar aplicativos de agente filho a partir de seus aplicativos publicados ou da loja',
+                addDescription: 'Selecione um provedor de ferramentas MCP na loja',
                 addOnlyBindable: 'Somente provedores MCP que podem ser vinculados são exibidos. Os selecionados são adicionados diretamente ao aplicativo.',
                 marketplaceTitle: 'Loja de MCP',
-                searchPlaceholder: 'Pesquisar aplicativos',
+                searchPlaceholder: 'Pesquisar MCP',
                 addable: 'Disponível para adicionar',
                 added: 'Adicionado',
                 addToApp: 'Adicionar ao aplicativo',
                 noAvailable: 'Não MCP providers available',
-                loadMarketplaceFailed: 'Falha ao carregar a loja',
+                loadMarketplaceFailed: 'Falha ao carregar a loja de MCP',
                 addedSuccess: 'Vínculo MCP adicionado',
                 duplicateWarning: 'Este MCP já foi adicionado ao aplicativo',
                 maxReached: 'São permitidos no máximo 5 vínculos MCP',
                 addressUnset: 'Não address configured',
                 addModalTitle: 'Adicionar vínculo de MCP',
                 editModalTitle: 'Editar MCP Binding',
-                namePlaceholder: 'Digite um nome para o fluxo de trabalho',
-                descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.',
+                namePlaceholder: 'Nome do MCP, por exemplo: 12306 MCP',
+                descriptionPlaceholder: 'Descrição do MCP',
                 nameRequired: 'Digite um nome para o MCP',
                 descriptionRequired: 'Digite uma descrição para o MCP',
                 urlRequired: 'Ingrese a URL do MCP',
@@ -1923,21 +1923,21 @@ export default {
             },
             skills: {
                 title: 'Skills',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Clique em + no canto superior direito para adicionar skills da loja. As skills selecionadas são vinculadas diretamente ao aplicativo atual.',
                 noDescription: 'Sem descrição fornecida',
                 duplicateWarning: 'Esta skill já foi adicionada ao aplicativo',
                 addedSuccess: 'Skill adicionada',
                 detailLoadFailed: 'Falha ao carregar os detalhes da habilidade',
-                loadMarketplaceFailed: 'Falha ao carregar a loja',
+                loadMarketplaceFailed: 'Falha ao carregar a loja de skills',
                 detailTitle: 'Detalhes da skill',
                 executor: 'Executor',
                 toolCount: 'Ferramenta Count',
                 includedTools: 'Included Ferramentas',
                 loadingDetail: 'Carregando skill details',
                 addTitle: 'Vincular agentes',
-                addDescription: 'Selecionar aplicativos de agente filho a partir de seus aplicativos publicados ou da loja',
+                addDescription: 'Selecione na loja as skills que deseja vincular',
                 marketplaceTitle: 'Loja de skills',
-                searchPlaceholder: 'Pesquisar aplicativos',
+                searchPlaceholder: 'Pesquisar skills',
                 all: 'Todos',
                 publishedOnly: 'Somente skills publicadas são exibidas. As selecionadas são adicionadas diretamente ao aplicativo.',
                 added: 'Adicionado',
@@ -1946,7 +1946,7 @@ export default {
             },
             agents: {
                 title: 'Aplicativos de agentes',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Clique em + no canto superior direito para adicionar um agente de seus aplicativos publicados ou da loja. O agente selecionado passa a ser uma ferramenta disponível durante a execução do aplicativo atual.',
                 duplicateWarning: 'Este agente já foi adicionado ao aplicativo',
                 addedSuccess: 'Aplicativo de agente adicionado',
                 loadOwnFailed: 'Falha ao carregar meus aplicativos publicados',
@@ -1956,7 +1956,7 @@ export default {
                 publishedOnly: 'Somente aplicativos de agentes publicados e que podem ser vinculados são exibidos. Os selecionados são adicionados diretamente ao aplicativo atual.',
                 ownPublishedTitle: 'Meus aplicativos publicados',
                 publicMarketplaceTitle: 'Loja',
-                searchPlaceholder: 'Pesquisar aplicativos',
+                searchPlaceholder: 'Pesquisar pelo nome ou pela descrição do aplicativo',
                 addTitle: 'Vincular agentes',
                 addDescription: 'Selecionar aplicativos de agente filho a partir de seus aplicativos publicados ou da loja',
                 added: 'Adicionado',
@@ -1965,26 +1965,26 @@ export default {
             },
             workflows: {
                 title: 'Fluxos de trabalho',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Os fluxos de trabalho orquestram visualmente plugins, modelos de linguagem, blocos de código e outros recursos para criar processos de negócio complexos e estáveis, como planejamento de viagens ou análise de relatórios.',
                 maxReached: 'Podem ser vinculados no máximo 5 fluxos de trabalho',
                 selectTitle: 'Selecionar conjuntos de dados referenciados',
                 noAvailable: 'Não workflows available',
-                loadFailed: 'Falha ao carregar aplicativo',
+                loadFailed: 'Falha ao carregar a lista de fluxos de trabalho',
                 selectedCount: '{count} fluxos de trabalho selecionados',
                 add: 'Adicionar'
             },
             datasets: {
                 title: 'Bases de conhecimento',
-                empty: 'Nenhum aplicativo ainda',
+                empty: 'Use dados de texto como referência para responder perguntas com base em conhecimento. É possível vincular até 5 bases de conhecimento ao aplicativo.',
                 maxReached: 'Podem ser vinculadas no máximo 5 bases de conhecimento',
                 selectTitle: 'Selecionar conjuntos de dados referenciados',
                 noAvailable: 'Não datasets available',
-                loadFailed: 'Falha ao carregar aplicativo',
+                loadFailed: 'Falha ao carregar as bases de conhecimento',
                 selectedCount: '{count} bases de conhecimento selecionadas',
                 retrievalTitle: 'Recuperação Configurações',
                 retrievalStrategy: 'Recuperação Strategy',
                 retrievalStrategies: {
-                    hybrid: 'ID de mensagem exclusivo',
+                    hybrid: 'Híbrida',
                     fullText: 'Texto completo',
                     semantic: 'Semântica'
                 },
@@ -1995,7 +1995,7 @@ export default {
                 title: 'Memória de longo prazo',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Resume as conversas e utiliza essas informações para responder melhor ao usuário.'
             },
             opening: {
                 title: 'Abertura',
@@ -2010,19 +2010,19 @@ export default {
                 title: 'Perguntas sugeridas',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Gera automaticamente 3 sugestões de perguntas após cada resposta.'
             },
             speechToText: {
                 title: 'Conversão de voz em texto',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'Quando ativado, permite que os usuários falem em vez de digitar.'
             },
             textToSpeech: {
                 title: 'Conversão de texto em voz',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Lê em voz alta a resposta do agente após cada interação.',
                 settings: 'Configurações de voz',
                 voiceSettings: 'Voz',
                 voiceHelp: 'Diferentes vozes se adequam a cenários diferentes. Escolha a que corresponde ao seu caso de uso.',
@@ -2034,7 +2034,7 @@ export default {
                 modalTitle: 'Revisão de conteúdo',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
+                description: 'Revisa o conteúdo fornecido pelo usuário e gerado pelo modelo de linguagem.',
                 settings: 'Configurações',
                 keywords: 'Palavras-chave',
                 keywordsHelp: 'Uma palavra-chave por linha, até 100 palavras-chave',
@@ -2084,12 +2084,12 @@ export default {
             publishedAt: 'Publicado {time}',
             addedToSpace: 'Já está no Meu Espaço',
             addToSpace: 'Adicionar ao meu espaço',
-            empty: 'Nenhum aplicativo ainda',
+            empty: 'Nenhum aplicativo disponível',
             loading: 'Carregando',
             loadedAll: 'Todos data loaded'
         },
         preview: {
-            loadFailed: 'Falha ao carregar aplicativo',
+            loadFailed: 'Falha ao carregar o aplicativo',
             addToSpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
             actionFailed: 'Ação falhou',
             previewMode: 'Modo de visualização',
@@ -2105,7 +2105,7 @@ export default {
             sendFailed: 'Falha ao enviar mensagem',
             uploadDisabled: 'Imagem input is not supported in public app preview',
             clearSession: 'Limpar debug session',
-            placeholder: 'Como o prompt deve ser escrito ou melhorado?',
+            placeholder: 'Enviar uma mensagem de depuração',
             emptyCompare: 'Envie uma mensagem para iniciar a conversa'
         }
     },
