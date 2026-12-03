@@ -14,6 +14,7 @@ import { getErrorMessage } from '@/utils/error'
 import { formatTimestampShort } from '@/utils/time-formatter'
 import ResourceCardDescription from '@/components/ResourceCardDescription.vue'
 import { getPublicAppTagDisplayName } from '@/utils/public-app-tag-display'
+import type { AppLocale } from '@/i18n/locale'
 
 const router = useRouter()
 const { t, locale } = useI18n()
@@ -139,7 +140,7 @@ const getDisplayTags = (appTags: string[]) => {
 const getTagName = (tagId: string) => {
   const tag = tags.value.find(t => t.id === tagId)
   if (!tag) return tagId
-  return getPublicAppTagDisplayName(tag, locale.value as 'zh-CN' | 'en-US')
+  return getPublicAppTagDisplayName(tag, locale.value as AppLocale)
 }
 
 const getExtraTagCount = (appTags: string[]) => {
