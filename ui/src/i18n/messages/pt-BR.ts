@@ -309,7 +309,7 @@ export default {
             timeoutLabel: 'Tempo limite (segundos)',
             urlLabel: 'URL do MCP',
             urlPlaceholder: 'URL HTTP / SSE / HTTP transmissível',
-            commandLabel: 'Commando stdio',
+            commandLabel: 'Comando stdio',
             commandPlaceholder: 'Comando stdio, por exemplo: uvx',
             toolNamesLabel: 'Ferramenta allowlist',
             toolNamesPlaceholder: 'Separado por vírgulas, opcional',
@@ -329,7 +329,7 @@ export default {
             advancedHint: 'tool_names, args, headers e env são opcionais. No modo stdio, informe primeiro o comando.',
             detailLoadFailed: 'Falha ao carregar os detalhes do MCP',
             jsonError: 'Configuração JSON avançada inválida: {message}',
-            stdioCommandRequired: 'O modo stdio requer um commando',
+            stdioCommandRequired: 'O modo stdio requer um comando',
             urlRequired: 'Ingrese a URL do MCP',
             objectExpected: 'Deve ser um objeto',
             arrayExpected: 'Deve ser um array',
@@ -458,7 +458,7 @@ export default {
                 hitTesting: {
                     title: 'Teste de recuperação',
                     description: 'Teste a recuperação de informações da base de conhecimento com um texto de consulta.',
-                    sourceText: 'Textoo fonte',
+                    sourceText: 'Texto de origem',
                     retrievalSettings: 'Configurações de recuperação',
                     retrievalStrategy: 'Estratégia de recuperação',
                     strategies: {
@@ -659,12 +659,12 @@ export default {
     },
     workflowEditor: {
         previewMode: 'Modo de visualização: todas as configurações são somente leitura',
-        addNodeButton: 'Nãode',
+        addNodeButton: 'Nó',
         titlePlaceholder: 'Digite um título',
         descriptionPlaceholder: 'Informe uma descrição...',
         noInputData: 'Este fluxo de trabalho ainda não tem dados de entrada',
         noRunResults: 'Este fluxo de trabalho ainda não tem resultados de depuração',
-        nodeResults: 'Nãode outputs',
+        nodeResults: 'Saídas do nó',
         callableTrace: {
             title: 'Rastreamento de chamadas',
             types: {
@@ -721,11 +721,11 @@ export default {
         referencePrefix: 'Referência /',
         bindTool: 'Vincular plugin',
         bindToolHelp: 'Vincule um plugin a este nó de ferramenta. Aceita plugins da loja e plugins de API personalizados.',
-        noVariables: 'Não variables yet',
+        noVariables: 'Nenhuma variável ainda',
         noHeaders: 'Nenhum cabeçalho configurado',
         noParams: 'Nenhum parâmetro de consulta configurado',
         noBody: 'Nenhum parâmetro de corpo configurado',
-        noInputs: 'Não input data yet',
+        noInputs: 'Ainda não há dados de entrada',
         noOutputs: 'Ainda não há dados de saída',
         addInputSuccess: 'Campo de entrada adicionado',
         addOutputSuccess: 'Campo de saída adicionado',
@@ -834,7 +834,7 @@ export default {
             title: 'Configurações de recuperação',
             help: 'Configure as regras de recuperação da base de conhecimento. São aceitas buscas semântica, híbrida e por texto completo.',
             strategyHybrid: 'Híbrida',
-            strategyFullText: 'Textoo completo',
+            strategyFullText: 'Texto completo',
             strategySemantic: 'Semântica',
             maxRecallTitle: 'Máximo de resultados',
             maxRecallHelp: 'Configure o número máximo de resultados recuperados. Intervalo: 0 a 10.',
@@ -874,8 +874,8 @@ export default {
             paramsTitle: 'PARAMS',
             inputData: 'Dados de entrada',
             outputData: 'Dados de saída',
-            noInputs: 'Não input data yet',
-            noParams: 'Não PARAMS data yet'
+            noInputs: 'Ainda não há dados de entrada',
+            noParams: 'Ainda não há parâmetros de consulta'
         },
         workflowModal: {
             createTitle: 'Criar fluxo de trabalho',
@@ -916,7 +916,7 @@ export default {
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
             fieldLabel: 'Campos de extração'
         },
-        previewEditBlocked: 'Nãode configuration cannot be edited in preview mode',
+        previewEditBlocked: 'A configuração do nó não pode ser editada no modo de visualização',
         canvas: {
             onlyOneStartNode: 'Só é permitido um nó inicial por fluxo de trabalho',
             onlyOneEndNode: 'Só é permitido um nó final por fluxo de trabalho',
@@ -985,7 +985,7 @@ export default {
         apiKeys: {
             loginRequiredTitle: 'Faça login primeiro',
             loginRequiredDescription: 'Faça login para visualizar, criar e gerenciar suas chaves de API.',
-            noDataTitle: 'Não Chave da APIs yet',
+            noDataTitle: 'Ainda não há chaves de API',
             noDataDescription: 'Crie sua primeira chave de API para começar a usar a Open API do OpenAgent.',
             showOnceTitle: 'API Chave (shown once)',
             showOnceDescription: 'Copie e salve agora. Você não poderá ver a chave completa novamente após fechá-la.',
@@ -1030,7 +1030,7 @@ export default {
             active: 'Disponível',
             disabledStatus: 'Desativado',
             expiredStatus: 'Expirado',
-            noRecordedUse: 'Não use recorded',
+            noRecordedUse: 'Nenhum uso registrado',
             legacyScopes: 'Sem restrições (legado)',
             noScopes: 'Sem escopos',
             editRemark: 'Editar remark',
@@ -1081,10 +1081,10 @@ export default {
             requestExample: 'Solicitação Exemplo',
             responseExample: 'Resposta Exemplo',
             responseExampleStream: 'Resposta Exemplo (SSE)',
-            blockTitle: 'Nãon-streaming chat',
+            blockTitle: 'Chat sem streaming',
             streamTitle: 'Chat por streaming',
             continueTitle: 'Conversa com múltiplas interações',
-            continueBlockTitle: 'Nãon-streaming multi-turn chat',
+            continueBlockTitle: 'Conversa com múltiplas interações sem streaming',
             continueStreamTitle: 'Chat multi-roda por streaming',
             blockScenario: 'Ideal quando é necessário receber a resposta completa de uma vez, como em tarefas em lote ou em segundo plano.',
             streamScenario: 'Ideal para exibir respostas em tempo real, como interfaces de chat ou perguntas e respostas ao vivo.',
@@ -1460,7 +1460,7 @@ export default {
             detailsDescription: 'Distribuição de tendências e principais sinais estatísticos',
             cardPeriod: 'Últimos 7 dias',
             peakAndAverage: 'Pico {peak} · Média {average}',
-            noTrendData: 'Não trend data',
+            noTrendData: 'Nenhum dado de tendência disponível',
             trendCards: {
                 totalMessages: {
                     title: 'Total de sessões',
@@ -1705,7 +1705,7 @@ export default {
             errorTypeDiff: 'Tipo de erro',
             error: 'Erro',
             timeout: 'Horad out',
-            noError: 'Nãone',
+            noError: 'Nenhum',
             tokenCountDiff: 'Diferença de tokens em relação à referência: {value}',
             stopResponse: 'Parar resposta',
             send: 'Enviar'
@@ -1884,7 +1884,7 @@ export default {
                 advancedJsonError: 'Configuração JSON avançada inválida: {message}',
                 timeoutPlaceholder: 'Horaout in seconds',
                 urlPlaceholder: 'URL do MCP (HTTP / SSE)',
-                commandPlaceholder: 'Commando stdio (optional)',
+                commandPlaceholder: 'Comando stdio (opcional)',
                 enabledChecked: 'Ativado',
                 enabledUnchecked: 'Desativado',
                 toolNamesPlaceholder: 'Ferramenta allowlist, comma separated (optional)',
@@ -1961,7 +1961,7 @@ export default {
                 addDescription: 'Selecionar aplicativos de agente filho a partir de seus aplicativos publicados ou da loja',
                 added: 'Adicionado',
                 addToApp: 'Adicionar ao aplicativo',
-                noAvailable: 'Não bindable agent apps'
+                noAvailable: 'Nenhum aplicativo de agente disponível para vincular'
             },
             workflows: {
                 title: 'Fluxos de trabalho',
