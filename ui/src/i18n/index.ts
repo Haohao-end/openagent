@@ -17,6 +17,7 @@ import zhTW from '@/i18n/messages/zh-TW'
 import ptBR from '@/i18n/messages/pt-BR'
 import jaJP from '@/i18n/messages/ja-JP'
 import deDE from '@/i18n/messages/de-DE'
+import koKR from '@/i18n/messages/ko-KR'
 
 const messages = {
   'zh-CN': zhCN,
@@ -25,6 +26,7 @@ const messages = {
   'pt-BR': ptBR,
   'ja-JP': jaJP,
   'de-DE': deDE,
+  'ko-KR': koKR,
 } as const
 
 const createI18nOptions = (locale: AppLocale) => ({
