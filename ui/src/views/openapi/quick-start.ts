@@ -1,9 +1,9 @@
-type SupportedLocale = 'zh-CN' | 'en-US'
+type SupportedLocale = 'zh-CN' | 'en-US' | 'zh-TW' | 'pt-BR' | 'ja-JP' | 'de-DE' | 'ko-KR'
 
-const isEnglish = (locale: SupportedLocale) => locale === 'en-US'
+const isChineseLocale = (locale: SupportedLocale) => locale === 'zh-CN' || locale === 'zh-TW'
 
 export const getBlockApiShell = (apiEndpoint: string, locale: SupportedLocale = 'zh-CN') => {
-  const query = isEnglish(locale) ? 'Hello' : '你好'
+  const query = isChineseLocale(locale) ? '你好' : 'Hello'
   return `curl --location --request POST '${apiEndpoint}' \\
 --header 'Authorization: Bearer YOUR_API_KEY' \\
 --header 'Content-Type: application/json' \\
@@ -15,7 +15,7 @@ export const getBlockApiShell = (apiEndpoint: string, locale: SupportedLocale = 
 }
 
 export const getBlockApiOutput = (locale: SupportedLocale = 'zh-CN') =>
-  isEnglish(locale)
+  !isChineseLocale(locale)
     ? `{
   "code": "success",
   "data": {
@@ -90,7 +90,7 @@ export const getBlockApiOutput = (locale: SupportedLocale = 'zh-CN') =>
 }`
 
 export const getStreamApiShell = (apiEndpoint: string, locale: SupportedLocale = 'zh-CN') => {
-  const query = isEnglish(locale) ? 'Hello' : '你好'
+  const query = isChineseLocale(locale) ? '你好' : 'Hello'
   return `curl --location --request POST '${apiEndpoint}' \\
 --header 'Authorization: Bearer YOUR_API_KEY' \\
 --header 'Content-Type: application/json' \\
@@ -102,7 +102,7 @@ export const getStreamApiShell = (apiEndpoint: string, locale: SupportedLocale =
 }
 
 export const getStreamApiOutput = (locale: SupportedLocale = 'zh-CN') =>
-  isEnglish(locale)
+  !isChineseLocale(locale)
     ? `event: agent_message
 data:{"event": "agent_message", "thought": "Hello", "observation": "", "tool": "", "tool_input": {}, "answer": "Hello", "latency": 1.9211417119950056, "id": "285999ab-bdf4-4521-9fd6-e6f88c7b194f", "end_user_id": "d1d619ac-43a3-4c71-82f9-3f2e00f39a14", "conversation_id": "06becaaf-4118-49ee-b2b2-2d87dd84004f", "message_id": "86786759-1fea-4183-ab3b-16597635a1bc", "task_id": "2f498258-9041-4f4c-b8e3-a3a92df6c977"}
 
@@ -134,7 +134,7 @@ export const getContinueConversationShell = (
   apiEndpoint: string,
   locale: SupportedLocale = 'zh-CN',
 ) => {
-  const query = isEnglish(locale) ? 'What did I say last time?' : '我上次说了什么'
+  const query = isChineseLocale(locale) ? '我上次说了什么' : 'What did I say last time?'
   return `curl --location --request POST '${apiEndpoint}' \\
 --header 'Authorization: Bearer YOUR_API_KEY' \\
 --header 'Content-Type: application/json' \\
@@ -148,7 +148,7 @@ export const getContinueConversationShell = (
 }
 
 export const getContinueConversationOutput = (locale: SupportedLocale = 'zh-CN') =>
-  isEnglish(locale)
+  !isChineseLocale(locale)
     ? `{
   "code": "success",
   "data": {
@@ -226,7 +226,7 @@ export const getContinueConversationStreamShell = (
   apiEndpoint: string,
   locale: SupportedLocale = 'zh-CN',
 ) => {
-  const query = isEnglish(locale) ? 'What did I say last time?' : '我上次说了什么'
+  const query = isChineseLocale(locale) ? '我上次说了什么' : 'What did I say last time?'
   return `curl --location --request POST '${apiEndpoint}' \\
 --header 'Authorization: Bearer YOUR_API_KEY' \\
 --header 'Content-Type: application/json' \\
@@ -240,7 +240,7 @@ export const getContinueConversationStreamShell = (
 }
 
 export const getContinueConversationStreamOutput = (locale: SupportedLocale = 'zh-CN') =>
-  isEnglish(locale)
+  !isChineseLocale(locale)
     ? `event: agent_message
 data:{"event": "agent_message", "thought": "According", "observation": "", "tool": "", "tool_input": {}, "answer": "According", "latency": 1.1744193939957768, "id": "a83b83d7-b612-4578-883e-c50a90b816c8", "end_user_id": "d1d619ac-43a3-4c71-82f9-3f2e00f39a14", "conversation_id": "06becaaf-4118-49ee-b2b2-2d87dd84004f", "message_id": "36c71581-482e-4925-8df7-04017486644e", "task_id": "8bd7125e-8d59-4094-b636-17672ecdd73c"}
 

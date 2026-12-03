@@ -18,17 +18,7 @@
     ·
     <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API ドキュメント</a>
     ·
-    <a href="README_JA.md">日本語</a>
-    ·
-    <a href="README_ZH.md">中文文档</a>
-    ·
-    <a href="README_ZH_TW.md">繁體中文</a>
-    ·
-    <a href="README_PT_BR.md">Português (Brasil)</a>
-    ·
-    <a href="README.md">English</a>
-    ·
-    <a href="https://github.com/Haohao-end/openagent">GitHub</a>
+    <a href="README_JA.md">English · 简体中文 · 繁體中文 · Português (Brasil) · 日本語 · Deutsch · 한국어</a>
   </p>
 
   <p align="center">

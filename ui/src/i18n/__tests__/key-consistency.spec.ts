@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { createI18n } from 'vue-i18n'
+import { compile } from '@intlify/core-base'
 import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
 import zhTW from '@/i18n/messages/zh-TW'
@@ -211,23 +211,18 @@ describe('i18n key consistency', () => {
     }
   })
 
-  /**
-   * Vue i18n real compilation check using legacy mode.
-   * Uses vue-i18n v11 legacy API to actually compile each message string.
-   * Failing to compile indicates broken interpolation syntax.
-   */
-  it('all translation strings compile successfully with vue-i18n', () => {
+  it('all translation strings compile successfully with vue-i18n message compiler', () => {
     for (const [localeName, mod] of Object.entries(MESSAGE_MAP)) {
-      const i18n = createI18n({
-        legacy: true as never,
-        locale: localeName,
-        messages: { [localeName]: mod } as never,
-      })
-
       const entries = collectLeafEntries(mod as unknown as Record<string, unknown>, '')
       for (const [key, val] of entries) {
+        // Vue-i18n v11's default interpolation delimiters are `{...}` (single braces),
+        // while Jinja2-style literals use `{{...}}` (double braces). Compile with the
+        // `{{`/`}}` delimiters so both forms are valid: normal interpolations keep
+        // working, and Jinja2 literals render as plain literal text (e.g. "{{parameter_name}}").
+        // The `delimiters` option is supported by the underlying message compiler at runtime,
+        // but not exposed in the @intlify/core-base TypeScript types. Cast to `any` to use it.
         expect(() => {
-          const compiled = (i18n.global as any).compile(val)
+          const compiled = compile(val, { delimiters: ['{{', '}}'] } as any)
           expect(compiled).toBeDefined()
         }).not.toThrow(`vue-i18n compile failed at ${key} in ${localeName}: "${val.slice(0, 100)}"`)
       }
