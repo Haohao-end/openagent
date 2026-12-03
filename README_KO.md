@@ -17,10 +17,10 @@
     <a href="https://openllm.cloud">웹사이트 방문</a>
     ·
     <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API 문서</a>
-    ·
-    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · 한국어
-    ·
-    <a href="https://github.com/Haohao-end/openagent">GitHub</a>
+  </p>
+
+  <p align="center">
+    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <strong>한국어</strong>
   </p>
 
   <p align="center">
