@@ -1,6 +1,6 @@
 import storage from '@/utils/storage'
 
-export const SUPPORTED_LOCALES = ['zh-CN', 'en-US', 'zh-TW', 'pt-BR', 'ja-JP', 'de-DE'] as const
+export const SUPPORTED_LOCALES = ['zh-CN', 'en-US', 'zh-TW', 'pt-BR', 'ja-JP', 'de-DE', 'ko-KR'] as const
 
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
@@ -20,6 +20,7 @@ export const LOCALE_NAMES: Record<AppLocale, string> = {
   'pt-BR': 'Português (Brasil)',
   'ja-JP': '日本語',
   'de-DE': 'Deutsch',
+  'ko-KR': '한국어',
 }
 
 const supportedLocaleSet = new Set<string>(SUPPORTED_LOCALES)
