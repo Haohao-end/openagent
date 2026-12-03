@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { Message } from '@arco-design/web-vue'
 import { useI18n } from 'vue-i18n'
 // 定义组件props
@@ -15,8 +15,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['update:icon', 'update:fileList'])
-const { locale } = useI18n()
-const isEnglish = computed(() => locale.value === 'en-US')
+const { t } = useI18n()
 
 // 本地状态
 const localFileList = ref(props.fileList)
@@ -68,8 +67,8 @@ const handleBeforeRemove = async () => {
 // 处理生成
 const handleGenerate = async () => {
   if (!props.name || props.name.trim() === '') {
-    const noun = props.placeholder || (isEnglish.value ? 'item' : '名称')
-    Message.warning(isEnglish.value ? `Please enter the ${noun} name first` : `请先输入${noun}`)
+    const noun = props.placeholder || t('componentUi.name')
+    Message.warning(t('componentUi.nameRequired', { name: noun }))
     return
   }
 
@@ -77,7 +76,7 @@ const handleGenerate = async () => {
   try {
     await props.onGenerate()
   } catch {
-    Message.error(isEnglish.value ? 'Failed to generate the icon. Please try again later.' : '生成图标失败，请稍后重试')
+    Message.error(t('appStudio.createModal.generateIconFailed'))
   } finally {
     isGenerating.value = false
   }
@@ -122,7 +121,7 @@ const handleGenerate = async () => {
             <template #icon>
               <icon-upload />
             </template>
-            {{ localFileList.length > 0 ? (isEnglish ? 'Replace Icon' : '替换图标') : (isEnglish ? 'Upload Icon' : '上传图标') }}
+            {{ localFileList.length > 0 ? t('componentUi.replaceIcon') : t('componentUi.uploadIcon') }}
           </a-button>
         </template>
       </a-upload>
@@ -141,18 +140,13 @@ const handleGenerate = async () => {
           <icon-robot v-if="!localIcon" />
           <icon-refresh v-else />
         </template>
-        {{ localIcon ? (isEnglish ? 'Regenerate with AI' : 'AI 重新生成') : (isEnglish ? 'Generate Icon with AI' : 'AI 生成图标') }}
+        {{ localIcon ? t('componentUi.regenerateIcon') : t('componentUi.generateIcon') }}
       </a-button>
     </div>
 
     <!-- 提示文字 - 居中 -->
     <div class="text-center text-xs text-gray-500 leading-relaxed w-full">
-      <template v-if="isEnglish">
-        Upload a custom icon or let AI generate one based on the name.
-      </template>
-      <template v-else>
-        点击按钮上传自定义图标<br />或让 AI 根据名称智能生成
-      </template>
+      {{ t('componentUi.iconHint') }}
     </div>
   </a-space>
 </template>

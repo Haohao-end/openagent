@@ -36,10 +36,20 @@ describe('i18n locale management', () => {
     expect(resolveStoredLocale()).toBe(DEFAULT_LOCALE)
   })
 
-  it('supports zh-CN, en-US and zh-TW in SUPPORTED_LOCALES', () => {
-    expect(SUPPORTED_LOCALES).toContain('zh-CN')
-    expect(SUPPORTED_LOCALES).toContain('en-US')
-    expect(SUPPORTED_LOCALES).toContain('zh-TW')
+  it('supports exactly the seven configured application locales', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'pt-BR', 'ja-JP', 'de-DE', 'ko-KR'])
+  })
+
+  it.each(SUPPORTED_LOCALES)('persists, restores and renders %s', (locale) => {
+    expect(isSupportedLocale(locale)).toBe(true)
+    setAppLocale(locale)
+    expect(localStorage.getItem(APP_LOCALE_STORAGE_KEY)).toBe(locale)
+    expect(resolveStoredLocale()).toBe(locale)
+    expect(getAppLocale()).toBe(locale)
+    expect(document.documentElement.lang).toBe(locale)
+    const instance = createTestI18n(resolveStoredLocale())
+    expect(instance.global.te('settings.language.title', locale)).toBe(true)
+    expect(instance.global.t('settings.language.title')).not.toBe('settings.language.title')
   })
 
   it('recognises zh-TW as a supported locale', () => {

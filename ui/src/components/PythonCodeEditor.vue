@@ -30,10 +30,9 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['update:modelValue', 'validate'])
-const { locale } = useI18n()
-const isEnglish = computed(() => locale.value === 'en-US')
+const { t } = useI18n()
 const defaultPlaceholder = computed(() =>
-  isEnglish.value ? '# Write Python code here...' : '# 在此编写 Python 代码...',
+  `# ${t('componentUi.writePython')}...`,
 )
 
 // 编辑器实例和容器引用
@@ -137,7 +136,7 @@ onMounted(async () => {
 
   // 添加自定义命令
   editor.value.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => {
-    Message.success(isEnglish.value ? 'Code saved automatically' : '代码已自动保存')
+    Message.success(t('componentUi.codeSaved'))
   })
 })
 
@@ -185,25 +184,25 @@ defineExpose({
       <div class="flex items-center justify-between px-3 py-2 bg-gray-800 text-white text-xs">
         <div class="flex items-center gap-2">
           <icon-code :size="16" />
-          <span>{{ isEnglish ? 'Python Code Editor' : 'Python 代码编辑器' }}</span>
-          <a-tag v-if="isValidating" size="small" color="blue">{{ isEnglish ? 'Validating...' : '验证中...' }}</a-tag>
+          <span>{{ t('componentUi.editorTitle') }}</span>
+          <a-tag v-if="isValidating" size="small" color="blue">{{ t('componentUi.validating') }}</a-tag>
           <a-tag v-else-if="errors.length === 0" size="small" color="green">
             <template #icon>
               <icon-check-circle />
             </template>
-            {{ isEnglish ? 'No errors' : '无错误' }}
+            {{ t('componentUi.noErrors') }}
           </a-tag>
           <a-tag v-else size="small" color="red">
             <template #icon>
               <icon-close-circle />
             </template>
-            {{ errors.filter(e => e.severity === 8).length }} {{ isEnglish ? 'errors' : '个错误' }}
+            {{ t('componentUi.errorCount', { count: errors.filter(e => e.severity === 8).length }) }}
           </a-tag>
         </div>
         <div class="flex items-center gap-2 text-gray-400">
-          <span>{{ isEnglish ? 'Ctrl+S Save' : 'Ctrl+S 保存' }}</span>
+          <span>{{ t('componentUi.saveShortcut') }}</span>
           <span>|</span>
-          <span>{{ isEnglish ? 'Ctrl+/ Comment' : 'Ctrl+/ 注释' }}</span>
+          <span>{{ t('componentUi.commentShortcut') }}</span>
         </div>
       </div>
     </div>
@@ -218,7 +217,7 @@ defineExpose({
     <!-- 错误提示面板 -->
     <div v-if="errors.length > 0" class="error-panel max-h-32 overflow-y-auto">
       <div class="px-3 py-2 bg-red-50 border-t border-red-200">
-        <div class="text-xs font-semibold text-red-700 mb-2">{{ isEnglish ? 'Code issues:' : '代码问题：' }}</div>
+        <div class="text-xs font-semibold text-red-700 mb-2">{{ t('componentUi.codeIssues') }}</div>
         <div class="space-y-1">
           <div
             v-for="(error, index) in errors.slice(0, 5)"
@@ -236,12 +235,12 @@ defineExpose({
               :size="14"
             />
             <span class="text-gray-700">
-              <span class="font-mono text-red-600">{{ isEnglish ? 'Line' : '行' }} {{ error.startLineNumber }}:</span>
+              <span class="font-mono text-red-600">{{ t('componentUi.lineNumber', { line: error.startLineNumber }) }}:</span>
               {{ error.message }}
             </span>
           </div>
           <div v-if="errors.length > 5" class="text-xs text-gray-500 pl-5">
-            {{ isEnglish ? 'There are' : '还有' }} {{ errors.length - 5 }} {{ isEnglish ? 'more issues...' : '个问题...' }}
+            {{ t('componentUi.moreIssues', { count: errors.length - 5 }) }}
           </div>
         </div>
       </div>

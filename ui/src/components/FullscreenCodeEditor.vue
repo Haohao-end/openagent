@@ -33,35 +33,19 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['update:visible', 'update:modelValue'])
-const { locale } = useI18n()
-const isEnglish = computed(() => locale.value === 'en-US')
+const { t } = useI18n()
 const editorPlaceholder = computed(() =>
-  isEnglish.value
-    ? `# Write Python code here
-# Example:
+  `# ${t('componentUi.writePython')}
+# ${t('componentUi.example')}
 def main(params):
-    # Read variables from input parameters
+    # ${t('componentUi.readInputs')}
     x = int(params.get('x', 0))
     y = int(params.get('y', 0))
 
-    # Execute business logic
+    # ${t('componentUi.executeLogic')}
     result = x + y
 
-    # Return the result. The field name must match the output parameter.
-    return {
-        'output': result
-    }`
-    : `# 在此编写 Python 代码
-# 示例：
-def main(params):
-    # 从输入参数中获取变量
-    x = int(params.get('x', 0))
-    y = int(params.get('y', 0))
-
-    # 执行业务逻辑
-    result = x + y
-
-    # 返回结果（参数名需与输出参数一致）
+    # ${t('componentUi.returnResult')}
     return {
         'output': result
     }`,
@@ -154,7 +138,7 @@ const handleInsertCode = (code: string) => {
       <div class="flex items-center justify-between w-full pr-10">
         <div class="flex items-center gap-3">
           <icon-code :size="24" class="text-cyan-500" />
-          <span class="text-lg font-semibold">{{ title || (isEnglish ? 'Python Code Editor' : 'Python 代码编辑器') }}</span>
+          <span class="text-lg font-semibold">{{ title || t('componentUi.editorTitle') }}</span>
         </div>
         <div class="flex items-center gap-3">
           <!-- AI 助手按钮 -->
@@ -162,26 +146,26 @@ const handleInsertCode = (code: string) => {
             <template #icon>
               <icon-robot />
             </template>
-            {{ isEnglish ? 'Python Code Generation AI Assistant' : 'Python代码生成AI助手' }}
+            {{ t('codeAssistant.title') }}
           </a-button>
           <!-- 状态标签 -->
           <a-tag v-if="errorCount > 0" size="medium" color="red">
             <template #icon>
               <icon-exclamation-circle />
             </template>
-            {{ errorCount }} {{ isEnglish ? 'errors' : '个错误' }}
+            {{ t('componentUi.errorCount', { count: errorCount }) }}
           </a-tag>
           <a-tag v-else-if="warningCount > 0" size="medium" color="orange">
             <template #icon>
               <icon-info-circle />
             </template>
-            {{ warningCount }} {{ isEnglish ? 'warnings' : '个警告' }}
+            {{ t('componentUi.warningCount', { count: warningCount }) }}
           </a-tag>
           <a-tag v-else size="medium" color="green">
             <template #icon>
               <icon-check-circle />
             </template>
-            {{ isEnglish ? 'Code OK' : '代码正常' }}
+            {{ t('componentUi.codeOk') }}
           </a-tag>
         </div>
       </div>
@@ -195,16 +179,16 @@ const handleInsertCode = (code: string) => {
         </template>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-4 text-sm">
-            <span>{{ isEnglish ? '• The function name must be ' : '• 函数名必须为 ' }}<code class="bg-blue-100 px-1 rounded">main(params)</code></span>
-            <span>{{ isEnglish ? '• Use ' : '• 使用 ' }}<code class="bg-blue-100 px-1 rounded">params.get('key', default)</code>{{ isEnglish ? ' to get parameters' : ' 获取参数' }}</span>
-            <span>{{ isEnglish ? '• Return a dictionary and keep the field names consistent with the outputs' : '• 返回字典对象，参数名需与输出参数一致' }}</span>
+            <i18n-t keypath="componentUi.functionRule" tag="span"><template #code><code class="bg-blue-100 px-1 rounded">main(params)</code></template></i18n-t>
+            <i18n-t keypath="componentUi.parameterRule" tag="span"><template #code><code class="bg-blue-100 px-1 rounded">params.get('key', default)</code></template></i18n-t>
+            <span>{{ t('componentUi.returnRule') }}</span>
           </div>
           <div class="flex items-center gap-2 text-xs text-gray-500">
-            <span>{{ isEnglish ? 'Ctrl+S Save' : 'Ctrl+S 保存' }}</span>
+            <span>{{ t('componentUi.saveShortcut') }}</span>
             <span>|</span>
-            <span>{{ isEnglish ? 'Ctrl+/ Comment' : 'Ctrl+/ 注释' }}</span>
+            <span>{{ t('componentUi.commentShortcut') }}</span>
             <span>|</span>
-            <span>{{ isEnglish ? 'Esc Close' : 'Esc 关闭' }}</span>
+            <span>{{ t('componentUi.closeShortcut') }}</span>
           </div>
         </div>
       </a-alert>

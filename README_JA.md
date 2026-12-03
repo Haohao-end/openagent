@@ -52,7 +52,7 @@
 
 <img alt="OpenAgent 製品概要" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent は、単なるチャットデモではなく、AI アプリケーションを構築するチーム向けのフルスタックプラットフォームです。このリポジトリには、Flask バックエンド、Celery ワーカー、Vue 3 フロントエンド、ビジュアルワークフローの作成、データセットとドキュメントの管理、公開されたアプリとワークフローの公開、OpenAPI 経由の配信が組み合わされています。
+OpenAgent は、単なるチャットデモではなく、AI アプリケーションを構築するチーム向けのフルスタックプラットフォームです。このリポジトリには、Flask バックエンド、Celery ワーカー、Vue 3 フロントエンド、ビジュアルワークフローの作成、データセットとドキュメントの管理、アプリとワークフローの公開、OpenAPI 経由の配信が組み合わされています。
 
 現在のコードベースで既にサポートされている機能：
 
@@ -63,6 +63,8 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 - データセットの管理、ドキュメントのアップロード、セグメントの検査、検索をエージェントとワークフローに接続します。
 - ストア風のビューを介して公開されたアプリ、ツール、ワークフローを閲覧します。
 - `POST /api/openapi/chat` 経由で REST および SSE 上に公開されたアプリを配信します。
+
+設定 → 言語から、簡体字中国語、英語、繁体字中国語、ブラジルポルトガル語、日本語、ドイツ語、韓国語を選択できます。選択した言語はブラウザーに保存され、既定の言語は引き続き簡体字中国語です。
 
 ## アーキテクチャ
 
@@ -130,7 +132,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 2. 実行環境の環境変数ファイルを作成します。
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. `api/.env` の最低限必要な設定を確認します。
@@ -143,6 +145,8 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
    - `OPENAI_API_KEY`、`ATLASCLOUD_API_KEY`、`DEEPSEEK_API_KEY`、`DASHSCOPE_API_KEY` などの少なくとも 1 つのプロバイダーキー
 
    Docker Compose 使用時は、`docker/.env` にも同じ `WEAVIATE_API_KEY` を設定してください。Compose はこのファイルを読み込んで Weaviate の許可キー一覧を設定するためです。`api/.env` は OpenAgent の各サービスにキーを供給します。
+
+   **既存環境のアップグレード：** PostgreSQL と Weaviate のデータをバックアップし、既存の環境変数ファイルを保持してください。新しいバージョンを起動する前に、Weaviate はマイナーバージョンを一つずつ上げる必要があります。[Docker セットアップ](docker/README.md) を参照してください。
 
 4. Docker スタックを起動します。
 
@@ -171,12 +175,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 PostgreSQL、Redis、Weaviate については、ローカルの `api/.env` 設定にある localhost と公開ポートを使用します。詳細は [Docker セットアップ](docker/README.md) を参照してください。コンテナ化されたデプロイメントにはフルスタックの `docker compose up -d --build` を、ローカルでの開発用にはこのワークフローを使用してください。
 
+`api/.env` の `SQLALCHEMY_DATABASE_URI` をローカルの PostgreSQL のユーザー名、パスワード、データベース名、公開ポートに合わせて設定してください。以下の API、Celery、フロントエンドのコマンドは、リポジトリのルートから別々のターミナルで実行してください。マイグレーションは対象のローカルデータベースにのみ適用し、既存データは事前にバックアップしてください。
+
 バックエンド：
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery ワーカー（バックグラウンドタスク）：
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 フロントエンド：
@@ -273,8 +287,8 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 ## 謝辞
 
 - Atlas Cloud と Bloome には OpenAgent のサポートに対し感謝申し上げます。
-- Rui Yang 氏および Haoyu Wang 氏（Johns Hopkins University）には、組み込みツールアイコンの URL 生成における Host Header 乗っ取り問題を持続可能に報告され、本プロジェクトのセキュリティ向上にご協力いただいたため、格別の感謝を申し上げます。
-- Ryan B 氏には、カスタム API ツールサーバーの URL における SSRF 脆弱性を持続可能に報告され、本プロジェクトの外部送信リクエストのセキュリティ向上にご協力いただいたため、格別の感謝を申し上げます。
+- Rui Yang 氏および Haoyu Wang 氏（Johns Hopkins University）には、組み込みツールアイコンの URL 生成における Host Header ポイズニングの問題を責任ある形で報告し、本プロジェクトのセキュリティ向上にご協力いただいたため、格別の感謝を申し上げます。
+- Ryan B 氏には、カスタム API ツールサーバーの URL における SSRF 脆弱性を責任ある形で報告し、本プロジェクトの外部送信リクエストのセキュリティ向上にご協力いただいたため、格別の感謝を申し上げます。
 - 汪钶楠（Wang Kenan）氏には、macOS 用スクリーンショットヘルパーにおける AppleScript 引数処理に関する懸念を報告され、安全な修正の検証にご協力いただいたため感謝申し上げます。
 
 <p align="right">(<a href="#readme-pivot">トップに戻る</a>)</p>
