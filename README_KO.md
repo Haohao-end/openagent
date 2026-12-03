@@ -45,6 +45,7 @@
 - [시작하기](#시작하기)
 - [사용법](#사용법)
 - [테스트](#테스트)
+- [연락처](#연락처)
 - [감사의 말](#감사의-말)
 
 ## 프로젝트 개요
@@ -261,6 +262,10 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 - 프론트엔드 단위 테스트: `cd ui && npm run test:unit -- --run`
 - 프론트엔드 타입 체크: `cd ui && npm run type-check`
 - 프론트엔드 빌드 검증: `cd ui && npm run build`
+
+## 연락처
+
+- DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## 감사의 말
 
