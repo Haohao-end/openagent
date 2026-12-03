@@ -15,12 +15,14 @@ import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
 import zhTW from '@/i18n/messages/zh-TW'
 import ptBR from '@/i18n/messages/pt-BR'
+import jaJP from '@/i18n/messages/ja-JP'
 
 const messages = {
   'zh-CN': zhCN,
   'en-US': enUS,
   'zh-TW': zhTW,
   'pt-BR': ptBR,
+  'ja-JP': jaJP,
 } as const
 
 const createI18nOptions = (locale: AppLocale) => ({

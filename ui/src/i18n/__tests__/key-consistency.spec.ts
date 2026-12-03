@@ -5,12 +5,14 @@ import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
 import zhTW from '@/i18n/messages/zh-TW'
 import ptBR from '@/i18n/messages/pt-BR'
+import jaJP from '@/i18n/messages/ja-JP'
 
 const MESSAGE_MAP: Record<string, Record<string, unknown>> = {
   'zh-CN': zhCN as Record<string, unknown>,
   'en-US': enUS as Record<string, unknown>,
   'zh-TW': zhTW as Record<string, unknown>,
   'pt-BR': ptBR as Record<string, unknown>,
+  'ja-JP': jaJP as Record<string, unknown>,
 }
 
 /** Recursively collect all leaf key paths (where the value is a string). */
@@ -63,15 +65,23 @@ describe('i18n key consistency', () => {
     expect(enKeys).toEqual(baseKeys)
   })
 
-  it('pt-BR has the same leaf keys as zh-CN', () => {
+  it('pt-BR has the same leaf keys as en-US', () => {
     const ptKeys = collectLeafKeys(ptBR, '').sort()
-    expect(ptKeys).toEqual(baseKeys)
+    const enKeys = collectLeafKeys(enUS, '').sort()
+    expect(ptKeys).toEqual(enKeys)
+  })
+
+  it('ja-JP has the same leaf keys as en-US', () => {
+    const jaKeys = collectLeafKeys(jaJP, '').sort()
+    const enKeys = collectLeafKeys(enUS, '').sort()
+    expect(jaKeys).toEqual(enKeys)
   })
 
   it('all locales share identical key sets', () => {
+    const enKeys = collectLeafKeys(enUS, '').sort()
     for (const mod of Object.values(MESSAGE_MAP)) {
       const keys = collectLeafKeys(mod, '').sort()
-      expect(keys).toEqual(baseKeys)
+      expect(keys).toEqual(enKeys)
     }
   })
 
@@ -128,6 +138,9 @@ describe('i18n key consistency', () => {
 
     const ptPh = extractPlaceholders(ptBR)
     expect(ptPh, `pt-BR placeholders differ from en-US`).toEqual(enPh)
+
+    const jaPh = extractPlaceholders(jaJP)
+    expect(jaPh, `ja-JP placeholders differ from en-US`).toEqual(enPh)
   })
 
   it('per-key interpolation: matching keys have matching placeholders', () => {
@@ -143,6 +156,7 @@ describe('i18n key consistency', () => {
       { name: 'en-US', mod: enUS },
       { name: 'zh-TW', mod: zhTW },
       { name: 'pt-BR', mod: ptBR },
+      { name: 'ja-JP', mod: jaJP },
     ]
 
     for (const { name, mod } of locales) {
@@ -220,6 +234,7 @@ describe('i18n key consistency', () => {
     const twEntries = collectLeafEntries(zhTW, '')
     const enEntries = collectLeafEntries(enUS, '')
     const ptEntries = collectLeafEntries(ptBR, '')
+    const jaEntries = collectLeafEntries(jaJP, '')
 
     // zh-CN ↔ zh-TW
     for (const [key, baseVal] of zhEntries) {
@@ -241,6 +256,17 @@ describe('i18n key consistency', () => {
       const baseKeys = getPlaceholderKeys(baseVal)
       const ptKeys = getPlaceholderKeys(ptVal)
       expect(ptKeys, `Placeholder key mismatch at ${key} in pt-BR`).toEqual(baseKeys)
+    }
+
+    // en-US ↔ ja-JP
+    for (const [key, baseVal] of enEntries) {
+      const jaVal = jaEntries.get(key)
+      expect(jaVal, `Missing key ${key} in ja-JP`).toBeDefined()
+      if (!jaVal) continue
+
+      const baseKeys = getPlaceholderKeys(baseVal)
+      const jaKeys = getPlaceholderKeys(jaVal)
+      expect(jaKeys, `Placeholder key mismatch at ${key} in ja-JP`).toEqual(baseKeys)
     }
   })
 })
