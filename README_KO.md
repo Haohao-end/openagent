@@ -265,6 +265,9 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 
 ## 연락처
 
+- 프로젝트 링크: https://github.com/Haohao-end/openagent
+- 웹사이트: https://openllm.cloud
+- API 문서: https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
 - DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## 감사의 말

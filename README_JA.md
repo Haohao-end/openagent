@@ -265,6 +265,9 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 
 ## お問い合わせ
 
+- プロジェクトリンク：https://github.com/Haohao-end/openagent
+- ウェブサイト：https://openllm.cloud
+- API ドキュメント：https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
 - DeepWiki：https://deepwiki.com/Haohao-end/openagent
 
 ## 謝辞
