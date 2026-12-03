@@ -34,11 +34,11 @@ const ARCO_LOCALE_MAP: Record<string, unknown> = {
 import arcoPtPT from '@arco-design/web-vue/es/locale/lang/pt-pt'
 
 const arcoPtBR: Record<string, unknown> = {
-  ...(arcoPtPT as Record<string, unknown>),
+  ...(arcoPtPT as unknown as Record<string, unknown>),
   locale: 'pt-BR',
   Calendar: {
-    ...(typeof (arcoPtPT as Record<string, unknown>)?.Calendar === 'object'
-      ? ((arcoPtPT as Record<string, unknown>).Calendar as Record<string, unknown>)
+    ...(typeof (arcoPtPT as unknown as Record<string, unknown>)?.Calendar === 'object'
+      ? ((arcoPtPT as unknown as Record<string, unknown>).Calendar as unknown as Record<string, unknown>)
       : {}),
     yearType: 'ano',
     view: {
@@ -103,8 +103,8 @@ const arcoPtBR: Record<string, unknown> = {
     weekOfMonths: 'Semanas',
   },
   Transfer: {
-    ...(typeof (arcoPtPT as Record<string, unknown>)?.Transfer === 'object'
-      ? ((arcoPtPT as Record<string, unknown>).Transfer as Record<string, unknown>)
+    ...(typeof (arcoPtPT as unknown as Record<string, unknown>)?.Transfer === 'object'
+      ? ((arcoPtPT as unknown as Record<string, unknown>).Transfer as unknown as Record<string, unknown>)
       : {}),
     filterPlaceholder: 'Digite para buscar',
     listNames: ['Disponível', 'Selecionado'],
@@ -112,16 +112,16 @@ const arcoPtBR: Record<string, unknown> = {
     checkAllName: 'Selecionar tudo',
   },
   Pagination: {
-    ...(typeof (arcoPtPT as Record<string, unknown>)?.Pagination === 'object'
-      ? ((arcoPtPT as Record<string, unknown>).Pagination as Record<string, unknown>)
+    ...(typeof (arcoPtPT as unknown as Record<string, unknown>)?.Pagination === 'object'
+      ? ((arcoPtPT as unknown as Record<string, unknown>).Pagination as unknown as Record<string, unknown>)
       : {}),
     itemsPerPage: 'pág./pág',
     jumper: 'Ir para',
   },
 }
 const arcoLocale = computed(() => {
-  if (locale.value === 'pt-BR') return arcoPtBR ?? arcoEnUS
-  return (ARCO_LOCALE_MAP[locale.value] as Record<string, unknown> | null) ?? arcoZhCN
+  if (locale.value === 'pt-BR') return (arcoPtBR as unknown as typeof arcoEnUS) ?? arcoEnUS
+  return (ARCO_LOCALE_MAP[locale.value] as unknown as typeof arcoEnUS | null) ?? arcoZhCN
 })
 
 // 获取通知组件的引用

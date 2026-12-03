@@ -30,7 +30,7 @@ export default {
             deleteConversation: '刪除會話',
             search: '搜尋',
             sendCode: '傳送驗證碼',
-            resendInSeconds: '{count}秒後重发'
+            resendInSeconds: '{count}秒後重新發送'
         },
         status: {
             noRecord: '目前沒有記錄',
@@ -60,7 +60,7 @@ export default {
             skillsStore: 'Skills广场',
             toolStore: '外掛广场',
             mcpStore: 'MCP广场',
-            openApi: '开放 API',
+            openApi: '開放 API',
             recentConversations: '最近對話',
             noRecentConversations: '目前沒有最近對話',
             recentConversationsLoadFailed: '載入最近對話失敗，請重試。',
@@ -88,7 +88,7 @@ export default {
         },
         profile: {
             title: '基本資料',
-            description: '维护你的公开資訊、基础帳號资料和繫結信箱。',
+            description: '維護你的公开資訊、基础帳號資料和繫結信箱。',
             avatar: '帳號頭像',
             name: '帳號暱稱',
             email: '繫結信箱',
@@ -97,8 +97,8 @@ export default {
             newEmailPlaceholder: '請輸入新信箱地址',
             currentPasswordPlaceholder: '請輸入目前密碼完成二次確認',
             codePlaceholder: '請輸入6位驗證碼',
-            emailHintWithoutPassword: '驗證碼会傳送到新信箱，验证通过後会立即取代目前繫結信箱。',
-            emailHintWithPassword: '驗證碼会傳送到新信箱；提交时还需要输入目前密碼完成二次確認。',
+            emailHintWithoutPassword: '驗證碼會傳送到新信箱，验证通过後會立即取代目前繫結信箱。',
+            emailHintWithPassword: '驗證碼會傳送到新信箱；提交时还需要输入目前密碼完成二次確認。',
             confirmChangeEmail: '確認换绑',
             accountId: '帳號 ID',
             registeredAt: '註冊時間',
@@ -140,7 +140,7 @@ export default {
             description: '檢視線上裝置、最近登入歷史，以及新 IP 登入风险提醒。',
             legacySessionCapableWarning: '目前登入凭证較舊，请重新登入後再使用“下线其他裝置”能力；你仍然可以檢視现有會話并逐个下线。',
             currentLegacyWarning: '目前裝置仍在使用旧版登入凭证，系統暂时無法準確展示首次登入時間和會話到期時間；重新登入後可檢視完整會話資訊。',
-            latestUnusualLoginAlert: '检测到最近一次登入来自新 IP {ip}，時間 {time}。如果不是你本人操作，请立即修改密碼并下线其他裝置；系統也会向繫結信箱傳送提醒。',
+            latestUnusualLoginAlert: '檢測到最近一次登入來自新 IP {ip}，時間 {time}。如果不是你本人操作，请立即修改密碼并下线其他裝置；系統也会向繫結信箱傳送提醒。',
             onlineDevices: '線上裝置',
             noManageableDevices: '目前沒有可管理的登入裝置',
             recentLoginHistory: '最近登入歷史',
@@ -158,9 +158,9 @@ export default {
         },
         language: {
             title: '語言設定',
-            description: '選擇介面顯示語言，切换後会立即生效并自動儲存到目前浏览器。',
+            description: '選擇介面顯示語言，切換後會立即生效并自動儲存到目前浏览器。',
             label: '顯示語言',
-            help: '如果未設定，系統預設使用简体中文，不会根据浏览器语言自動切换。',
+            help: '如果未設定，系統預設使用简体中文，不會根據瀏覽器語言自動切換。',
             defaultTag: '預設',
             options: {
                 zhCN: '简体中文',
@@ -276,7 +276,7 @@ export default {
             loadFailed: '載入 MCP 清單失敗',
             aiDescriptionRequired: '請先輸入外掛能力描述，再執行 AI 自動補齊',
             deleteConfirmTitle: '刪除这个 MCP？',
-            deleteConfirmContent: '刪除 MCP 是不可逆的，相关繫結設定不会自動復原。',
+            deleteConfirmContent: '刪除 MCP 是不可逆的，相關繫結設定不會自動復原。',
             deleteFailed: '刪除 MCP 失敗',
             publishFailed: '發布失敗',
             unpublishFailed: '取消發布失敗',
@@ -319,7 +319,7 @@ export default {
             headersPlaceholder: '例如：Authorization -> Bearer xxx',
             envLabel: 'stdio env JSON',
             envPlaceholder: '例如：API_KEY -> xxx',
-            modalDescription: '左侧负责圖示和 AI 辅助生成，右侧负责具体表单字段，整体会更紧凑。',
+            modalDescription: '左侧负责圖示和 AI 輔助生成，右侧负责具体表单字段，整體会更紧凑。',
             aiTitle: 'AI 生成 MCP 設定',
             aiButton: 'AI 生成',
             aiPlaceholder: '例如：建立一个天气 MCP，支持查詢目前天气和三天天气预报，使用 HTTP 方式，提供 get_current_weather 和 get_forecast 两個工具。',
@@ -631,7 +631,7 @@ export default {
             clearConversationFailed: '清空會話失敗，請重試',
             emptyQueryWarning: '用户提问不能為空',
             pendingQueryWarning: '上一次提问还未結束，请稍等',
-            imageUnsupportedWarning: '目前辅助 Agent 不支持图片输入，请移除图片後重试',
+            imageUnsupportedWarning: '目前輔助 Agent 不支持图片输入，请移除图片後重试',
             startRecordingSuccess: '開始录音',
             recordingFailed: '录音失敗，请检查麦克风权限後重试'
         },
@@ -700,9 +700,9 @@ export default {
         output: '输出',
         debugTitle: '工作流除錯',
         basicInfo: '基本資訊',
-        requestBasicInfoHelp: '設定请求的基础方法与基础 URL 地址',
-        requestMethod: '请選擇请求方法',
-        requestUrl: '请填写请求 URL',
+        requestBasicInfoHelp: '設定請求的基础方法与基础 URL 地址',
+        requestMethod: '请選擇請求方法',
+        requestUrl: '请填写請求 URL',
         headersTitle: 'HEADERS 參數',
         headersHelp: '附加到 URL 中 headers 的參數資訊',
         paramsTitle: 'PARAMS 參數',
@@ -771,7 +771,7 @@ export default {
             boolean: 'BOOLEAN'
         },
         selectReference: '请選擇引用變數',
-        selectMethod: '请選擇请求方法',
+        selectMethod: '请選擇請求方法',
         addField: '新增字段',
         addCondition: '新增筆件',
         addTextProcessorInput: '新增输入字段成功',
@@ -782,7 +782,7 @@ export default {
             upper: '转大写',
             title: '标题格式'
         },
-        requestTitle: '请求基础資訊',
+        requestTitle: '請求基础資訊',
         requestHeaders: 'HEADERS 參數',
         requestParams: 'PARAMS 參數',
         requestBody: 'BODY 參數',
@@ -909,7 +909,7 @@ export default {
         variableAssigner: {
             title: '赋值變數',
             help: '定义變數和值，供後续節點引用。值支持字面量或引用上游變數。',
-            outputHelp: '输出会自動与赋值變數保持一致。'
+            outputHelp: '输出會自動与赋值變數保持一致。'
         },
         parameterExtractor: {
             help: '字段名用于从文字中提取对应值，并作为節點输出。',
@@ -939,15 +939,15 @@ export default {
             },
             datasetRetrieval: {
                 title: '知識庫搜尋',
-                description: '根据输入的參數，在选定的知識庫中搜尋相关片段并召回，返回切片清單。'
+                description: '根据输入的參數，在选定的知識庫中搜尋相關片段并召回，返回切片清單。'
             },
             templateTransform: {
                 title: '模板转换',
                 description: '对多个字串變數的格式進行處理。'
             },
             httpRequest: {
-                title: 'HTTP 请求',
-                description: '設定外部 API 服務，并发起请求。'
+                title: 'HTTP 請求',
+                description: '設定外部 API 服務，并发起請求。'
             },
             code: {
                 title: 'Python 程式碼',
@@ -976,7 +976,7 @@ export default {
         }
     },
     openapi: {
-        title: '开放 API',
+        title: '開放 API',
         nav: {
             quickStart: '快速開始',
             apiKeys: '金鑰'
@@ -986,7 +986,7 @@ export default {
             loginRequiredTitle: '请先登入',
             loginRequiredDescription: '登入後即可檢視、建立和管理您的 API 金鑰',
             noDataTitle: '目前沒有 API 金鑰',
-            noDataDescription: '建立您的第一个 API 金鑰以開始使用 OpenAgent 开放 API',
+            noDataDescription: '建立您的第一个 API 金鑰以開始使用 OpenAgent 開放 API',
             showOnceTitle: 'API 金鑰（仅顯示一次）',
             showOnceDescription: '请立即複製并妥善儲存，關閉後将無法再次完整檢視。',
             showOnceSaved: '我已儲存',
@@ -1021,7 +1021,7 @@ export default {
                 createdAt: '建立時間',
                 expiresAt: '失效時間',
                 lastUsedAt: '最後使用',
-                requestCount: '请求次数',
+                requestCount: '請求次数',
                 scopes: '权限范围',
                 remark: '备注',
                 actions: '操作'
@@ -1052,7 +1052,7 @@ export default {
             appIdDescription: 'app_id 是套用的唯一标识符，可以从 Agent 套用的 URL 中取得：',
             appIdHint: '高亮部分即为 app_id（UUID 格式）',
             apiEndpointTitle: 'API 端点',
-            requestParamsTitle: '请求參數',
+            requestParamsTitle: '請求參數',
             queryDescription: '用户的問題或输入內容',
             streamDescription: '是否使用流式响应，預設 false',
             responseFieldsTitle: '响应字段说明',
@@ -1076,9 +1076,9 @@ export default {
                 description: '说明'
             },
             tips: '提示：',
-            firstConversationTip: '首次對話时，只需传入 app_id 和 query。後端会自動生成 end_user_id、conversation_id 和 message_id。如需連續對話，请在後续请求中传入首次响应返回的 end_user_id 和 conversation_id。',
+            firstConversationTip: '首次對話时，只需传入 app_id 和 query。後端會自動生成 end_user_id、conversation_id 和 message_id。如需連續對話，请在後续請求中传入首次响应返回的 end_user_id 和 conversation_id。',
             scenarios: '适用场景',
-            requestExample: '请求示例',
+            requestExample: '請求示例',
             responseExample: '响应示例',
             responseExampleStream: '响应示例（SSE 格式）',
             blockTitle: '非流式對話',
@@ -1091,21 +1091,21 @@ export default {
             continueScenario: '需要保持對話上下文的多轮對話场景。通过传入 end_user_id 和 conversation_id 来维持對話歷史。',
             continueNeedIds: '注意：end_user_id 和 conversation_id 需要从首次對話的响应中取得',
             continueStepsTitle: '使用步骤：',
-            continueStep1: '首次请求时，只传入 app_id 和 query',
+            continueStep1: '首次請求时，只传入 app_id 和 query',
             continueStep2: '从响应中取得 end_user_id 和 conversation_id',
-            continueStep3: '後续请求中带上这两个參數，即可实现連續對話',
+            continueStep3: '後续請求中带上这两个參數，即可实现連續對話',
             continueKeyPointTitle: '关鍵点：',
             continueKeyPointDescription: 'AI 能够记住之前的對話內容（"你好"），并在回答中引用歷史上下文。这就是連續對話的核心价值。',
-            continueStreamKeyPointDescription: '流式输出会逐字推送响应內容，同时保持對話上下文。适合需要实时展示的聊天介面。',
+            continueStreamKeyPointDescription: '流式输出會逐字推送响应內容，同时保持對話上下文。适合需要实时展示的聊天介面。',
             responseFieldLabel: '字段',
             responseFieldType: '類型',
             responseFieldDescription: '说明',
             faqTitle: '常见問題',
             faq1Question: '如何实现連續對話？',
-            faq1Answer: '首次请求时会返回 end_user_id 和 conversation_id。在後续请求中带上这两个參數即可实现連續對話，系統会自動维护對話歷史。',
+            faq1Answer: '首次請求时會返回 end_user_id 和 conversation_id。在後续請求中带上这两个參數即可实现連續對話，系統會自動维护對話歷史。',
             faq2Question: '流式和非流式有什么区别？',
-            faq2Answer: '非流式会等待完整响应後一次性返回；流式会实时推送响应內容（SSE 格式），适合需要实时展示的场景，用户体验更好。',
-            faq3Question: '为什么我的请求返回 401 錯誤？',
+            faq2Answer: '非流式會等待完整响应後一次性返回；流式會即時推送响应內容（SSE 格式），适合需要实时展示的场景，用户体验更好。',
+            faq3Question: '为什么我的請求返回 401 錯誤？',
             faq3Answer: '请检查 Authorization header 中的 API Key 是否正确，格式为 Bearer YOUR_API_KEY。'
         }
     },
@@ -1405,7 +1405,7 @@ export default {
             unshareFromSquare: '取消分享到广场',
             cancelPublish: '取消發布',
             deleteConfirmTitle: '要刪除该套用吗?',
-            deleteConfirmContent: '刪除套用後，發布的 WebApp、开放 API 以及关联的社交媒体平台均無法使用该 Agent 套用。如果需要暫停套用，可使用取消發布功能。',
+            deleteConfirmContent: '刪除套用後，發布的 WebApp、開放 API 以及关联的社交媒体平台均無法使用该 Agent 套用。如果需要暫停套用，可使用取消發布功能。',
             deleteFailed: '刪除套用失敗',
             workflowActionFailed: '工作流操作失敗，请稍後重试',
             publishSharedSuccess: '套用已發布并共享到應用程式广场！',
@@ -1464,7 +1464,7 @@ export default {
             trendCards: {
                 totalMessages: {
                     title: '全部會話数',
-                    help: '反映 AI 每天的會話訊息总数，在指定的時間范围内，用户对套用发起的请求总次数，一问一答记一次，用于衡量用户活躍度。',
+                    help: '反映 AI 每天的會話訊息总数，在指定的時間范围内，用户对套用发起的請求总次数，一问一答记一次，用于衡量用户活躍度。',
                     unit: '次'
                 },
                 activeAccounts: {
@@ -1489,17 +1489,17 @@ export default {
                 },
                 ragHitRate: {
                     title: 'RAG 命中率',
-                    help: '统计近 7 天内知識庫搜尋命中相关內容的请求比例，用于衡量知識庫召回效果；無搜尋样本时顯示横线。',
+                    help: '统计近 7 天内知識庫搜尋命中相關內容的請求比例，用于衡量知識庫召回效果；無搜尋样本时顯示横线。',
                     unit: '%'
                 },
                 ragEmptyResultRate: {
                     title: 'RAG 空結果率',
-                    help: '统计近 7 天内知識庫搜尋返回空分段的请求比例；無搜尋样本时顯示横线。',
+                    help: '统计近 7 天内知識庫搜尋返回空分段的請求比例；無搜尋样本时顯示横线。',
                     unit: '%'
                 },
                 ragFailureRate: {
                     title: 'RAG 搜尋失敗率',
-                    help: '统计近 7 天内知識庫搜尋请求異常或失敗的比例；無搜尋样本时顯示横线。',
+                    help: '统计近 7 天内知識庫搜尋請求異常或失敗的比例；無搜尋样本时顯示横线。',
                     unit: '%'
                 },
                 toolCallSuccessRate: {
@@ -1509,12 +1509,12 @@ export default {
                 },
                 tokenOutputRate: {
                     title: 'Token 输出速度',
-                    help: '衡量 LLM 的性能，统计 LLM 从请求到输出完畢这段期间内的 Tokens 输出速度。',
+                    help: '衡量 LLM 的性能，统计 LLM 从請求到输出完畢这段期间内的 Tokens 输出速度。',
                     unit: 'Ts/秒'
                 },
                 costConsumption: {
                     title: '费用消耗',
-                    help: '反映每日该套用请求语言模型的 Tokens 花费，用于成本控制。',
+                    help: '反映每日该套用請求语言模型的 Tokens 花费，用于成本控制。',
                     unit: 'RMB'
                 }
             }
@@ -1687,10 +1687,10 @@ export default {
             promptEmpty: '提示词不能為空',
             queryEmpty: '用户提问不能為空',
             modelNotSelected: '{title} 尚未選擇模型',
-            requestInProgress: '目前仍有对比请求在執行，请稍後',
+            requestInProgress: '目前仍有对比請求在執行，请稍後',
             configLoadFailed: '載入套用設定失敗，請重試',
             debugFailed: '提示词对比除錯失敗',
-            clearWhileRunning: '请先等待对比请求結束或手动停止响应',
+            clearWhileRunning: '请先等待对比請求結束或手动停止响应',
             applyAndUpdate: '选中并更新套用',
             selected: '已选中',
             generating: '生成中',
@@ -1846,7 +1846,7 @@ export default {
                 empty: '點擊右上角 + 从 MCP 广场新增 MCP，或點擊已有筆目繼續編輯。繫結後可以在套用執行时动态載入服務器上的工具。',
                 loadFailed: '載入 MCP 清單失敗',
                 deleteConfirmTitle: '刪除这个 MCP？',
-                deleteConfirmContent: '刪除 MCP 是不可逆的，相关繫結設定不会自動復原。',
+                deleteConfirmContent: '刪除 MCP 是不可逆的，相關繫結設定不會自動復原。',
                 deleteFailed: '刪除 MCP 失敗',
                 publishFailed: '發布失敗',
                 unpublishFailed: '取消發布失敗',
@@ -1917,7 +1917,7 @@ export default {
                     tooltipExpired: '远端 MCP 已失效或已刪除，请更新 URL 或重新部署。',
                     tooltipEmpty: '远端 MCP 暂未返回可用工具。',
                     tooltipUnsupported: '目前執行环境不支持该 MCP 传输方式。',
-                    tooltipFailedRetryLater: '工具清單预热失敗，後台会自動重试。',
+                    tooltipFailedRetryLater: '工具清單预热失敗，後台會自動重试。',
                     tooltipFailedStopped: '远端 MCP 暂时不可达，後台不会繼續重试。'
                 }
             },
