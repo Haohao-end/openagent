@@ -2128,7 +2128,7 @@ export default {
   componentUi: {
     times: '次',
     backToTop: '回到顶部',
-    agentBuilt: 'Agent 构建完成',
+    agentBuilt: 'Agent构建完成',
     closeNotification: '关闭通知',
     documentIndexed: '文档索引完成',
     documentIndexFailed: '文档索引失败',

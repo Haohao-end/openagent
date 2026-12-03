@@ -26,3 +26,19 @@ describe('i18n keys rendered by chat, workflow and space pages', () => {
     expect(message.trim().length).toBeGreaterThan(0)
   })
 })
+
+describe('shared component message interpolation', () => {
+  it.each(SUPPORTED_LOCALES)('renders named values in %s', (locale) => {
+    const { global } = createTestI18n(locale)
+    const cases = [
+      ['componentUi.nameRequired', { name: 'OpenAgent' }, 'OpenAgent'],
+      ['componentUi.errorCount', { count: 7 }, '7'],
+      ['componentUi.lineNumber', { line: 12 }, '12'],
+      ['componentUi.functionRule', { code: 'main(params)' }, 'main(params)'],
+    ] as const
+    for (const [key, params, expected] of cases) {
+      expect(global.te(key, locale)).toBe(true)
+      expect(global.t(key, params)).toContain(expected)
+    }
+  })
+})
