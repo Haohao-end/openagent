@@ -2172,4 +2172,16 @@ export default {
       emptyCompare: '메시지를 보내어 대화 시작',
     },
   },
+  codeAssistant: {
+    title: 'Python 코드 생성 AI 어시스턴트',
+    requestRequired: '요청 내용을 입력하세요',
+    requestFailed: 'AI 요청 실패',
+    emptyResponse: 'AI가 콘텐츠를 반환하지 않았습니다. 다시 시도하세요.',
+    requestFailedRetry: 'AI 요청 실패. 잠시 후 다시 시도하세요.',
+    noCodeFound: '삽입 가능한 코드 블록을 찾을 수 없습니다',
+    codeInserted: '코드가 삽입되었습니다',
+    generating: 'AI가 코드를 생성 중입니다...',
+    insertIntoEditor: '편집기에 삽입',
+    placeholder: '원하는 Python 코드를 설명하세요. 예: 매개변수를 파싱하고 통계 결과 반환',
+  },
 }

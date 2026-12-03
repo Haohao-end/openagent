@@ -2130,4 +2130,16 @@ export default {
       emptyCompare: 'Senden Sie eine Nachricht, um die Konversation zu starten',
     },
   },
+  codeAssistant: {
+    title: 'KI-Assistent für Python-Codegenerierung',
+    requestRequired: 'Bitte beschreiben Sie Ihre Anfrage',
+    requestFailed: 'KI-Anfrage fehlgeschlagen',
+    emptyResponse: 'Die KI hat keinen Inhalt zurückgegeben. Bitte versuchen Sie es erneut.',
+    requestFailedRetry: 'KI-Anfrage fehlgeschlagen. Bitte versuchen Sie es später erneut.',
+    noCodeFound: 'Kein einfügbarer Codeblock gefunden',
+    codeInserted: 'Code eingefügt',
+    generating: 'Die KI generiert Code...',
+    insertIntoEditor: 'In den Editor einfügen',
+    placeholder: 'Beschreiben Sie den gewünschten Python-Code, z. B.: Parameter analysieren und Statistiken zurückgeben',
+  },
 }

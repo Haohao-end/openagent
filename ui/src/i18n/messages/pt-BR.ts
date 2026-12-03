@@ -2108,5 +2108,17 @@ export default {
             placeholder: 'Como o prompt deve ser escrito ou melhorado?',
             emptyCompare: 'Envie uma mensagem para iniciar a conversa'
         }
-    }
+    },
+    codeAssistant: {
+      title: 'Assistente de IA para Geração de Código Python',
+      requestRequired: 'Descreva sua solicitação',
+      requestFailed: 'Falha na solicitação de IA',
+      emptyResponse: 'A IA não retornou conteúdo. Tente novamente.',
+      requestFailedRetry: 'Falha na solicitação de IA. Tente novamente mais tarde.',
+      noCodeFound: 'Nenhum bloco de código inserível detectado',
+      codeInserted: 'Código inserido',
+      generating: 'A IA está gerando código...',
+      insertIntoEditor: 'Inserir no editor',
+      placeholder: 'Descreva o código Python desejado, por exemplo: analisar parâmetros e retornar estatísticas',
+    },
 }

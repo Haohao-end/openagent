@@ -2110,4 +2110,16 @@ export default {
       emptyCompare: '发送一条消息开始对话',
     },
   },
+  codeAssistant: {
+    title: 'Python代码生成AI助手',
+    requestRequired: '请输入需求描述',
+    requestFailed: 'AI 请求失败',
+    emptyResponse: 'AI 未返回内容，请重试',
+    requestFailedRetry: 'AI 请求失败，请稍后重试',
+    noCodeFound: '未检测到可插入的代码块',
+    codeInserted: '代码已插入',
+    generating: 'AI 正在生成代码...',
+    insertIntoEditor: '插入编辑器',
+    placeholder: '描述你想要的 Python 代码，例如：解析参数并返回统计结果',
+  },
 }

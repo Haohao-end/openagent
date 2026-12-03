@@ -2175,4 +2175,16 @@ export default {
       emptyCompare: 'メッセージを送信して会話を開始',
     },
   },
+  codeAssistant: {
+    title: 'Python コード生成 AI アシスタント',
+    requestRequired: 'リクエスト内容を入力してください',
+    requestFailed: 'AI リクエストに失敗しました',
+    emptyResponse: 'AI がコンテンツを返しませんでした。もう一度お試しください。',
+    requestFailedRetry: 'AI リクエストに失敗しました。しばらくしてからもう一度お試しください。',
+    noCodeFound: '挿入可能なコードブロックが見つかりません',
+    codeInserted: 'コードを挿入しました',
+    generating: 'AI がコードを生成しています...',
+    insertIntoEditor: 'エディタに挿入',
+    placeholder: '生成したい Python コードを説明してください。例：パラメータを解析して統計結果を返す',
+  },
 }

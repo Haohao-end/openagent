@@ -2130,4 +2130,16 @@ export default {
       emptyCompare: 'Send a message to start the conversation',
     },
   },
+  codeAssistant: {
+    title: 'Python Code Generation AI Assistant',
+    requestRequired: 'Please describe your request',
+    requestFailed: 'AI request failed',
+    emptyResponse: 'AI returned no content. Please try again.',
+    requestFailedRetry: 'AI request failed. Please try again later.',
+    noCodeFound: 'No insertable code block detected',
+    codeInserted: 'Code inserted',
+    generating: 'AI is generating code...',
+    insertIntoEditor: 'Insert into editor',
+    placeholder: 'Describe the Python code you want, for example: parse parameters and return statistics',
+  },
 }
