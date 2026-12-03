@@ -7,35 +7,16 @@ const { codeAssistantChat } = vi.hoisted(() => ({ codeAssistantChat: vi.fn() }))
 vi.mock('@/services/ai', () => ({ codeAssistantChat }))
 vi.mock('@/hooks/use-markdown-renderer', () => ({ useMarkdownRenderer: () => ({ renderMarkdown: (value: string) => value, handleMarkdownCopyClick: vi.fn() }) }))
 vi.mock('@arco-design/web-vue', () => ({ Message: { error: vi.fn(), warning: vi.fn(), success: vi.fn() } }))
-vi.mock('vue-i18n', () => {
-  const en: Record<string, string> = {
-    codeAssistant: {
-      title: 'Python Code Generation AI Assistant',
-      requestRequired: 'Please describe your request',
-      requestFailed: 'AI request failed',
-      emptyResponse: 'AI returned no content. Please try again.',
-      requestFailedRetry: 'AI request failed. Please try again later.',
-      noCodeFound: 'No insertable code block detected',
-      codeInserted: 'Code inserted',
-      generating: 'AI is generating code...',
-      insertIntoEditor: 'Insert into editor',
-      placeholder: 'Describe the Python code you want, for example: parse parameters and return statistics',
-    },
-  }
-  const t = (key: unknown) => {
-    if (typeof key !== 'string') return String(key)
-    const parts = key.split('.')
-    let obj: Record<string, unknown> = en
-    for (const p of parts) {
-      if (obj == null || typeof obj !== 'object') return key
-      const v = (obj as Record<string, unknown>)[p]
-      if (typeof v === 'string') return v
-      if (v == null) return key
-      obj = v as Record<string, unknown>
-    }
-    return key
-  }
-  return { useI18n: () => ({ locale: { value: 'en-US' }, t }) })
+vi.mock('vue-i18n', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vue-i18n')>()
+  const { default: enUS } = await import('@/i18n/messages/en-US')
+  const i18n = actual.createI18n({
+    legacy: false,
+    locale: 'en-US',
+    fallbackLocale: false,
+    messages: { 'en-US': enUS },
+  })
+  return { ...actual, useI18n: () => i18n.global }
 })
 
 const ButtonStub = defineComponent({ emits: ['click'], setup(_props, { emit, slots }) { return () => h('button', { onClick: () => emit('click') }, slots.default?.()) } })
