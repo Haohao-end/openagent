@@ -24,7 +24,7 @@ import { copyTextToClipboard } from '@/utils/clipboard'
 import { type AccountLoginHistoryItem, type AccountSessionItem } from '@/models/account'
 import { getErrorMessage } from '@/utils/error'
 import { buildSessionMetaItems } from '@/views/layouts/components/setting-session-display'
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type AppLocale, isSupportedLocale, setAppLocale } from '@/i18n'
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, LOCALE_NAMES, type AppLocale, isSupportedLocale, setAppLocale } from '@/i18n'
 
 type SettingsTabKey = 'profile' | 'security' | 'bindings' | 'devices' | 'language'
 
@@ -140,7 +140,7 @@ const currentLocale = computed<AppLocale>(() => {
 const languageOptions = computed(() =>
   SUPPORTED_LOCALES.map((code: AppLocale) => ({
     value: code,
-    label: t('settings.language.options.' + code.replace(/-/g, '').replace(/([A-Z])/g, (c) => c.toUpperCase())),
+    label: LOCALE_NAMES[code],
     code,
     isDefault: code === DEFAULT_LOCALE,
   })),

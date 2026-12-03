@@ -1,22 +1,22 @@
-<a id="readme-top"></a>
+<a id="readme-pivot"></a>
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    An end-to-end AI agent platform for building, orchestrating, publishing, and operating AI applications.
+    Uma plataforma de AI Agent de ponta a ponta para criar, orquestrar, publicar e operar aplicações de AI.
     <br />
-    Flask + LangChain/LangGraph backend, Vue 3 workspace, visual workflows, datasets, tools, and OpenAPI delivery.
+    Backend Flask + LangChain/LangGraph, workspace Vue 3, fluxos de trabalho visuais, conjuntos de dados, ferramentas e entrega via OpenAPI.
   </p>
 
   <p align="center">
-    <strong>Sponsored by <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a> and <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a></strong>
+    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a> e <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a></strong>
   </p>
 
   <p align="center">
-    <a href="https://openllm.cloud">Visit Website</a>
+    <a href="https://openllm.cloud">Visitar Site</a>
     ·
-    <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API Docs</a>
+    <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">Documentação da API</a>
     ·
     <a href="README_ZH.md">中文文档</a>
     ·
@@ -28,7 +28,7 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault server listing" /></a>
+    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="Listagem de servidor MCPVault" /></a>
   </p>
 
   <p align="center">
@@ -40,56 +40,56 @@
   </p>
 </div>
 
-## Table of Contents
+## Índice
 
-- [About The Project](#about-the-project)
-- [Architecture](#architecture)
-- [Built With](#built-with)
-- [Sponsored By](#sponsored-by)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Testing](#testing)
-- [Contact](#contact)
-- [Acknowledgments](#acknowledgments)
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Arquitetura](#arquitetura)
+- [Tecnologias](#tecnologias)
+- [Patrocinadores](#patrocinadores)
+- [Começando](#começando)
+- [Uso](#uso)
+- [Testes](#testes)
+- [Contato](#contato)
+- [Agradecimentos](#agradecimentos)
 
-## About The Project
+## Sobre o Projeto
 
-<img alt="OpenAgent Product Overview" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
+<img alt="Visão Geral do OpenAgent" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent is a full-stack platform for teams building AI applications rather than a single chat demo. The repository combines a Flask backend, Celery workers, a Vue 3 frontend, visual workflow authoring, dataset and document management, public app and workflow publishing, and OpenAPI-based delivery.
+OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, autoria visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
 
-What the current codebase already supports:
+O que o codebase atual já suporta:
 
-- Use the home assistant to route user requests to published public agents through A2A, or turn natural-language requirements into new AI app creation flows.
-- Build and manage AI apps from a dedicated workspace with draft, publish, analysis, version comparison, and prompt comparison flows.
-- Enable Deep Research to let the app decompose complex tasks and coordinate bound capabilities across multi-step execution, suitable for scenarios requiring deep reasoning and concrete outputs.
-- Design workflows visually with nodes for LLMs, tool calls, dataset retrieval, code execution, HTTP requests, branching, text processing, template transforms, and structured parameter extraction.
-- Manage datasets, upload documents, inspect segments, and connect retrieval to agents and workflows.
-- Browse public apps, tools, and workflows through store-style views.
-- Expose published apps over REST and SSE through `POST /api/openapi/chat`.
+- Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de apps de AI.
+- Crie e gerencie apps de AI a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
+- Ative a Pesquisa Profunda (Deep Research) para que o app de componha tarefas complexas e coordene capacidades vinculadas através de execução multi-etapa, adequado para cenários que exigem raciocínio profundo e resultados concretos.
+- Crie fluxos de trabalho visualmente com nós para LLMs, chamadas de ferramentas, recuperação de conjuntos de dados, execução de código, requisições HTTP, ramificação, processamento de texto, transformações de template e extração estruturada de parâmetros.
+- Gerencie conjuntos de dados, envie documentos, inspecione segmentos e conecte recuperação a agentes e fluxos de trabalho.
+- Navegue por apps, ferramentas e fluxos de trabalho públicos através de visualizações estilo loja.
+- Exponha apps publicados em REST e SSE através de `POST /api/openapi/chat`.
 
-## Architecture
+## Arquitetura
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
-  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Arquitetura básica do chatbot" width="100%" />
 </a>
 
-Click the diagram to view the full-resolution architecture image.
+Clique no diagrama para visualizar a imagem de arquitetura em resolução completa.
 
-See the [Documentation index](docs/README.md), the [editable architecture diagrams](docs/architecture.drawio), and the [Chinese documentation index](docs/README.zh-CN.md).
+Veja o [Índice de documentação](docs/README.md), os [diagramas de arquitetura editáveis](docs/architecture.drawio) e o [Índice de documentação em chinês](docs/README.zh-CN.md).
 
-Detailed source-level guide: [Architecture documentation](docs/architecture.md).
+Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/architecture.md).
 
-### Built With
+### Tecnologias
 
-- AI framework and orchestration: LangChain, LangGraph, workflow orchestration, tool calling, A2A delegation, skills, memory
-- Knowledge and retrieval: RAG, semantic retrieval, full-text retrieval, hybrid retrieval, Weaviate, FAISS
+- Framework e orquestração de AI: LangChain, LangGraph, orquestração de fluxos de trabalho, chamada de ferramentas, delegação A2A, skills, memória
+- Conhecimento e recuperação: RAG, recuperação semântica, recuperação full-text, recuperação híbrida, Weaviate, FAISS
 - Backend: Python, Flask, SQLAlchemy, Celery, Flask-SocketIO, Redis, PostgreSQL
 - Frontend: Vue 3, JavaScript / TypeScript, Vite, TailwindCSS, Pinia, Vue Flow, Arco Design
-- Infrastructure and delivery: Docker Compose, Nginx, OpenAPI, SSE
-- Model integrations: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
+- Infraestrutura e entrega: Docker Compose, Nginx, OpenAPI, SSE
+- Integração de modelos: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
 
-### Sponsored By
+### Patrocinadores
 
 #### Atlas Cloud
 
@@ -97,9 +97,9 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
   <img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" />
 </p>
 
-- Atlas Cloud is a model provider on OpenRouter. Integrate it in this project via `ATLASCLOUD_API_KEY` and `ATLASCLOUD_API_BASE`.
-- Official website: [Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
-- Integration docs: [https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
+- Atlas Cloud é um provedor de modelos no OpenRouter. Integre-o neste projeto através de `ATLASCLOUD_API_KEY` e `ATLASCLOUD_API_BASE`.
+- Site oficial: [Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
+- Documentação de integração: [https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
 #### Bloome
 
@@ -109,63 +109,63 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
   </a>
 </p>
 
-- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. Official website: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome é uma plataforma de IM com agentes de AI onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
 
-## Getting Started
+## Começando
 
-### Prerequisites
+### Pré-requisitos
 
 - Docker 20.10+
 - Docker Compose 2.x
-- 8 GB+ RAM recommended for the full stack
-- Access to at least one supported model provider API key
+- 8 GB+ de RAM recomendados para a stack completa
+- Acesso a pelo menos uma chave de API de provedor de modelos suportado
 
-### Installation
+### Instalação
 
-1. Clone the repository.
+1. Clone o repositório.
 
    ```bash
    git clone https://github.com/Haohao-end/openagent.git
    cd openagent
    ```
 
-2. Create the runtime environment file.
+2. Crie o arquivo de ambiente de execução.
 
    ```bash
    cp api/.env.example api/.env
    ```
 
-3. Review the minimum required settings in `api/.env`.
+3. Revise as configurações mínimas necessárias em `api/.env`.
 
    - `JWT_SECRET_KEY`
    - `POSTGRES_PASSWORD`
    - `REDIS_PASSWORD`
    - `WEAVIATE_API_KEY`
    - `VITE_API_PREFIX`
-   - At least one provider key such as `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY`, or `DASHSCOPE_API_KEY`
+   - Pelo menos uma chave de provedor como `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY` ou `DASHSCOPE_API_KEY`
 
-   For Docker Compose, also set the same `WEAVIATE_API_KEY` in `docker/.env`. Compose reads that file to configure Weaviate's allowed-key list; `api/.env` supplies the key to OpenAgent services.
+   Para o Docker Compose, defina também o mesmo `WEAVIATE_API_KEY` em `docker/.env`. O Compose lê esse arquivo para configurar a lista de chaves permitidas do Weaviate; `api/.env` fornece a chave para os serviços OpenAgent.
 
-4. Start the Docker stack.
+4. Inicie a stack Docker.
 
    ```bash
    cd docker
    docker compose up -d --build
    ```
 
-5. Open the local services.
+5. Abra os serviços locais.
 
-   | Service | URL | Notes |
+   | Serviço | URL | Notas |
    | --- | --- | --- |
-   | Frontend | http://localhost:3000 | Vue 3 web UI |
-   | API | http://localhost:5001 | Flask REST API |
-   | Nginx | http://localhost | Reverse proxy |
+   | Frontend | http://localhost:3000 | UI web Vue 3 |
+   | API | http://localhost:5001 | API REST Flask |
+   | Nginx | http://localhost | Proxy reverso |
 
-### Local Development
+### Desenvolvimento Local
 
-For local development, start only the supporting Docker services; the API and UI run directly on your machine. This avoids building or starting the API, UI, Celery, or Nginx containers:
+Para desenvolvimento local, inicie apenas os serviços Docker de suporte; a API e a UI são executadas diretamente na sua máquina. Isso evita construir ou iniciar os contêineres de API, UI, Celery ou Nginx:
 
 ```bash
 cd docker
@@ -173,7 +173,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-Use localhost and the published ports for PostgreSQL, Redis, and Weaviate in your local `api/.env` configuration. See [Docker setup](docker/README.md) for details. Keep full-stack `docker compose up -d --build` for containerized deployment, not this local workflow.
+Use `localhost` e as portas publicadas para PostgreSQL, Redis e Weaviate na sua configuração local `api/.env`. Veja [Configuração Docker](docker/README.md) para detalhes. Mantenha o `docker compose up -d --build` em stack completa para implantação em contêineres, não para este fluxo local.
 
 Backend:
 
@@ -191,9 +191,9 @@ npm install
 npm run serve
 ```
 
-Vite serves the frontend on port `5173` by default. The frontend configuration resolves the API base from `VITE_API_PREFIX`, and local development commonly proxies `/api` to the Flask backend.
+O Vite serve o frontend na porta `5173` por padrão. A configuração do frontend resolve a base da API a partir de `VITE_API_PREFIX`, e o desenvolvimento local comumente faz proxy de `/api` para o backend Flask.
 
-Useful commands:
+Comandos úteis:
 
 ```bash
 cd api
@@ -208,77 +208,77 @@ npm run build
 npm run test:unit -- --run
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
 
-## Usage
+## Uso
 
-### 1. Home Assistant Experience
+### 1. Experiência do Assistente Inicial
 
-<img width="2560" height="1418" alt="OpenAgent Home Assistant" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
+<img width="2560" height="1418" alt="OpenAgent Assistente Inicial" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Use the home page as the default assistant entry point to route user questions to the most relevant published public agents through A2A, or describe a new idea in natural language and trigger AI app creation. The same surface also supports multi-turn chat, suggested prompts, image upload, and audio input.
+Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de apps de AI. A mesma superfície também suporta chat multi-roda, prompts sugeridos, upload de imagens e entrada de áudio.
 
-### 2. App Workspace and Deep Research
+### 2. Workspace de App e Pesquisa Profunda
 
-<img width="1920" height="1080" alt="OpenAgent App Workspace Deep Research" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
+<img width="1920" height="1080" alt="OpenAgent Workspace de App Pesquisa Profunda" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-The app workspace is the main work area for an AI app, not a standalone settings page. The left side handles model, prompt, and capability bindings. The right side is used for live debugging, execution traces, and result checks. In the current codebase, the README term `Deep Research` maps to the deep thinking mode behind `enable_deep_thinking`.
+O workspace de app é a área de trabalho principal para um app de AI, não uma página de configurações independente. O lado esquerdo lida com modelos, prompts e vinculação de capacidades. O lado direito é usado para depuração em tempo real, rastros de execução e verificação de resultados. No codebase atual, o termo `Pesquisa Profunda` (Deep Research) no README mapeia para o modo de pensamento profundo atrás de `enable_deep_thinking`.
 
-Key capabilities:
+Capacidades principais:
 
-- Configuration and version management: manage model changes, prompt logic, drafts, publishing, version comparison, prompt comparison, and app duplication in one place.
-- Capability integration: bind plugins, MCP, Skills, child Agent apps, workflows, and datasets through a single workspace.
-- Complex task execution: with `Deep Research` enabled, the app can break work into steps and coordinate bound capabilities across a longer execution chain.
-- Sandbox and artifact output: support script execution, code handling, file generation, and attachment export for tasks that need concrete outputs.
-- Debugging and result verification: use the right-side panel to run real conversations and inspect deep execution timelines, task state, produced artifacts, and final results.
+- Configuração e gerenciamento de versões: gerencie alterações de modelo, lógica de prompt, rascunhos, publicações, comparação de versões, comparação de prompts e duplicação de apps em um só lugar.
+- Integração de capacidades: vincule plugins, MCP, Skills, apps de Agent filho, fluxos de trabalho e conjuntos de dados através de um único workspace.
+- Execução de tarefas complexas: com a `Pesquisa Profunda` ativada, o app pode dividir o trabalho em etapas e coordenar capacidades vinculadas através de uma cadeia de execução mais longa.
+- Sandbox e saída de artefatos: suporta execução de scripts, manuseio de código, geração de arquivos e exportação de anexos para tarefas que precisam de resultados concretos.
+- Depuração e verificação de resultados: use o painel do lado direito para executar conversas reais e inspecionar linhas do tempo de execução profunda, estado da tarefa, artefatos produzidos e resultados finais.
 
-Callable execution traces arrive with live runs and are not restored from message history. See the [Trace guide](docs/trace.md) for the event lifecycle and persistence behavior.
+Os rastros de execução callable chegam com execuções em tempo real e não são restaurados a partir do histórico de mensagens. Veja o [Guia de Trace](docs/trace.md) para o ciclo de vida dos eventos e comportamento de persistência.
 
-The sandbox runs on Baidu CFC by default. Set `SANDBOX_PROVIDER=boxd` to run it on [boxd](https://boxd.sh) VMs instead. See the [Sandbox guide](docs/sandbox.md).
+A sandbox é executada no Baidu CFC por padrão. Defina `SANDBOX_PROVIDER=boxd` para executá-la em VMs [boxd](https://boxd.sh) invece. Veja o [Guia da Sandbox](docs/sandbox.md).
 
-### 3. Visual Workflow Editor
+### 3. Editor Visual de Fluxos de Trabalho
 
-<img width="2560" height="1599" alt="OpenAgent Workflow Editor" src="https://github.com/user-attachments/assets/23b510e2-1232-4f52-9262-812a7523ae21" />
+<img width="2560" height="1599" alt="OpenAgent Editor de Fluxos de Trabalho" src="https://github.com/user-attachments/assets/23b510e2-1232-4f52-9262-812a7523ae21" />
 
-Author workflows with nodes such as LLM, tool, dataset retrieval, code, HTTP request, template transform, text processor, variable assigner, parameter extractor, if/else, start, and end.
+Crie fluxos de trabalho com nós como LLM, ferramenta, recuperação de conjuntos de dados, código, requisição HTTP, transformação de template, processador de texto, atribuidor de variáveis, extrator de parâmetros, if/else, início e fim.
 
-### 4. Dataset and Retrieval
+### 4. Conjunto de Dados e Recuperação
 
-<img width="2560" height="1418" alt="OpenAgent Dataset Management" src="https://github.com/user-attachments/assets/6f000681-db56-461a-bac9-a2dd5d6cd009" />
+<img width="2560" height="1418" alt="OpenAgent Gerenciamento de Conjuntos de Dados" src="https://github.com/user-attachments/assets/6f000681-db56-461a-bac9-a2dd5d6cd009" />
 
-Create datasets, upload documents, inspect segments, and wire retrieval nodes into workflows or AI apps for knowledge-enabled behavior.
+Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou apps de AI para comportamento habilitado por conhecimento.
 
-### 5. OpenAPI Delivery
+### 5. Entrega OpenAPI
 
 <img width="2560" height="1418" alt="OpenAgent OpenAPI" src="https://github.com/user-attachments/assets/40769d35-89e1-4b76-9686-a431a77a42c7" />
 
-Publish an app and call it over `POST /api/openapi/chat` with standard or streaming responses, including support for multi-turn conversation identifiers.
+Publique um app e chame-o através de `POST /api/openapi/chat` com respostas padrão ou em streaming, incluindo suporte para identificadores de conversa multi-roda.
 
-Manage credentials and supported API Key scopes in the [API Key guide](docs/api-keys.md).
+Gerencie credenciais e escopos de API Key suportados no [Guia de API Key](docs/api-keys.md).
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
 
-## Testing
+## Testes
 
-The repository already includes automated backend and frontend tests.
+O repositório já inclui testes automatizados de backend e frontend.
 
 - Backend: `cd api && pytest`
-- Frontend unit tests: `cd ui && npm run test:unit -- --run`
-- Frontend type check: `cd ui && npm run type-check`
-- Frontend build validation: `cd ui && npm run build`
+- Testes unitários do frontend: `cd ui && npm run test:unit -- --run`
+- Verificação de tipos do frontend: `cd ui && npm run type-check`
+- Validação de build do frontend: `cd ui && npm run build`
 
-## Contact
+## Contato
 
-- Project Link: https://github.com/Haohao-end/openagent
-- Website: https://openllm.cloud
-- API Docs: https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
+- Link do Projeto: https://github.com/Haohao-end/openagent
+- Site: https://openllm.cloud
+- Documentação da API: https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
 - DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
-## Acknowledgments
+## Agradecimentos
 
-- Thanks to Atlas Cloud and Bloome for supporting OpenAgent.
-- Special thanks to Rui Yang and Haoyu Wang (Johns Hopkins University) for responsibly reporting a Host Header poisoning issue in the built-in tool icon URL construction and helping improve the security of this project.
-- Special thanks to Ryan B for responsibly reporting an SSRF vulnerability in the custom API-tool server URL and helping improve the project's outbound request security.
-- Thanks to 汪钶楠 (Wang Kenan) for reporting an AppleScript argument-handling concern in the macOS screenshot helper and helping us verify a safe fix.
+- Obrigado à Atlas Cloud e Bloome por apoiar o OpenAgent.
+- agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
+- agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
+- Obrigado a 汪钶楠 (Wang Kenan) por reportar uma preocupação de manipulação de argumentos AppleScript no helper de captura de tela do macOS e ajudar a verificar uma correção segura.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>

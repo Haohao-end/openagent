@@ -29,96 +29,95 @@ const ARCO_LOCALE_MAP: Record<string, unknown> = {
   'ko-KR': arcoKoKR,
 }
 
-// Minimal local Brazilian Portuguese (pt-BR) patch — no new dependencies.
-// Extends the European Portuguese (pt-PT) module with Brazilian terms only.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let arcoPtBR: any = null
-try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires, @typescript-eslint/no-explicit-any
-  // @ts-ignore
-  const ptPtLang = (require as any)('@arco-design/web-vue/es/locale/lang/pt-pt').default as Record<string, any>
-  arcoPtBR = {
-    ...(ptPtLang ?? {}),
-    locale: 'pt-BR',
-    Calendar: {
-      ...(typeof ptPtLang?.Calendar === 'object' ? ptPtLang.Calendar : {}),
-      yearType: 'ano',
-      view: {
-        month: 'Mês',
-        year: 'Ano',
-        week: 'Semana',
-        day: 'Dia',
-      },
-      months: {
-        long: [
-          'janeiro',
-          'fevereiro',
-          'março',
-          'abril',
-          'maio',
-          'junho',
-          'julho',
-          'agosto',
-          'setembro',
-          'outubro',
-          'novembro',
-          'dezembro',
-        ],
-        short: [
-          'jan.',
-          'fev.',
-          'mar.',
-          'abr.',
-          'mai.',
-          'jun.',
-          'jul.',
-          'ago.',
-          'set.',
-          'out.',
-          'nov.',
-          'dez.',
-        ],
-      },
-      weeks: {
-        long: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
-        short: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
-      },
-      today: 'Hoje',
-      weekBefore: 'Semana anterior',
-      weekAfter: 'Semana seguinte',
-      selectDate: 'Selecionar data',
-      selectTime: 'Selecionar hora',
-      startDate: 'Data inicial',
-      endDate: 'Data de término',
-      startTime: 'Hora de início',
-      endTime: 'Hora de término',
-      shortcut: 'Atalho',
-      yesterday: 'Ontem',
-      daysBefore: 'Anterior',
-      tomorrow: 'Amanhã',
-      daysAfter: 'Elegger um tempo',
-      now: 'Agora',
-      confirm: '确定',
-      arrowDown: '↓',
-      arrowUp: '↑',
-      weekdays: ['A', 'T', 'Q', 'Q', 'S', 'S', 'S'],
-      weekOfMonths: 'Semanas',
+// Brazilian Portuguese (pt-BR) manual patch extending pt-PT.
+// @arco-design/web-vue ships pt-pt but not pt-br, so we extend pt-pt with BR-specific terms.
+import arcoPtPT from '@arco-design/web-vue/es/locale/lang/pt-pt'
+
+const arcoPtBR: Record<string, unknown> = {
+  ...(arcoPtPT as Record<string, unknown>),
+  locale: 'pt-BR',
+  Calendar: {
+    ...(typeof (arcoPtPT as Record<string, unknown>)?.Calendar === 'object'
+      ? ((arcoPtPT as Record<string, unknown>).Calendar as Record<string, unknown>)
+      : {}),
+    yearType: 'ano',
+    view: {
+      month: 'Mês',
+      year: 'Ano',
+      week: 'Semana',
+      day: 'Dia',
     },
-    Transfer: {
-      ...(typeof ptPtLang?.Transfer === 'object' ? ptPtLang.Transfer : {}),
-      filterPlaceholder: 'Digite para buscar',
-      listNames: ['Disponível', 'Selecionado'],
-      renderItem: (item: { label?: unknown }) => (typeof item.label === 'string' ? item.label : ''),
-      checkAllName: 'Selecionar tudo',
+    months: {
+      long: [
+        'janeiro',
+        'fevereiro',
+        'março',
+        'abril',
+        'maio',
+        'junho',
+        'julho',
+        'agosto',
+        'setembro',
+        'outubro',
+        'novembro',
+        'dezembro',
+      ],
+      short: [
+        'jan.',
+        'fev.',
+        'mar.',
+        'abr.',
+        'mai.',
+        'jun.',
+        'jul.',
+        'ago.',
+        'set.',
+        'out.',
+        'nov.',
+        'dez.',
+      ],
     },
-    Pagination: {
-      ...(typeof ptPtLang?.Pagination === 'object' ? ptPtLang.Pagination : {}),
-      itemsPerPage: 'pág./pág',
-      jumper: 'Ir para',
+    weeks: {
+      long: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+      short: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
     },
-  }
-} catch {
-  // Fall back to en-US if pt-PT module cannot be loaded
+    today: 'Hoje',
+    weekBefore: 'Semana anterior',
+    weekAfter: 'Semana seguinte',
+    selectDate: 'Selecionar data',
+    selectTime: 'Selecionar hora',
+    startDate: 'Data inicial',
+    endDate: 'Data de término',
+    startTime: 'Hora de início',
+    endTime: 'Hora de término',
+    shortcut: 'Atalho',
+    yesterday: 'Ontem',
+    daysBefore: 'Anterior',
+    tomorrow: 'Amanhã',
+    daysAfter: 'Próximo',
+    now: 'Agora',
+    confirm: 'Confirmar',
+    arrowDown: '↓',
+    arrowUp: '↑',
+    weekdays: ['A', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+    weekOfMonths: 'Semanas',
+  },
+  Transfer: {
+    ...(typeof (arcoPtPT as Record<string, unknown>)?.Transfer === 'object'
+      ? ((arcoPtPT as Record<string, unknown>).Transfer as Record<string, unknown>)
+      : {}),
+    filterPlaceholder: 'Digite para buscar',
+    listNames: ['Disponível', 'Selecionado'],
+    renderItem: (item: { label?: unknown }) => (typeof item.label === 'string' ? item.label : ''),
+    checkAllName: 'Selecionar tudo',
+  },
+  Pagination: {
+    ...(typeof (arcoPtPT as Record<string, unknown>)?.Pagination === 'object'
+      ? ((arcoPtPT as Record<string, unknown>).Pagination as Record<string, unknown>)
+      : {}),
+    itemsPerPage: 'pág./pág',
+    jumper: 'Ir para',
+  },
 }
 const arcoLocale = computed(() => {
   if (locale.value === 'pt-BR') return arcoPtBR ?? arcoEnUS
