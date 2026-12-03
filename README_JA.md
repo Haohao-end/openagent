@@ -45,7 +45,6 @@
 - [始め方](#始め方)
 - [使い方](#使い方)
 - [テスト](#テスト)
-- [お問い合わせ](#お問い合わせ)
 - [謝辞](#謝辞)
 
 ## プロジェクト概要
@@ -262,13 +261,6 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 - フロントエンド単体テスト：`cd ui && npm run test:unit -- --run`
 - フロントエンドの型チェック：`cd ui && npm run type-check`
 - フロントエンドのビルド検証：`cd ui && npm run build`
-
-## お問い合わせ
-
-- プロジェクトリンク：https://github.com/Haohao-end/openagent
-- ウェブサイト：https://openllm.cloud
-- API ドキュメント：https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
-- DeepWiki：https://deepwiki.com/Haohao-end/openagent
 
 ## 謝辞
 

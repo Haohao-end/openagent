@@ -45,7 +45,6 @@
 - [快速开始](#快速开始)
 - [功能展示](#功能展示)
 - [测试](#测试)
-- [联系方式](#联系方式)
 - [鸣谢](#鸣谢)
 
 ## 项目简介
@@ -262,13 +261,6 @@ API Key 的凭据管理和权限范围说明见 [API Key 文档](docs/api-keys.z
 - 前端单元测试：`cd ui && npm run test:unit -- --run`
 - 前端类型检查：`cd ui && npm run type-check`
 - 前端构建校验：`cd ui && npm run build`
-
-## 联系方式
-
-- 项目地址：https://github.com/Haohao-end/openagent
-- 官网：https://openllm.cloud
-- API 文档：https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
-- DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## 鸣谢
 
