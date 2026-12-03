@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import type { AppLocale } from '@/i18n/locale'
 import CodeHighLight from '@/components/CodeHighLight.vue'
 import {
   getBlockApiOutput,
@@ -30,21 +31,21 @@ const exampleAppUrl = computed(() => {
 const { t, locale } = useI18n()
 
 // 动态生成 Shell 命令
-const blockApiShell = computed(() => getBlockApiShell(apiEndpoint.value, locale.value as 'zh-CN' | 'en-US'))
-const blockApiOutput = computed(() => getBlockApiOutput(locale.value as 'zh-CN' | 'en-US'))
-const streamApiShell = computed(() => getStreamApiShell(apiEndpoint.value, locale.value as 'zh-CN' | 'en-US'))
-const streamApiOutput = computed(() => getStreamApiOutput(locale.value as 'zh-CN' | 'en-US'))
+const blockApiShell = computed(() => getBlockApiShell(apiEndpoint.value, locale.value as AppLocale))
+const blockApiOutput = computed(() => getBlockApiOutput(locale.value as AppLocale))
+const streamApiShell = computed(() => getStreamApiShell(apiEndpoint.value, locale.value as AppLocale))
+const streamApiOutput = computed(() => getStreamApiOutput(locale.value as AppLocale))
 const continueConversationShell = computed(() =>
-  getContinueConversationShell(apiEndpoint.value, locale.value as 'zh-CN' | 'en-US'),
+  getContinueConversationShell(apiEndpoint.value, locale.value as AppLocale),
 )
 const continueConversationOutput = computed(() =>
-  getContinueConversationOutput(locale.value as 'zh-CN' | 'en-US'),
+  getContinueConversationOutput(locale.value as AppLocale),
 )
 const continueConversationStreamShell = computed(() =>
-  getContinueConversationStreamShell(apiEndpoint.value, locale.value as 'zh-CN' | 'en-US'),
+  getContinueConversationStreamShell(apiEndpoint.value, locale.value as AppLocale),
 )
 const continueConversationStreamOutput = computed(() =>
-  getContinueConversationStreamOutput(locale.value as 'zh-CN' | 'en-US'),
+  getContinueConversationStreamOutput(locale.value as AppLocale),
 )
 </script>
 
