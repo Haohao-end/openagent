@@ -818,15 +818,15 @@ export default {
     },
     templateTransform: {
       title: '转换模板',
-      help: '需要处理并转换字符串的模板，格式必须符合 jinja2 的模板要求，可以使用 {{参数名}} 引用变量。',
+      help: '需要处理并转换字符串的模板，格式必须符合 jinja2 的模板要求，可以使用 {\'{{parameter_name}}\'} 引用变量。',
       placeholder:
-        '支持使用连接符拼接输入框中输入的参数，组合成字符串输出。通过插入 {{参数名}} 可以引用对应的参数值。',
+        '支持使用连接符拼接输入框中输入的参数，组合成字符串输出。通过插入 {\'{{parameter_name}}\'} 可以引用对应的参数值。',
     },
     prompt: {
       title: '提示词',
-      help: '作为人类消息传递给大语言模型，可以使用 {{参数名}} 插入引用/创建的变量。',
+      help: '作为人类消息传递给大语言模型，可以使用 {\'{{parameter_name}}\'} 插入引用/创建的变量。',
       placeholder:
-        '编写大模型的提示词，使大模型实现对应的功能。通过插入 {{参数名}} 可以引用对应的参数值。',
+        '编写大模型的提示词，使大模型实现对应的功能。通过插入 {\'{{parameter_name}}\'} 可以引用对应的参数值。',
     },
     datasetRetrieval: {
       title: '检索设置',
@@ -2109,5 +2109,17 @@ export default {
       placeholder: '发送调试消息',
       emptyCompare: '发送一条消息开始对话',
     },
+  },
+  codeAssistant: {
+    title: 'Python代码生成AI助手',
+    requestRequired: '请输入需求描述',
+    requestFailed: 'AI 请求失败',
+    emptyResponse: 'AI 未返回内容，请重试',
+    requestFailedRetry: 'AI 请求失败，请稍后重试',
+    noCodeFound: '未检测到可插入的代码块',
+    codeInserted: '代码已插入',
+    generating: 'AI 正在生成代码...',
+    insertIntoEditor: '插入编辑器',
+    placeholder: '描述你想要的 Python 代码，例如：解析参数并返回统计结果',
   },
 }

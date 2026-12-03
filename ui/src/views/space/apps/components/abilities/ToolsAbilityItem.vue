@@ -8,7 +8,7 @@ import { apiPrefix, typeMap } from '@/config'
 import { Message } from '@arco-design/web-vue'
 import { useI18n } from 'vue-i18n'
 import { getErrorMessage } from '@/utils/error'
-import { getStoreCategoryDisplayName } from '@/utils/store-display'
+import { getStoreCategoryDisplayName, type SupportedLocale } from '@/utils/store-display'
 type ToolProvider = {
   id: string
   name: string
@@ -120,7 +120,7 @@ const computedBuiltinTools = computed(() => {
 })
 
 const getCategoryLabel = (category: string) => {
-  return getStoreCategoryDisplayName(category, locale.value === 'en-US' ? 'en-US' : 'zh-CN')
+  return getStoreCategoryDisplayName(category, locale.value as SupportedLocale)
 }
 
 // 统一处理图标地址，兼容绝对地址、相对地址以及 /api 路径

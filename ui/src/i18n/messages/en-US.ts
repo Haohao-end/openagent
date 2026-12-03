@@ -831,15 +831,15 @@ export default {
     templateTransform: {
       title: 'Template Transform',
       help:
-        'A string template to process and transform. The format must follow jinja2 conventions, and you can use {{parameter_name}} to reference variables.',
+        'A string template to process and transform. The format must follow jinja2 conventions, and you can use {\'{{parameter_name}}\'} to reference variables.',
       placeholder:
-        'You can concatenate the parameters entered below with separators to produce a string output. Insert {{parameter_name}} to reference the corresponding parameter value.',
+        'You can concatenate the parameters entered below with separators to produce a string output. Insert {\'{{parameter_name}}\'} to reference the corresponding parameter value.',
     },
     prompt: {
       title: 'Prompt',
-      help: 'Pass as a human message to the LLM. You can use {{parameter_name}} to insert referenced or created variables.',
+      help: 'Pass as a human message to the LLM. You can use {\'{{parameter_name}}\'} to insert referenced or created variables.',
       placeholder:
-        'Write the prompt for the model so it can perform the target task. Insert {{parameter_name}} to reference the corresponding parameter value.',
+        'Write the prompt for the model so it can perform the target task. Insert {\'{{parameter_name}}\'} to reference the corresponding parameter value.',
     },
     datasetRetrieval: {
       title: 'Retrieval Settings',
@@ -2129,5 +2129,17 @@ export default {
       placeholder: 'Send a debug message',
       emptyCompare: 'Send a message to start the conversation',
     },
+  },
+  codeAssistant: {
+    title: 'Python Code Generation AI Assistant',
+    requestRequired: 'Please describe your request',
+    requestFailed: 'AI request failed',
+    emptyResponse: 'AI returned no content. Please try again.',
+    requestFailedRetry: 'AI request failed. Please try again later.',
+    noCodeFound: 'No insertable code block detected',
+    codeInserted: 'Code inserted',
+    generating: 'AI is generating code...',
+    insertIntoEditor: 'Insert into editor',
+    placeholder: 'Describe the Python code you want, for example: parse parameters and return statistics',
   },
 }

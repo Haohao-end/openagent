@@ -4,7 +4,7 @@
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    一套端到端的 AI Agent 平台，用於建立、編排、發布與運營 AI 應用程式。
+    一套端到端的 AI Agent 平台，用於建立、編排、發布與營運 AI 應用程式。
     <br />
     後端採用 Flask + LangChain/LangGraph，前端為 Vue 3 工作台，支援視覺化工作流、資料集、工具與 OpenAPI 交付。
   </p>
@@ -17,14 +17,10 @@
     <a href="https://openllm.cloud">訪問官網</a>
     ·
     <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API 文件</a>
-    ·
-    <a href="README_ZH.md">中文文档（简体）</a>
-    ·
-    <a href="README.md">English</a>
-    ·
-    <a href="README_PT_BR.md">Português (Brasil)</a>
-    ·
-    <a href="https://github.com/Haohao-end/openagent">GitHub</a>
+  </p>
+
+  <p align="center">
+    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
   </p>
 
   <p align="center">
@@ -49,7 +45,6 @@
 - [快速開始](#快速開始)
 - [功能展示](#功能展示)
 - [測試](#測試)
-- [聯繫方式](#聯繫方式)
 - [鳴謝](#鳴謝)
 
 ## 專案簡介
@@ -60,7 +55,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
 目前程式碼庫已涵蓋以下核心能力：
 
-- 首頁助手可以透過 A2A 將使用者問題導向應用程式广场中已發布的公共 Agent，也能把自然語言需求轉換成新的 AI 應用程式建立流程。
+- 首頁助手可以透過 A2A 將使用者問題導向應用程式市集中已發布的公共 Agent，也能把自然語言需求轉換成新的 AI 應用程式建立流程。
 - 在獨立工作台中建立與管理 AI 應用程式，支援草稿、發布、分析、版本對比與提示詞對比。
 - 開啟深度思考（Deep Research）後，應用程式可拆解複雜任務並調度已繫結的能力完成多步驟處理，適合需要深入推理與實際產出的場景。
 - 透過視覺化節點編排工作流，節點涵蓋 LLM、工具呼叫、知識庫檢索、程式碼執行、HTTP 請求、條件分支、文字處理、範本轉換與參數擷取。
@@ -232,7 +227,7 @@ npm run test:unit -- --run
 - 沙箱與產出：支援腳本執行、程式碼處理、檔案生成與附件匯出，滿足需要具體產出的任務。
 - 除錯與結果驗證：利用右側面板執行真實對話，檢視深度執行時間軸、任務狀態、產生之產出與最終結果。
 
- callable 執行追蹤會隨實際執行進程即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](docs/trace.md)。
+Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](docs/trace.md)。
 
 沙箱預設運行於百度雲 CFC。若想改用 [boxd](https://boxd.sh) 虛擬機器，請設定 `SANDBOX_PROVIDER=boxd`。詳情請參閱 [沙箱指南](docs/sandbox.md)。
 
@@ -266,13 +261,6 @@ npm run test:unit -- --run
 - 前端單元測試：`cd ui && npm run test:unit -- --run`
 - 前端型別檢查：`cd ui && npm run type-check`
 - 前端建構驗證：`cd ui && npm run build`
-
-## 聯繫方式
-
-- 專案連結：https://github.com/Haohao-end/openagent
-- 官網：https://openllm.cloud
-- API 文件：https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
-- DeepWiki：https://deepwiki.com/Haohao-end/openagent
 
 ## 鳴謝
 

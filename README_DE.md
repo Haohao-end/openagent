@@ -17,16 +17,10 @@
     <a href="https://openllm.cloud">Webseite besuchen</a>
     ·
     <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API-Dokumentation</a>
-    ·
-    <a href="README.md">English</a>
-    ·
-    <a href="README_ZH.md">中文文档</a>
-    ·
-    <a href="README_ZH_TW.md">繁體中文</a>
-    ·
-    <a href="README_PT_BR.md">Português (Brasil)</a>
-    ·
-    <a href="https://github.com/Haohao-end/openagent">GitHub</a>
+  </p>
+
+  <p align="center">
+    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <strong>Deutsch</strong> · <a href="README_KO.md">한국어</a>
   </p>
 
   <p align="center">
@@ -51,7 +45,6 @@
 - [Erste Schritte](#erste-schritte)
 - [Nutzung](#nutzung)
 - [Tests](#tests)
-- [Kontakt](#kontakt)
 - [Danksagungen](#danksagungen)
 
 ## Über das Projekt
@@ -268,13 +261,6 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 - Frontend-Unit-Tests: `cd ui && npm run test:unit -- --run`
 - Frontend-Typüberprüfung: `cd ui && npm run type-check`
 - Frontend-Build-Validierung: `cd ui && npm run build`
-
-## Kontakt
-
-- Projekt-Link: https://github.com/Haohao-end/openagent
-- Webseite: https://openllm.cloud
-- API-Dokumentation: https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417
-- DeepWiki: https://deepwiki.com/Haohao-end/openagent
 
 ## Danksagungen
 

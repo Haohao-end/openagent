@@ -809,7 +809,7 @@ export default {
       title: 'Modelleinstellungen',
       model: 'Modell',
       placeholder: 'Wählen Sie die von diesem Agenten verwendete LLM',
-      help: 'Wählen Sie ein anderes Large Language Model als Basis-Modell für diesen Knoten.',
+      help: 'Wählen Sie ein anderes großes Sprachmodell als Basismodell für diesen Knoten.',
       parameters: 'Parameter',
       parameterValue: 'Wählen Sie einen Parameterwert',
       stringValue: 'Geben Sie einen Parameterwert ein',
@@ -831,15 +831,15 @@ export default {
     templateTransform: {
       title: 'Template-Transformation',
       help:
-        'Ein String-Template zur Verarbeitung und Transformation. Das Format muss den jinja2-Konventionen folgen, und Sie können {{parameter_name}} verwenden, um auf Variablen zu verweisen.',
+        'Ein String-Template zur Verarbeitung und Transformation. Das Format muss den jinja2-Konventionen folgen, und Sie können {\'{{parameter_name}}\'} verwenden, um auf Variablen zu verweisen.',
       placeholder:
-        'Sie können die unten eingegebenen Parameter mit Trennzeichen verketten, um eine String-Ausgabe zu erzeugen. Fügen Sie {{parameter_name}} ein, um den entsprechenden Parameterwert zu referenzieren.',
+        'Sie können die unten eingegebenen Parameter mit Trennzeichen verketten, um eine String-Ausgabe zu erzeugen. Fügen Sie {\'{{parameter_name}}\'} ein, um den entsprechenden Parameterwert zu referenzieren.',
     },
     prompt: {
       title: 'Prompt',
-      help: 'Wird als Nachricht eines Menschen an die LLM übergeben. Sie können {{parameter_name}} verwenden, um referenzierte oder erstellte Variablen einzufügen.',
+      help: 'Wird als Nachricht eines Menschen an die LLM übergeben. Sie können {\'{{parameter_name}}\'} verwenden, um referenzierte oder erstellte Variablen einzufügen.',
       placeholder:
-        'Schreiben Sie den Prompt für das Modell, damit es die Zielaufgabe ausführen kann. Fügen Sie {{parameter_name}} ein, um den entsprechenden Parameterwert zu referenzieren.',
+        'Schreiben Sie den Prompt für das Modell, damit es die Zielaufgabe ausführen kann. Fügen Sie {\'{{parameter_name}}\'} ein, um den entsprechenden Parameterwert zu referenzieren.',
     },
     datasetRetrieval: {
       title: 'Sucheinstellungen',
@@ -948,7 +948,7 @@ export default {
         description: 'Der Einstiegsknoten des Workflows, verwendet zur Definition von Workflow-Eingaben und weiteren Informationen.',
       },
       llm: {
-        title: 'Large Language Model',
+        title: 'Großes Sprachmodell',
         description: 'Ruft eine LLM auf, um basierend auf den Eingangsparametern und dem Prompt eine Antwort zu generieren.',
       },
       tool: {
@@ -2129,5 +2129,17 @@ export default {
       placeholder: 'Eine Debugging-Nachricht senden',
       emptyCompare: 'Senden Sie eine Nachricht, um die Konversation zu starten',
     },
+  },
+  codeAssistant: {
+    title: 'KI-Assistent für Python-Codegenerierung',
+    requestRequired: 'Bitte beschreiben Sie Ihre Anfrage',
+    requestFailed: 'KI-Anfrage fehlgeschlagen',
+    emptyResponse: 'Die KI hat keinen Inhalt zurückgegeben. Bitte versuchen Sie es erneut.',
+    requestFailedRetry: 'KI-Anfrage fehlgeschlagen. Bitte versuchen Sie es später erneut.',
+    noCodeFound: 'Kein einfügbarer Codeblock gefunden',
+    codeInserted: 'Code eingefügt',
+    generating: 'Die KI generiert Code...',
+    insertIntoEditor: 'In den Editor einfügen',
+    placeholder: 'Beschreiben Sie den gewünschten Python-Code, z. B.: Parameter analysieren und Statistiken zurückgeben',
   },
 }

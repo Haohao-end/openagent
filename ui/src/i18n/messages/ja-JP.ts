@@ -834,16 +834,16 @@ export default {
     templateTransform: {
       title: 'テンプレート変換',
       help:
-        '処理・変換するための文字列テンプレートです。フォーマットはjinja2の規約に従う必要があり、{{parameter_name}} を使用して変数を参照できます。',
+        '処理・変換するための文字列テンプレートです。フォーマットはjinja2の規約に従う必要があり、{\'{{parameter_name}}\'} を使用して変数を参照できます。',
       placeholder:
-        '以下に入力されたパラメータを区切り文字で連結して文字列出力を生成できます。{{parameter_name}} を挿入して対応するパラメータ値を参照します。',
+        '以下に入力されたパラメータを区切り文字で連結して文字列出力を生成できます。{\'{{parameter_name}}\'} を挿入して対応するパラメータ値を参照します。',
     },
     prompt: {
       title: 'プロンプト',
       help:
-        'LLMに人間のメッセージとして渡します。{{parameter_name}} を使用して参照または作成された変数を挿入できます。',
+        'LLMに人間のメッセージとして渡します。{\'{{parameter_name}}\'} を使用して参照または作成された変数を挿入できます。',
       placeholder:
-        'モデルのプロンプトを記述し、ターゲットタスクを実行させます。{{parameter_name}} を挿入して対応するパラメータ値を参照します。',
+        'モデルのプロンプトを記述し、ターゲットタスクを実行させます。{\'{{parameter_name}}\'} を挿入して対応するパラメータ値を参照します。',
     },
     datasetRetrieval: {
       title: '検索設定',
@@ -2174,5 +2174,17 @@ export default {
       placeholder: 'デバッグメッセージを送信',
       emptyCompare: 'メッセージを送信して会話を開始',
     },
+  },
+  codeAssistant: {
+    title: 'Python コード生成 AI アシスタント',
+    requestRequired: 'リクエスト内容を入力してください',
+    requestFailed: 'AI リクエストに失敗しました',
+    emptyResponse: 'AI がコンテンツを返しませんでした。もう一度お試しください。',
+    requestFailedRetry: 'AI リクエストに失敗しました。しばらくしてからもう一度お試しください。',
+    noCodeFound: '挿入可能なコードブロックが見つかりません',
+    codeInserted: 'コードを挿入しました',
+    generating: 'AI がコードを生成しています...',
+    insertIntoEditor: 'エディタに挿入',
+    placeholder: '生成したい Python コードを説明してください。例：パラメータを解析して統計結果を返す',
   },
 }

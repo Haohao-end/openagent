@@ -763,8 +763,8 @@ export default {
       not_equals: '다름',
       contains: '포함',
       not_contains: '미포함',
-      starts_with: '시작',
-      ends_with: '끝남',
+      starts_with: '다음으로 시작',
+      ends_with: '다음으로 끝남',
       is_empty: '비어 있음',
       is_not_empty: '비어 있지 않음',
       greater_than: '더 큼',
@@ -832,15 +832,15 @@ export default {
     templateTransform: {
       title: '템플릿 변환',
       help:
-        '처리 및 변환을 위한 문자열 템플릿입니다. 형식은 jinja2 규약을 따라야 하며, {{parameter_name}} 을 사용하여 변수를 참조할 수 있습니다.',
+        '처리 및 변환을 위한 문자열 템플릿입니다. 형식은 jinja2 규약을 따라야 하며, {\'{{parameter_name}}\'} 을 사용하여 변수를 참조할 수 있습니다.',
       placeholder:
-        '아래에 입력된 매개변수를 구분자와 연결하여 문자열 출력을 생성할 수 있습니다. {{parameter_name}} 을 삽입하여 해당 매개변수 값을 참조하세요.',
+        '아래에 입력된 매개변수를 구분자와 연결하여 문자열 출력을 생성할 수 있습니다. {\'{{parameter_name}}\'} 을 삽입하여 해당 매개변수 값을 참조하세요.',
     },
     prompt: {
       title: '프롬프트',
-      help: 'LLM 에_human 메시지_로 전달됩니다. {{parameter_name}} 을 사용하여 참조하거나 생성된 변수를 삽입할 수 있습니다.',
+      help: 'LLM에 사용자 메시지로 전달합니다. {\'{{parameter_name}}\'}을 사용하여 참조하거나 생성한 변수를 삽입할 수 있습니다.',
       placeholder:
-        '모델의 프롬프트를 작성하여 대상 작업을 수행하게 합니다. {{parameter_name}} 을 삽입하여 해당 매개변수 값을 참조하세요.',
+        '모델의 프롬프트를 작성하여 대상 작업을 수행하게 합니다. {\'{{parameter_name}}\'} 을 삽입하여 해당 매개변수 값을 참조하세요.',
     },
     datasetRetrieval: {
       title: '검색 설정',
@@ -1669,7 +1669,7 @@ export default {
         disabled: '비활성',
         added: '추가됨',
         removed: '제거됨',
-        retained: '보류',
+        retained: '유지됨',
         retrievalStrategy: '검색 전략',
         retrievalStrategies: {
           fullText: '전체 텍스트',
@@ -2171,5 +2171,17 @@ export default {
       placeholder: '디버깅 메시지 보내기',
       emptyCompare: '메시지를 보내어 대화 시작',
     },
+  },
+  codeAssistant: {
+    title: 'Python 코드 생성 AI 어시스턴트',
+    requestRequired: '요청 내용을 입력하세요',
+    requestFailed: 'AI 요청 실패',
+    emptyResponse: 'AI가 콘텐츠를 반환하지 않았습니다. 다시 시도하세요.',
+    requestFailedRetry: 'AI 요청 실패. 잠시 후 다시 시도하세요.',
+    noCodeFound: '삽입 가능한 코드 블록을 찾을 수 없습니다',
+    codeInserted: '코드가 삽입되었습니다',
+    generating: 'AI가 코드를 생성 중입니다...',
+    insertIntoEditor: '편집기에 삽입',
+    placeholder: '원하는 Python 코드를 설명하세요. 예: 매개변수를 파싱하고 통계 결과 반환',
   },
 }
