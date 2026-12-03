@@ -36,7 +36,7 @@ export default {
             noRecord: 'Nenhum registro',
             unknown: 'Desconhecido',
             unknownIp: 'Desconhecido IP',
-            unknownDevice: 'Desconhecido device',
+            unknownDevice: 'Dispositivo desconhecido',
             currentDevice: 'Dispositivo atual',
             onlineSession: 'Sessão online',
             active: 'Ativo',
@@ -53,10 +53,10 @@ export default {
     layout: {
         sidebar: {
             home: 'Início',
-            personalSpace: 'My Space',
+            personalSpace: 'Meu Espaço',
             explore: 'Explorar',
             appStore: 'Loja de Aplicativos',
-            workflowStore: 'Workflow Marketplace',
+            workflowStore: 'Loja de Fluxos de Trabalho',
             skillsStore: 'Skills Marketplace',
             toolStore: 'Plugin Marketplace',
             mcpStore: 'MCP Marketplace',
@@ -65,12 +65,12 @@ export default {
             noRecentConversations: 'Nenhuma conversa recente',
             recentConversationsLoadFailed: 'Falha ao carregar conversas recentes. Tente novamente.',
             recentConversationsCount: 'Conversas recentes ({count})',
-            searchHistory: 'Conversation History',
+            searchHistory: 'Histórico de conversas',
             collapse: 'Recolher',
             expand: 'Expandir'
         },
         account: {
-            settings: 'Conta Configurações',
+            settings: 'Configurações da conta',
             logout: 'Sair',
             login: 'Entrar',
             oauthBindSuccess: '{provider} vinculado com sucesso',
@@ -198,7 +198,7 @@ export default {
         }
     },
     space: {
-        title: 'My Space',
+        title: 'Meu Espaço',
         createApp: 'Criar AI App',
         createTool: 'Criar Personalizado Plugin',
         createWorkflow: 'Criar Workflow',
@@ -1304,15 +1304,15 @@ export default {
     },
     store: {
         workflows: {
-            title: 'Workflow Marketplace',
+            title: 'Loja de Fluxos de Trabalho',
             tags: 'Etiquetas:',
             searchPlaceholder: 'Pesquisar aplicativos',
             loadFailed: 'Falha ao carregar aplicativo',
             loadTagsFailed: 'Falha ao carregar as tags',
-            forkSuccess: 'Added to My Space: {name}',
+            forkSuccess: 'Adicionado ao Meu Espaço: {name}',
             actionFailed: 'Ação falhou',
             publishedAt: 'Publicado {time}',
-            addedToSpace: 'Already in My Space',
+            addedToSpace: 'Já está no Meu Espaço',
             addToSpace: 'Adicionar ao meu espaço',
             unknownUser: 'Usuário desconhecido',
             unknownTime: 'Desconhecido time',
@@ -1387,7 +1387,7 @@ export default {
     },
     appStudio: {
         shell: {
-            personalSpace: 'My Space',
+            personalSpace: 'Meu Espaço',
             draft: 'Draft',
             published: 'Publicado',
             autoSavedAt: 'Auto-saved at {time}',
@@ -1425,7 +1425,7 @@ export default {
             workflowConfigUpdated: 'Configuração do fluxo de trabalhouration updated',
             addToMySpaceFailed: 'Falha ao adicionar',
             workflowIdMissing: 'Workflow ID is missing and cannot be added',
-            addToMySpaceSuccess: 'Added to My Space: {name}',
+            addToMySpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
             debuggedPassed: 'Depurarged',
             notDebugged: 'Não depurado'
         },
@@ -2079,10 +2079,10 @@ export default {
             searchPlaceholder: 'Pesquisar aplicativos',
             loadAppsFailed: 'Falha ao carregar aplicativos',
             loadTagsFailed: 'Falha ao carregar as tags',
-            forkSuccess: 'Added to My Space: {name}',
+            forkSuccess: 'Adicionado ao Meu Espaço: {name}',
             actionFailed: 'Ação falhou',
             publishedAt: 'Publicado {time}',
-            addedToSpace: 'Already in My Space',
+            addedToSpace: 'Já está no Meu Espaço',
             addToSpace: 'Adicionar ao meu espaço',
             empty: 'Nenhum aplicativo ainda',
             loading: 'Carregando',
@@ -2090,7 +2090,7 @@ export default {
         },
         preview: {
             loadFailed: 'Falha ao carregar aplicativo',
-            addToSpaceSuccess: 'Added to My Space: {name}',
+            addToSpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
             actionFailed: 'Ação falhou',
             previewMode: 'Preview Mode',
             publishedAt: 'Publicado {time}',

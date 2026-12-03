@@ -50,16 +50,16 @@ const SKILL_CATEGORY_ALIAS_RULES: Array<{
   label: { 'zh-CN': string; 'en-US': string; 'zh-TW': string; 'pt-BR': string; 'ja-JP': string; 'de-DE': string; 'ko-KR': string }
 }> = [
   { test: /通用/, label: { 'zh-CN': '通用', 'en-US': 'General', 'zh-TW': '通用', 'pt-BR': 'Geral', 'ja-JP': '一般', 'de-DE': 'Allgemein', 'ko-KR': '일반' } },
-  { test: /效率|辦公|效率工具/, label: { 'zh-CN': '效率工具', 'en-US': 'Productivity', 'zh-TW': '效率工具', 'pt-BR': 'Produtividade', 'ja-JP': '生産性', 'de-DE': 'Produktivität', 'ko-KR': '생산성' } },
-  { test: /編程|代碼|程式|開發工具/, label: { 'zh-CN': '編程工具', 'en-US': 'Coding', 'zh-TW': '編程工具', 'pt-BR': 'Codificação', 'ja-JP': 'コーディング', 'de-DE': 'Codierung', 'ko-KR': '코딩' } },
-  { test: /開發|研發|軟體/, label: { 'zh-CN': '開發', 'en-US': 'Development', 'zh-TW': '開發', 'pt-BR': 'Desenvolvimento', 'ja-JP': '開発', 'de-DE': 'Entwicklung', 'ko-KR': '개발' } },
-  { test: /內容|創作|寫作|文案/, label: { 'zh-CN': '內容創作', 'en-US': 'Content Creation', 'zh-TW': '內容創作', 'pt-BR': 'Criação de Conteúdo', 'ja-JP': 'コンテンツ作成', 'de-DE': 'Inserhaltserstellung', 'ko-KR': '콘텐츠 작성' } },
-  { test: /媒體|音頻|視頻|音視頻/, label: { 'zh-CN': '媒體影音', 'en-US': 'Media & Audio', 'zh-TW': '媒體影音', 'pt-BR': 'Mídia & Áudio', 'ja-JP': 'メディア & オーディオ', 'de-DE': 'Medien & Audio', 'ko-KR': '미디어 & 오디오' } },
-  { test: /資料|分析|統計/, label: { 'zh-CN': '資料分析', 'en-US': 'Data Analysis', 'zh-TW': '資料分析', 'pt-BR': 'Análise de Dados', 'ja-JP': 'データ分析', 'de-DE': 'Datenanalyse', 'ko-KR': '데이터 분석' } },
-  { test: /可觀測|維運|監控|觀測/, label: { 'zh-CN': '可觀測維運', 'en-US': 'Observability', 'zh-TW': '可觀測維運', 'pt-BR': 'Observabilidade', 'ja-JP': '観測性', 'de-DE': 'Beobachtbarkeit', 'ko-KR': '관측성' } },
-  { test: /搜尋|檢索/, label: { 'zh-CN': '搜尋', 'en-US': 'Search', 'zh-TW': '搜尋', 'pt-BR': 'Pesquisa', 'ja-JP': '検索', 'de-DE': 'Suche', 'ko-KR': '검색' } },
-  { test: /設計|視覺|UI/, label: { 'zh-CN': '設計', 'en-US': 'Design', 'zh-TW': '設計', 'pt-BR': 'Design', 'ja-JP': 'デザイン', 'de-DE': 'Design', 'ko-KR': '디자인' } },
-  { test: /安全|風控|合規/, label: { 'zh-CN': '安全', 'en-US': 'Security', 'zh-TW': '安全', 'pt-BR': 'Segurança', 'ja-JP': 'セキュリティ', 'de-DE': 'Sicherheit', 'ko-KR': '보안' } },
+  { test: /效率|辦公|办公|效率工具/, label: { 'zh-CN': '效率工具', 'en-US': 'Productivity', 'zh-TW': '效率工具', 'pt-BR': 'Produtividade', 'ja-JP': '生産性', 'de-DE': 'Produktivität', 'ko-KR': '생산성' } },
+  { test: /編程|編程|代碼|代码|程式|程序|開發工具|开发工具/, label: { 'zh-CN': '编程工具', 'en-US': 'Coding', 'zh-TW': '編程工具', 'pt-BR': 'Codificação', 'ja-JP': 'コーディング', 'de-DE': 'Codierung', 'ko-KR': '코딩' } },
+  { test: /開發|开发|研發|研发|軟體|软件/, label: { 'zh-CN': '开发', 'en-US': 'Development', 'zh-TW': '開發', 'pt-BR': 'Desenvolvimento', 'ja-JP': '開発', 'de-DE': 'Entwicklung', 'ko-KR': '개발' } },
+  { test: /內容|内容|創作|创作|寫作|写作|文案/, label: { 'zh-CN': '内容创作', 'en-US': 'Content Creation', 'zh-TW': '內容創作', 'pt-BR': 'Criação de Conteúdo', 'ja-JP': 'コンテンツ作成', 'de-DE': 'Inserhaltserstellung', 'ko-KR': '콘텐츠 작성' } },
+  { test: /媒體|媒体|音頻|音频|視頻|视频|音視頻|音视频/, label: { 'zh-CN': '媒体影音', 'en-US': 'Media & Audio', 'zh-TW': '媒體影音', 'pt-BR': 'Mídia & Áudio', 'ja-JP': 'メディア & オーディオ', 'de-DE': 'Medien & Audio', 'ko-KR': '미디어 & 오디오' } },
+  { test: /資料|资料|分析|統計|统计/, label: { 'zh-CN': '資料分析', 'en-US': 'Data Analysis', 'zh-TW': '資料分析', 'pt-BR': 'Análise de Dados', 'ja-JP': 'データ分析', 'de-DE': 'Datenanalyse', 'ko-KR': '데이터 분석' } },
+  { test: /可觀測|可观测|維運|运维|監控|监控|观测/, label: { 'zh-CN': '可觀測維運', 'en-US': 'Observability', 'zh-TW': '可觀測維運', 'pt-BR': 'Observabilidade', 'ja-JP': '観測性', 'de-DE': 'Beobachtbarkeit', 'ko-KR': '관측성' } },
+  { test: /搜尋|搜索|檢索|检索/, label: { 'zh-CN': '搜尋', 'en-US': 'Search', 'zh-TW': '搜尋', 'pt-BR': 'Pesquisa', 'ja-JP': '検索', 'de-DE': 'Suche', 'ko-KR': '검색' } },
+  { test: /設計|设计|視覺|视觉|UI/, label: { 'zh-CN': '設計', 'en-US': 'Design', 'zh-TW': '設計', 'pt-BR': 'Design', 'ja-JP': 'デザイン', 'de-DE': 'Design', 'ko-KR': '디자인' } },
+  { test: /安全|風控|风控|合規|合规/, label: { 'zh-CN': '安全', 'en-US': 'Security', 'zh-TW': '安全', 'pt-BR': 'Segurança', 'ja-JP': 'セキュリティ', 'de-DE': 'Sicherheit', 'ko-KR': '보안' } },
   { test: /其他|其它/, label: { 'zh-CN': '其他', 'en-US': 'Other', 'zh-TW': '其他', 'pt-BR': 'Outro', 'ja-JP': 'その他', 'de-DE': 'Andere', 'ko-KR': '기타' } },
 ]
 

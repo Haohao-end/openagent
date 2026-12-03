@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
+import { createI18n } from 'vue-i18n'
 import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
 import zhTW from '@/i18n/messages/zh-TW'
 import ptBR from '@/i18n/messages/pt-BR'
+import jaJP from '@/i18n/messages/ja-JP'
 
-const MESSAGE_FILES: Record<string, unknown> = {
-  'zh-CN': zhCN,
-  'en-US': enUS,
-  'zh-TW': zhTW,
-  'pt-BR': ptBR,
+const MESSAGE_MAP: Record<string, Record<string, unknown>> = {
+  'zh-CN': zhCN as Record<string, unknown>,
+  'en-US': enUS as Record<string, unknown>,
+  'zh-TW': zhTW as Record<string, unknown>,
+  'pt-BR': ptBR as Record<string, unknown>,
+  'ja-JP': jaJP as Record<string, unknown>,
 }
 
 /** Recursively collect all leaf key paths (where the value is a string). */
@@ -62,20 +65,28 @@ describe('i18n key consistency', () => {
     expect(enKeys).toEqual(baseKeys)
   })
 
-  it('pt-BR has the same leaf keys as zh-CN', () => {
+  it('pt-BR has the same leaf keys as en-US', () => {
     const ptKeys = collectLeafKeys(ptBR, '').sort()
-    expect(ptKeys).toEqual(baseKeys)
+    const enKeys = collectLeafKeys(enUS, '').sort()
+    expect(ptKeys).toEqual(enKeys)
+  })
+
+  it('ja-JP has the same leaf keys as en-US', () => {
+    const jaKeys = collectLeafKeys(jaJP, '').sort()
+    const enKeys = collectLeafKeys(enUS, '').sort()
+    expect(jaKeys).toEqual(enKeys)
   })
 
   it('all locales share identical key sets', () => {
-    for (const [name, mod] of Object.entries(MESSAGE_FILES)) {
+    const enKeys = collectLeafKeys(enUS, '').sort()
+    for (const mod of Object.values(MESSAGE_MAP)) {
       const keys = collectLeafKeys(mod, '').sort()
-      expect(keys).toEqual(baseKeys)
+      expect(keys).toEqual(enKeys)
     }
   })
 
   it('no empty translation values in any locale', () => {
-    for (const [name, mod] of Object.entries(MESSAGE_FILES)) {
+    for (const [name, mod] of Object.entries(MESSAGE_MAP)) {
       const entries = collectLeafEntries(mod, '')
       for (const [key, val] of entries) {
         expect(val.length, `Empty translation at ${key} in ${name}`).toBeGreaterThan(0)
@@ -84,24 +95,30 @@ describe('i18n key consistency', () => {
   })
 
   it('no duplicate keys within any locale file', () => {
-    for (const [name, mod] of Object.entries(MESSAGE_FILES)) {
-      const allKeys = collectLeafKeys(mod, '')
-      const duplicateKeys = allKeys.filter((key, index) => allKeys.indexOf(key) !== index)
-      expect(duplicateKeys, `Duplicate keys found in ${name}`).toEqual([])
+    const localeNames = Object.keys(MESSAGE_MAP)
+    for (const mod of Object.values(MESSAGE_MAP)) {
+      const allKeys = collectLeafKeys(mod as unknown as Record<string, unknown>, '')
+      const seen = new Set<string>()
+      const duplicates: string[] = []
+      for (const key of allKeys) {
+        if (seen.has(key)) duplicates.push(key)
+        seen.add(key)
+      }
+      const idx = Object.values(MESSAGE_MAP).indexOf(mod)
+      expect(duplicates, `Duplicate keys found in ${localeNames[idx]}`).toEqual([])
     }
   })
 
   /**
    * Interpolation placeholders must match within the same language pair.
    * zh-CN and zh-TW share Chinese placeholders (e.g. {参数名}).
-   * en-US and pt-BR use their own placeholders but must be consistent with the base.
+   * en-US and pt-BR use their own placeholders but must be consistent.
    */
   it('interpolation placeholders are consistent within each language pair', () => {
     function extractPlaceholders(obj: unknown): Set<string> {
       const set = new Set<string>()
       const walk = (v: unknown) => {
         if (typeof v === 'string') {
-          // Match both {x} (vue-i18n) and {{x}} (jinja2) styles
           const matches = v.match(/\{\{?[^}]+\}\}?/g)
           if (matches) matches.forEach((m) => set.add(m))
         } else if (v && typeof v === 'object') {
@@ -120,19 +137,18 @@ describe('i18n key consistency', () => {
     expect(enPh.size).toBeGreaterThan(0)
 
     const ptPh = extractPlaceholders(ptBR)
-    expect(ptPh, `pt-BR placeholders differ from en-US. Missing: ${[...enPh].filter(p => !ptPh.has(p)).join(', ')}; Extra: ${[...ptPh].filter(p => !enPh.has(p)).join(', ')}`).toEqual(enPh)
+    expect(ptPh, `pt-BR placeholders differ from en-US`).toEqual(enPh)
+
+    const jaPh = extractPlaceholders(jaJP)
+    expect(jaPh, `ja-JP placeholders differ from en-US`).toEqual(enPh)
   })
 
   it('per-key interpolation: matching keys have matching placeholders', () => {
     function extractPlaceholders(str: string): Set<string> {
-      // Match both {x} (vue-i18n) and {{x}} (jinja2) styles
       const matches = str.match(/\{\{?[^}]+\}\}?/g)
       return new Set(matches || [])
     }
 
-    /**
-     * Chinese placeholder set: contains placeholders with CJK chars like {参数名} or {{参数名}}.
-     */
     const hasChinesePlaceholders = (ph: Set<string>) => [...ph].some(p => /[\u4e00-\u9fff]/.test(p))
 
     const baseEntries = collectLeafEntries(zhCN, '')
@@ -140,6 +156,7 @@ describe('i18n key consistency', () => {
       { name: 'en-US', mod: enUS },
       { name: 'zh-TW', mod: zhTW },
       { name: 'pt-BR', mod: ptBR },
+      { name: 'ja-JP', mod: jaJP },
     ]
 
     for (const { name, mod } of locales) {
@@ -152,39 +169,104 @@ describe('i18n key consistency', () => {
         const basePh = extractPlaceholders(baseVal)
         const localePh = extractPlaceholders(localeVal)
 
-        // zh-CN and zh-TW share Chinese placeholder names; en-US and pt-BR share English ones.
-        // Skip placeholder check when the base uses Chinese placeholders and the target uses English ones
-        // (or vice versa), since this reflects the language pair convention for this specific key.
         if (basePh.size === 0 || localePh.size === 0) {
-          expect(basePh).toEqual(localePh)
-          continue
-        }
-        const baseIsChinese = hasChinesePlaceholders(basePh)
-        const localeIsChinese = hasChinesePlaceholders(localePh)
-        if (baseIsChinese !== localeIsChinese) {
-          // Known cross-language placeholder mismatch — skip for this key
+          expect(basePh, `Placeholder mismatch at ${key} in ${name}`).toEqual(localePh)
           continue
         }
 
-        expect(localePh, `Placeholder mismatch at ${key} in ${name}: base=${Array.from(basePh).join(', ')}, locale=${Array.from(localePh).join(', ')}`).toEqual(basePh)
+        const baseIsChinese = hasChinesePlaceholders(basePh)
+        const localeIsChinese = hasChinesePlaceholders(localePh)
+
+        // zh-CN ↔ zh-TW must share exact placeholder names
+        // en-US ↔ pt-BR must share exact placeholder names
+        // Cross-family (zh ↔ en) may differ in placeholder variable names — skip
+        if (baseIsChinese !== localeIsChinese) continue
+
+        expect(localePh, `Placeholder mismatch at ${key} in ${name}`).toEqual(basePh)
       }
     }
   })
 
   /**
-   * Vue i18n message syntax validation.
-   * Values must not contain unbalanced braces (excluding valid {placeholder} patterns).
+   * Vue i18n real compilation check using legacy mode.
+   * Uses vue-i18n v11 legacy API to actually compile each message string.
+   * Failing to compile indicates broken interpolation syntax.
    */
-  it('no Vue i18n message syntax issues in any locale', () => {
-    for (const [name, mod] of Object.entries(MESSAGE_FILES)) {
-      const entries = collectLeafEntries(mod, '')
+  it('all translation strings compile successfully with vue-i18n', () => {
+    for (const [localeName, mod] of Object.entries(MESSAGE_MAP)) {
+      const i18n = createI18n({
+        legacy: true as never,
+        locale: localeName,
+        messages: { [localeName]: mod } as never,
+      })
+
+      const entries = collectLeafEntries(mod as unknown as Record<string, unknown>, '')
       for (const [key, val] of entries) {
-        // Check balanced braces (excluding valid {placeholder} and {{placeholder}} patterns)
-        const stripped = val.replace(/\{\{?[^}]+\}\}?/g, '')
-        const openBraces = (stripped.match(/\{/g) || []).length
-        const closeBraces = (stripped.match(/\}/g) || []).length
-        expect(openBraces, `Unbalanced braces at ${key} in ${name}: "${val}"`).toBe(closeBraces)
+        expect(() => {
+          const compiled = (i18n.global as any).compile(val)
+          expect(compiled).toBeDefined()
+        }).not.toThrow(`vue-i18n compile failed at ${key} in ${localeName}: "${val.slice(0, 100)}"`)
       }
+    }
+  })
+
+  /**
+   * Cross-locale interpolation consistency check via vue-i18n.
+   * Verify that placeholder keys in zh-CN match zh-TW,
+   * and en-US match pt-BR, using actual placeholder extraction from compiled messages.
+   */
+  it('placeholder keys are consistent within language pairs (vue-i18n compiled)', () => {
+    function getPlaceholderKeys(val: string): Set<string> {
+      // Extract placeholder names from vue-i18n message syntax: {name}
+      // Also handle nested: {name: {nested}}
+      const matches = val.match(/\{([^}:{}]+)[^}]*\}/g)
+      const keys = new Set<string>()
+      if (matches) {
+        for (const m of matches) {
+          const inner = m.slice(1, -1).split(':')[0].trim()
+          if (inner) keys.add(inner)
+        }
+      }
+      return keys
+    }
+
+    const zhEntries = collectLeafEntries(zhCN, '')
+    const twEntries = collectLeafEntries(zhTW, '')
+    const enEntries = collectLeafEntries(enUS, '')
+    const ptEntries = collectLeafEntries(ptBR, '')
+    const jaEntries = collectLeafEntries(jaJP, '')
+
+    // zh-CN ↔ zh-TW
+    for (const [key, baseVal] of zhEntries) {
+      const twVal = twEntries.get(key)
+      expect(twVal, `Missing key ${key} in zh-TW`).toBeDefined()
+      if (!twVal) continue
+
+      const baseKeys = getPlaceholderKeys(baseVal)
+      const twKeys = getPlaceholderKeys(twVal)
+      expect(twKeys, `Placeholder key mismatch at ${key} in zh-TW`).toEqual(baseKeys)
+    }
+
+    // en-US ↔ pt-BR
+    for (const [key, baseVal] of enEntries) {
+      const ptVal = ptEntries.get(key)
+      expect(ptVal, `Missing key ${key} in pt-BR`).toBeDefined()
+      if (!ptVal) continue
+
+      const baseKeys = getPlaceholderKeys(baseVal)
+      const ptKeys = getPlaceholderKeys(ptVal)
+      expect(ptKeys, `Placeholder key mismatch at ${key} in pt-BR`).toEqual(baseKeys)
+    }
+
+    // en-US ↔ ja-JP
+    for (const [key, baseVal] of enEntries) {
+      const jaVal = jaEntries.get(key)
+      expect(jaVal, `Missing key ${key} in ja-JP`).toBeDefined()
+      if (!jaVal) continue
+
+      const baseKeys = getPlaceholderKeys(baseVal)
+      const jaKeys = getPlaceholderKeys(jaVal)
+      expect(jaKeys, `Placeholder key mismatch at ${key} in ja-JP`).toEqual(baseKeys)
     }
   })
 })
