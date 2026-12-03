@@ -8,6 +8,7 @@ import { useUpdateDraftAppConfig } from '@/hooks/use-app'
 import type { SkillBinding, SkillPackage } from '@/models/skill'
 import { getSkill } from '@/services/skill'
 import { useI18n } from 'vue-i18n'
+import type { AppLocale } from '@/i18n/locale'
 import { getStoreCategoryDisplayName } from '@/utils/store-display'
 import 'github-markdown-css'
 import SkillsMarketplacePickerModal from './SkillsMarketplacePickerModal.vue'
@@ -61,7 +62,7 @@ const skillDetailMarkdown = computed(() =>
 )
 
 const getCategoryLabel = (category: string) => {
-  return getStoreCategoryDisplayName(category, locale.value === 'en-US' ? 'en-US' : 'zh-CN')
+  return getStoreCategoryDisplayName(category, locale.value as AppLocale)
 }
 
 const getExecutorLabel = (value: string) => {

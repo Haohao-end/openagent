@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { DEFAULT_LOCALE, isSupportedLocale } from '@/i18n/locale'
 import { useRouter } from 'vue-router'
 import { Message } from '@arco-design/web-vue'
 import AiDynamicBackground from '@/components/AiDynamicBackground.vue'
@@ -131,7 +132,7 @@ const formatDate = (timestamp: number) => {
   // 如果时间戳是秒级别（小于 10000000000），转换为毫秒
   const ms = timestamp < 10000000000 ? timestamp * 1000 : timestamp
   const date = new Date(ms)
-  const resolvedLocale = locale.value === 'en-US' ? 'en-US' : 'zh-CN'
+  const resolvedLocale = isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
   return new Intl.DateTimeFormat(resolvedLocale, {
     year: 'numeric',
     month: '2-digit',

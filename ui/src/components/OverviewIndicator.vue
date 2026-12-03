@@ -10,8 +10,8 @@ const props = defineProps({
   unit: { type: String, default: '' },
   pop: { type: Number as PropType<number | null>, default: 0 },
 })
-const { t, locale } = useI18n()
-const resolvedUnit = computed(() => props.unit || (locale.value === 'en-US' ? 'times' : '次'))
+const { t } = useI18n()
+const resolvedUnit = computed(() => props.unit || t('componentUi.times'))
 </script>
 
 <template>
