@@ -822,13 +822,13 @@ export default {
         },
         templateTransform: {
             title: 'Transformação de Template',
-            help: 'Um template de string para processar e transformar. O formato deve seguir as convenções do jinja2, e você pode usar {{parameter_name}} para referenciar variáveis.',
-            placeholder: 'Você pode concatenar os parâmetros inseridos abaixo com separadores para produzir uma saída de string. Insira {{parameter_name}} para referenciar o valor do parâmetro correspondente.',
+            help: 'Um template de string para processar e transformar. O formato deve seguir as convenções do jinja2, e você pode usar {\'{{parameter_name}}\'} para referenciar variáveis.',
+            placeholder: 'Você pode concatenar os parâmetros inseridos abaixo com separadores para produzir uma saída de string. Insira {\'{{parameter_name}}\'} para referenciar o valor do parâmetro correspondente.',
         },
         prompt: {
             title: 'Prompt',
-            help: 'Envie como uma mensagem humana para o LLM. Você pode usar {{parameter_name}} para inserir variáveis referenciadas ou criadas.',
-            placeholder: 'Escreva o prompt para o modelo para que ele possa realizar a tarefa alvo. Insira {{parameter_name}} para referenciar o valor do parâmetro correspondente.',
+            help: 'Envie como uma mensagem humana para o LLM. Você pode usar {\'{{parameter_name}}\'} para inserir variáveis referenciadas ou criadas.',
+            placeholder: 'Escreva o prompt para o modelo para que ele possa realizar a tarefa alvo. Insira {\'{{parameter_name}}\'} para referenciar o valor do parâmetro correspondente.',
         },
         datasetRetrieval: {
             title: 'Retrieval Settings',

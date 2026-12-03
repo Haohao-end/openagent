@@ -831,15 +831,15 @@ export default {
     templateTransform: {
       title: 'Template Transform',
       help:
-        'A string template to process and transform. The format must follow jinja2 conventions, and you can use {{parameter_name}} to reference variables.',
+        'A string template to process and transform. The format must follow jinja2 conventions, and you can use {\'{{parameter_name}}\'} to reference variables.',
       placeholder:
-        'You can concatenate the parameters entered below with separators to produce a string output. Insert {{parameter_name}} to reference the corresponding parameter value.',
+        'You can concatenate the parameters entered below with separators to produce a string output. Insert {\'{{parameter_name}}\'} to reference the corresponding parameter value.',
     },
     prompt: {
       title: 'Prompt',
-      help: 'Pass as a human message to the LLM. You can use {{parameter_name}} to insert referenced or created variables.',
+      help: 'Pass as a human message to the LLM. You can use {\'{{parameter_name}}\'} to insert referenced or created variables.',
       placeholder:
-        'Write the prompt for the model so it can perform the target task. Insert {{parameter_name}} to reference the corresponding parameter value.',
+        'Write the prompt for the model so it can perform the target task. Insert {\'{{parameter_name}}\'} to reference the corresponding parameter value.',
     },
     datasetRetrieval: {
       title: 'Retrieval Settings',

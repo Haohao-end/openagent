@@ -831,15 +831,15 @@ export default {
     templateTransform: {
       title: 'Template-Transformation',
       help:
-        'Ein String-Template zur Verarbeitung und Transformation. Das Format muss den jinja2-Konventionen folgen, und Sie können {{parameter_name}} verwenden, um auf Variablen zu verweisen.',
+        'Ein String-Template zur Verarbeitung und Transformation. Das Format muss den jinja2-Konventionen folgen, und Sie können {\'{{parameter_name}}\'} verwenden, um auf Variablen zu verweisen.',
       placeholder:
-        'Sie können die unten eingegebenen Parameter mit Trennzeichen verketten, um eine String-Ausgabe zu erzeugen. Fügen Sie {{parameter_name}} ein, um den entsprechenden Parameterwert zu referenzieren.',
+        'Sie können die unten eingegebenen Parameter mit Trennzeichen verketten, um eine String-Ausgabe zu erzeugen. Fügen Sie {\'{{parameter_name}}\'} ein, um den entsprechenden Parameterwert zu referenzieren.',
     },
     prompt: {
       title: 'Prompt',
-      help: 'Wird als Nachricht eines Menschen an die LLM übergeben. Sie können {{parameter_name}} verwenden, um referenzierte oder erstellte Variablen einzufügen.',
+      help: 'Wird als Nachricht eines Menschen an die LLM übergeben. Sie können {\'{{parameter_name}}\'} verwenden, um referenzierte oder erstellte Variablen einzufügen.',
       placeholder:
-        'Schreiben Sie den Prompt für das Modell, damit es die Zielaufgabe ausführen kann. Fügen Sie {{parameter_name}} ein, um den entsprechenden Parameterwert zu referenzieren.',
+        'Schreiben Sie den Prompt für das Modell, damit es die Zielaufgabe ausführen kann. Fügen Sie {\'{{parameter_name}}\'} ein, um den entsprechenden Parameterwert zu referenzieren.',
     },
     datasetRetrieval: {
       title: 'Sucheinstellungen',

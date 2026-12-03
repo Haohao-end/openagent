@@ -832,15 +832,15 @@ export default {
     templateTransform: {
       title: '템플릿 변환',
       help:
-        '처리 및 변환을 위한 문자열 템플릿입니다. 형식은 jinja2 규약을 따라야 하며, {{parameter_name}} 을 사용하여 변수를 참조할 수 있습니다.',
+        '처리 및 변환을 위한 문자열 템플릿입니다. 형식은 jinja2 규약을 따라야 하며, {\'{{parameter_name}}\'} 을 사용하여 변수를 참조할 수 있습니다.',
       placeholder:
-        '아래에 입력된 매개변수를 구분자와 연결하여 문자열 출력을 생성할 수 있습니다. {{parameter_name}} 을 삽입하여 해당 매개변수 값을 참조하세요.',
+        '아래에 입력된 매개변수를 구분자와 연결하여 문자열 출력을 생성할 수 있습니다. {\'{{parameter_name}}\'} 을 삽입하여 해당 매개변수 값을 참조하세요.',
     },
     prompt: {
       title: '프롬프트',
-      help: 'LLM 에_human 메시지_로 전달됩니다. {{parameter_name}} 을 사용하여 참조하거나 생성된 변수를 삽입할 수 있습니다.',
+      help: 'LLM 에_human 메시지_로 전달됩니다. {\'{{parameter_name}}\'} 을 사용하여 참조하거나 생성된 변수를 삽입할 수 있습니다.',
       placeholder:
-        '모델의 프롬프트를 작성하여 대상 작업을 수행하게 합니다. {{parameter_name}} 을 삽입하여 해당 매개변수 값을 참조하세요.',
+        '모델의 프롬프트를 작성하여 대상 작업을 수행하게 합니다. {\'{{parameter_name}}\'} 을 삽입하여 해당 매개변수 값을 참조하세요.',
     },
     datasetRetrieval: {
       title: '검색 설정',

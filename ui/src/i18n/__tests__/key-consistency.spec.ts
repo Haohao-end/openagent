@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { compile } from '@intlify/core-base'
+import { baseCompile } from '@intlify/message-compiler'
+import { createTestI18n } from '@/i18n'
+import type { AppLocale } from '@/i18n/locale'
 import enUS from '@/i18n/messages/en-US'
 import zhCN from '@/i18n/messages/zh-CN'
 import zhTW from '@/i18n/messages/zh-TW'
@@ -211,20 +213,41 @@ describe('i18n key consistency', () => {
     }
   })
 
+  it('rejects malformed message syntax instead of ignoring diagnostics', () => {
+    expect(() =>
+      baseCompile('Invalid {{parameter_name}}', {
+        jit: true,
+        onError: (error) => { throw error },
+      }),
+    ).toThrow()
+  })
+
   it('all translation strings compile successfully with vue-i18n message compiler', () => {
     for (const [localeName, mod] of Object.entries(MESSAGE_MAP)) {
-      const entries = collectLeafEntries(mod as unknown as Record<string, unknown>, '')
+      const entries = collectLeafEntries(mod, '')
       for (const [key, val] of entries) {
-        // Vue-i18n v11's default interpolation delimiters are `{...}` (single braces),
-        // while Jinja2-style literals use `{{...}}` (double braces). Compile with the
-        // `{{`/`}}` delimiters so both forms are valid: normal interpolations keep
-        // working, and Jinja2 literals render as plain literal text (e.g. "{{parameter_name}}").
-        // The `delimiters` option is supported by the underlying message compiler at runtime,
-        // but not exposed in the @intlify/core-base TypeScript types. Cast to `any` to use it.
-        expect(() => {
-          const compiled = compile(val, { delimiters: ['{{', '}}'] } as any)
-          expect(compiled).toBeDefined()
-        }).not.toThrow(`vue-i18n compile failed at ${key} in ${localeName}: "${val.slice(0, 100)}"`)
+        const { ast } = baseCompile(val, {
+          jit: true,
+          onError: (error) => {
+            throw new Error(localeName + '.' + key + ': ' + error.message)
+          },
+        })
+        expect(ast).toBeDefined()
+      }
+    }
+  })
+
+  it('renders Jinja2 examples literally in every locale', () => {
+    for (const [localeName, mod] of Object.entries(MESSAGE_MAP)) {
+      const i18n = createTestI18n(localeName as AppLocale)
+      const entries = collectLeafEntries(mod, '')
+      const examples = [...entries].filter(([, value]) =>
+        /\{'(\{\{(?:parameter_name|参数名)\}\})'\}/.test(value),
+      )
+      expect(examples).toHaveLength(4)
+      for (const [key, value] of examples) {
+        const expected = value.replace(/\{'(\{\{(?:parameter_name|参数名)\}\})'\}/g, '$1')
+        expect(i18n.global.t(key), localeName + '.' + key).toBe(expected)
       }
     }
   })
