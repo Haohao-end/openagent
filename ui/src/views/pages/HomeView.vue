@@ -1105,10 +1105,6 @@ const handleSubmit = async () => {
     Message.warning(t('home.messages.imageUnsupportedWarning'))
     return
   }
-  if (image_urls.value.length > 0 && !canAssistantImageInput.value) {
-    Message.warning('当前辅助 Agent 不支持图片输入，请移除图片后重试')
-    return
-  }
 
   // 5.3 满足条件，处理正式提问的前置工作，涵盖：清空建议问题、删除消息id、任务id
   clearSuggestedQuestions()

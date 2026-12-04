@@ -16,6 +16,10 @@ import { Message, Modal } from '@arco-design/web-vue'
 import { useCredentialStore } from '@/stores/credential'
 import { parsePositiveIntegerQuery } from '@/utils/query'
 import { getErrorMessage } from '@/utils/error'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 
 export const useGetApiKeysWithPage = () => {
   // 1.定义hooks所需数据
@@ -86,9 +90,8 @@ export const useGetApiKeysWithPage = () => {
 export const useDeleteApiKey = () => {
   const handleDeleteApiKey = (api_key_id: string, callback?: () => void) => {
     Modal.warning({
-      title: '要删除该API秘钥吗?',
-      content:
-        '删除秘钥后，无法使用该秘钥访问 OpenAgent 个人空间中的所有 Agent，并且无法恢复，如果临时关闭请使用禁用功能。',
+      title: t('workspace.apiKey.deleteTitle'),
+      content: t('workspace.apiKey.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -98,7 +101,7 @@ export const useDeleteApiKey = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除API密钥失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.apiKey.deleteFailed')))
           throw error
         }
       },
@@ -179,7 +182,7 @@ export const useCreateApiKey = () => {
       loading.value = true
       const resp = await createApiKey(req)
       if (requestId !== latestRequest) return
-      Message.success(resp.message || '创建API密钥成功')
+      Message.success(t('workspace.apiKey.createdSuccessfully'))
       return String(resp.data?.api_key || '')
     } catch (error) {
       if (requestId !== latestRequest) return

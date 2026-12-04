@@ -1,10 +1,10 @@
-<a id="readme-pivot"></a>
+<a id="readme-top"></a>
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    Uma plataforma de AI Agent de ponta a ponta para criar, orquestrar, publicar e operar aplicações de AI.
+    Uma plataforma de agentes de IA de ponta a ponta para criar, orquestrar, publicar e operar aplicações de IA.
     <br />
     Backend Flask + LangChain/LangGraph, workspace Vue 3, fluxos de trabalho visuais, conjuntos de dados, ferramentas e entrega via OpenAPI.
   </p>
@@ -52,13 +52,13 @@
 
 <img alt="Visão Geral do OpenAgent" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, autoria visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
+OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de IA, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, criação visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
 
 O que a base de código atual já oferece:
 
-- Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de apps de AI.
-- Crie e gerencie apps de AI a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
-- Ative a Pesquisa Profunda (Deep Research) para que o app decomponha tarefas complexas e coordene capacidades vinculadas através de execução multi-etapa, adequado para cenários que exigem raciocínio profundo e resultados concretos.
+- Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de aplicativos de IA.
+- Crie e gerencie aplicativos de IA a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
+- Ative a Pesquisa Profunda (Deep Research) para que o app decomponha tarefas complexas e coordene capacidades vinculadas através de execução em múltiplas etapas, adequado para cenários que exigem raciocínio profundo e resultados concretos.
 - Crie fluxos de trabalho visualmente com nós para LLMs, chamadas de ferramentas, recuperação de conjuntos de dados, execução de código, requisições HTTP, ramificação, processamento de texto, transformações de template e extração estruturada de parâmetros.
 - Gerencie conjuntos de dados, envie documentos, inspecione segmentos e conecte recuperação a agentes e fluxos de trabalho.
 - Navegue por apps, ferramentas e fluxos de trabalho públicos através de visualizações estilo loja.
@@ -80,7 +80,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 
 ### Tecnologias
 
-- Framework e orquestração de AI: LangChain, LangGraph, orquestração de fluxos de trabalho, chamada de ferramentas, delegação A2A, skills, memória
+- Framework e orquestração de IA: LangChain, LangGraph, orquestração de fluxos de trabalho, chamada de ferramentas, delegação A2A, skills, memória
 - Conhecimento e recuperação: RAG, recuperação semântica, recuperação full-text, recuperação híbrida, Weaviate, FAISS
 - Backend: Python, Flask, SQLAlchemy, Celery, Flask-SocketIO, Redis, PostgreSQL
 - Frontend: Vue 3, JavaScript / TypeScript, Vite, TailwindCSS, Pinia, Vue Flow, Arco Design
@@ -107,9 +107,9 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
   </a>
 </p>
 
-- Bloome é uma plataforma de IM com agentes de AI onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Começando
 
@@ -218,7 +218,7 @@ npm run build
 npm run test:unit -- --run
 ```
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Uso
 
@@ -226,13 +226,13 @@ npm run test:unit -- --run
 
 <img width="2560" height="1418" alt="OpenAgent Assistente Inicial" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de apps de AI. A mesma superfície também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
+Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de aplicativos de IA. A mesma interface também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
 
 ### 2. Workspace de App e Pesquisa Profunda
 
 <img width="1920" height="1080" alt="OpenAgent Workspace de App Pesquisa Profunda" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-O workspace de app é a área de trabalho principal para um app de AI, não uma página de configurações independente. O lado esquerdo lida com modelos, prompts e vinculação de capacidades. O lado direito é usado para depuração em tempo real, rastros de execução e verificação de resultados. No codebase atual, o termo `Pesquisa Profunda` (Deep Research) no README mapeia para o modo de pensamento profundo atrás de `enable_deep_thinking`.
+O workspace de app é a área de trabalho principal para um app de IA, não uma página de configurações independente. O lado esquerdo lida com modelos, prompts e vinculação de capacidades. O lado direito é usado para depuração em tempo real, rastros de execução e verificação de resultados. No codebase atual, o termo `Pesquisa Profunda` (Deep Research) no README mapeia para o modo de pensamento profundo atrás de `enable_deep_thinking`.
 
 Capacidades principais:
 
@@ -256,7 +256,7 @@ Crie fluxos de trabalho com nós como LLM, ferramenta, recuperação de conjunto
 
 <img width="2560" height="1418" alt="OpenAgent Gerenciamento de Conjuntos de Dados" src="https://github.com/user-attachments/assets/6f000681-db56-461a-bac9-a2dd5d6cd009" />
 
-Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou apps de AI para comportamento habilitado por conhecimento.
+Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou aplicativos de IA para comportamento orientado a conhecimento.
 
 ### 5. Entrega OpenAPI
 
@@ -266,7 +266,7 @@ Publique um app e chame-o através de `POST /api/openapi/chat` com respostas pad
 
 Gerencie credenciais e escopos de API Key suportados no [Guia de API Key](docs/api-keys.md).
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Testes
 
@@ -287,8 +287,8 @@ O repositório já inclui testes automatizados de backend e frontend.
 ## Agradecimentos
 
 - Obrigado à Atlas Cloud e Bloome por apoiar o OpenAgent.
-- agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
-- agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
+- Agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
+- Agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
 - Obrigado a 汪钶楠 (Wang Kenan) por reportar uma preocupação de manipulação de argumentos AppleScript no helper de captura de tela do macOS e ajudar a verificar uma correção segura.
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>

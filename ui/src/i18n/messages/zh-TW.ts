@@ -74,8 +74,16 @@ export default {
             logout: '登出',
             login: '登入',
             oauthBindSuccess: '{provider} 繫結成功',
-            oauthBindSuccessFallback: '第三方帳號繫結成功'
-        }
+            oauthBindSuccessFallback: '第三方帳號繫結成功',
+            oauthLoginRedirect: '登入成功，正在跳轉',
+            oauthBindRedirect: '繫結成功，正在返回設定中心',
+        },
+        webApp: {
+            loadAppFailed: '載入應用程式失敗，請稍後重試',
+            sendFailed: '發送訊息失敗，請稍後重試',
+            stopFailed: '停止回應失敗，請稍後重試',
+            loadConversationListFailed: '載入會話列表失敗，請稍後重試',
+        },
     },
     settings: {
         title: '設定中心',
@@ -2112,7 +2120,62 @@ export default {
             emptyCompare: '傳送一則訊息開始對話'
         }
     },
-    codeAssistant: {
+    workspace: {
+    generateIconFailed: '產生圖示失敗，請稍後重試或手動上傳圖示',
+    workflow: {
+      deleteFailed: '刪除工作流失敗，請稍後重試',
+      deleteTitle: '確定刪除該工作流？',
+      deleteContent:
+        '刪除工作流後，發布的WebApp、開放API以及關聯的社交媒體平台均無法使用該工作流，如果需要暫停工作流，可使用取消發布功能。',
+      createdSuccessfully: '工作流建立成功',
+    },
+    dataset: {
+      deleteFailed: '刪除知識庫失敗，請稍後重試',
+      deleteTitle: '要刪除知識庫嗎？',
+      deleteContent:
+        '刪除知識庫後，關聯該知識庫的應用將無法再使用該知識庫，所有的提示配置和檔案都將被永久刪除',
+    },
+    document: {
+      deleteFailed: '刪除檔案失敗，請稍後重試',
+      updateStatusFailed: '更新檔案狀態失敗，請稍後重試',
+      deleteTitle: '要刪除該檔案嗎？',
+      deleteContent:
+        '刪除檔案後，知識庫/向量資料庫將無法檢索該檔案，如需暫時關閉該檔案的檢索，可以選擇禁用功能',
+    },
+    segment: {
+      deleteFailed: '刪除檔案片段失敗，請稍後重試',
+      updateStatusFailed: '更新檔案片段狀態失敗，請稍後重試',
+      deleteTitle: '要刪除該檔案片段嗎？',
+      deleteContent:
+        '刪除檔案片段後，知識庫/向量資料庫將無法檢索該檔案片段，如需暫時關閉該檔案片段的檢索，可以選擇禁用功能。',
+    },
+    conversation: {
+      deleteFailed: '刪除會話失敗，請稍後重試',
+      deleteTitle: '要刪除該會話嗎？',
+      deleteContent:
+        '刪除會話資訊後，該會話下的所有聊天記錄將被永遠刪除，無法找回。',
+    },
+    apiKey: {
+      deleteFailed: '刪除 API 金鑰失敗，請稍後重試',
+      deleteTitle: '要刪除該API金鑰嗎？',
+      deleteContent:
+        '刪除金鑰後，將無法再使用該金鑰存取 OpenAgent 個人空間中的 Agent，且無法復原。若只需暫時停用，請使用停用功能。',
+      createdSuccessfully: 'API 金鑰建立成功',
+    },
+    tool: {
+      deleteFailed: '刪除外掛失敗，請稍後重試',
+      deleteTitle: '刪除這個工具？',
+      deleteContent: '刪除工具是不可逆的。AI應用將無法再訪問您的工具',
+      validateOpenAPISchema: {
+        failed: '校驗 OpenAPI Schema 失敗，請稍後重試',
+      },
+      updateFailed: '更新插件失敗，請稍後重試',
+      createFailed: '創建插件失敗，請稍後重試',
+    },
+    saveFailed: '保存失敗，請稍後重試',
+    deleteFailed: '刪除失敗，請稍後重試',
+  },
+  codeAssistant: {
       title: 'Python 程式碼生成 AI 助理',
       requestRequired: '請輸入需求描述',
       requestFailed: 'AI 請求失敗',

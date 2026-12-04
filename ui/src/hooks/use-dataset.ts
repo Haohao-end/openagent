@@ -32,6 +32,10 @@ import type {
   UpdateSegmentRequest,
 } from '@/models/dataset'
 import { getErrorMessage } from '@/utils/error'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 
 export const useGetDatasetsWithPage = () => {
   // 1.定义数据，涵盖数据是否加载，知识库列表以及分页器
@@ -95,9 +99,8 @@ export const useGetDatasetsWithPage = () => {
 export const useDeleteDataset = () => {
   const handleDelete = (dataset_id: string, callback?: () => void) => {
     Modal.warning({
-      title: '要删除知识库吗?',
-      content:
-        '删除知识库后，关联该知识库的应用将无法再使用该知识库，所有的提示配置和文档都将被永久删除',
+      title: t('workspace.dataset.deleteTitle'),
+      content: t('workspace.dataset.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -107,7 +110,7 @@ export const useDeleteDataset = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除知识库失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.dataset.deleteFailed')))
           throw error
         }
       },
@@ -255,9 +258,8 @@ export const useGetDocumentsWithPage = () => {
 export const useDeleteDocument = () => {
   const handleDelete = (dataset_id: string, document_id: string, callback?: () => void) => {
     Modal.warning({
-      title: '要删除该文档吗?',
-      content:
-        '删除文档后，知识库/向量数据库将无法检索到该文档，如需暂时关闭该文档的检索，可以选择禁用功能',
+      title: t('workspace.document.deleteTitle'),
+      content: t('workspace.document.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -266,7 +268,7 @@ export const useDeleteDocument = () => {
           Message.success(resp.message)
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除文档失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.document.deleteFailed')))
           throw error
         }
       },
@@ -288,7 +290,7 @@ export const useUpdateDocumentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, '更新文档状态失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('workspace.document.updateStatusFailed')))
       throw error
     }
   }
@@ -389,9 +391,8 @@ export const useDeleteSegment = () => {
     callback?: () => void,
   ) => {
     Modal.warning({
-      title: '要删除该文档片段吗?',
-      content:
-        '删除文档文档后，知识库/向量数据库将无法检索到该文档，如需暂时关闭该文档的检索，可以选择禁用功能。',
+      title: t('workspace.segment.deleteTitle'),
+      content: t('workspace.segment.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -400,7 +401,7 @@ export const useDeleteSegment = () => {
           Message.success(resp.message)
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除文档片段失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.segment.deleteFailed')))
           throw error
         }
       },
@@ -423,7 +424,7 @@ export const useUpdateSegmentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, '更新文档片段状态失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('workspace.segment.updateStatusFailed')))
       throw error
     }
   }
@@ -641,7 +642,7 @@ export const useUpdateDocumentName = () => {
     dataset_id: string,
     document_id: string,
     name: string,
-    fallbackMessage = '重命名文档失败，请稍后重试',
+    fallbackMessage = t('space.datasets.documents.renameModal.saveFailed'),
   ) => {
     try {
       loading.value = true
@@ -671,10 +672,10 @@ export const useRegenerateIcon = () => {
       icon.value = resp.data.icon
       return resp.data.icon
     } catch (error: unknown) {
-      let errorMessage = '重新生成图标失败，请稍后重试'
+      let errorMessage = t('appStudio.createModal.regenerateIconFailed')
       const normalizedMessage = getErrorMessage(error, '')
       if (normalizedMessage.includes('API_KEY')) {
-        errorMessage = '图标生成服务暂时不可用，请联系管理员配置 API Key'
+        errorMessage = t('appStudio.createModal.iconServiceUnavailable')
       }
       if (shouldNotifyError()) Message.error(errorMessage)
       throw error
@@ -704,7 +705,7 @@ export const useGenerateIconPreview = () => {
       return resp.data.icon
     } catch (error: unknown) {
       if (shouldNotifyError()) {
-        Message.error(getErrorMessage(error, '生成图标失败，请稍后重试或手动上传图标'))
+        Message.error(getErrorMessage(error, t('workspace.generateIconFailed')))
       }
       throw error
     } finally {

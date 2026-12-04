@@ -75,6 +75,14 @@ export default {
       login: '登录',
       oauthBindSuccess: '{provider} 绑定成功',
       oauthBindSuccessFallback: '第三方账号绑定成功',
+      oauthLoginRedirect: '登录成功，正在跳转',
+      oauthBindRedirect: '绑定成功，正在返回设置中心',
+    },
+    webApp: {
+      loadAppFailed: '加载应用失败，请稍后重试',
+      sendFailed: '发送消息失败，请稍后重试',
+      stopFailed: '停止响应失败，请稍后重试',
+      loadConversationListFailed: '加载会话列表失败，请稍后重试',
     },
   },
   settings: {
@@ -2162,5 +2170,60 @@ export default {
     functionRule: '• 函数名必须为 {code}',
     parameterRule: '• 使用 {code} 获取参数',
     returnRule: '• 返回字典对象，字段名需与输出参数一致',
+  },
+  workspace: {
+    generateIconFailed: '生成图标失败，请稍后重试或手动上传图标',
+    workflow: {
+      deleteFailed: '删除工作流失败，请稍后重试',
+      deleteTitle: '要删除该工作流吗？',
+      deleteContent:
+        '删除工作流后，发布的WebApp、开放API以及关联的社交媒体平台均无法使用该工作流，如果需要暂停工作流，可使用取消发布功能。',
+      createdSuccessfully: '创建工作流成功',
+    },
+    dataset: {
+      deleteFailed: '删除知识库失败，请稍后重试',
+      deleteTitle: '要删除知识库吗？',
+      deleteContent:
+        '删除知识库后，关联该知识库的应用将无法再使用该知识库，所有的提示配置和文档都将被永久删除',
+    },
+    document: {
+      deleteFailed: '删除文档失败，请稍后重试',
+      updateStatusFailed: '更新文档状态失败，请稍后重试',
+      deleteTitle: '要删除该文档吗？',
+      deleteContent:
+        '删除文档后，知识库/向量数据库将无法检索到该文档，如需暂时关闭该文档的检索，可以选择禁用功能',
+    },
+    segment: {
+      deleteFailed: '删除文档片段失败，请稍后重试',
+      updateStatusFailed: '更新文档片段状态失败，请稍后重试',
+      deleteTitle: '要删除该文档片段吗？',
+      deleteContent:
+        '删除文档片段后，知识库/向量数据库将无法检索到该文档片段，如需暂时关闭该文档片段的检索，可以选择禁用功能。',
+    },
+    conversation: {
+      deleteFailed: '删除会话失败，请稍后重试',
+      deleteTitle: '要删除该会话吗？',
+      deleteContent:
+        '删除会话信息后，该会话下的所有聊天记录将被永远删除，无法找回。',
+    },
+    apiKey: {
+      deleteFailed: '删除API密钥失败，请稍后重试',
+      deleteTitle: '要删除该 API 密钥吗？',
+      deleteContent:
+        '删除密钥后，该密钥将无法再用于访问 OpenAgent 个人空间中的 Agent，且无法恢复。若只需暂时停用，请使用停用功能。',
+      createdSuccessfully: '创建API密钥成功',
+    },
+    tool: {
+      deleteFailed: '删除插件失败，请稍后重试',
+      deleteTitle: '删除这个工具？',
+      deleteContent: '删除工具是不可逆的。AI应用将无法再访问您的工具',
+      validateOpenAPISchema: {
+        failed: '校验 OpenAPI Schema 失败，请稍后重试',
+      },
+      updateFailed: '更新插件失败，请稍后重试',
+      createFailed: '创建插件失败，请稍后重试',
+    },
+    saveFailed: '保存失败，请稍后重试',
+    deleteFailed: '删除失败，请稍后重试',
   },
 }

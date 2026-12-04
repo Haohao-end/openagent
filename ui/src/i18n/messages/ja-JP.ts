@@ -75,6 +75,14 @@ export default {
       login: 'ログイン',
       oauthBindSuccess: '{provider} のリンクに成功しました',
       oauthBindSuccessFallback: 'サードパーティアカウントのリンクに成功しました',
+      oauthLoginRedirect: 'ログインに成功しました。リダイレクトします',
+      oauthBindRedirect: 'バインディングに成功しました。設定センターへ戻ります',
+    },
+    webApp: {
+      loadAppFailed: 'アプリの読み込みに失敗しました。後ほど再試行してください。',
+      sendFailed: 'メッセージの送信中に失敗しました。後ほど再試行してください。',
+      stopFailed: '応答の停止中に失敗しました。後ほど再試行してください。',
+      loadConversationListFailed: '会話リストの読み込みに失敗しました。後ほど再試行してください。',
     },
   },
   settings: {
@@ -144,9 +152,9 @@ export default {
       title: 'デバイス',
       description: 'アクティブなデバイス、最近のサインイン履歴、および新しいIPリスクアラートを確認します。',
       legacySessionCapableWarning:
-        '現在のクレデンシャルはレガシです。「他のデバイスをサインアウトする」機能を使用する前に、再度サインインしてください。現在のセッションの確認や個別のサインアウトは引き続き可能です。',
+        '現在のクレデンシャルはレガシーです。「他のデバイスをサインアウトする」機能を使用する前に、再度サインインしてください。現在のセッションの確認や個別のサインアウトは引き続き可能です。',
       currentLegacyWarning:
-        'このデバイスはまだレガシクレデンシャルを使用しているため、初回サインイン時間とセッション有効期限が不完全に表示される場合があります。再度サインインすると、完全なセッション詳細が表示されます。',
+        'このデバイスはまだレガシークレデンシャルを使用しているため、初回サインイン時間とセッション有効期限が不完全に表示される場合があります。再度サインインすると、完全なセッション詳細が表示されます。',
       latestUnusualLoginAlert:
         '新しいIPからのサインインが検出されました: {ip}、時刻 {time}。身に覚えのない場合は、パスワードを変更し、他のデバイスをただちにサインアウトしてください。紐付けメールアドレスにもリマインダーが送信されます。',
       onlineDevices: 'オンラインデバイス',
@@ -159,7 +167,7 @@ export default {
       revoke: 'サインアウト',
       revokeOthers: '他のデバイスをサインアウト',
       currentCredentialLegacy:
-        '現在のクレデンシャルはレガシです。他のデバイスを管理する前に再度サインインしてください。',
+        '現在のクレデンシャルはレガシーです。他のデバイスを管理する前に再度サインインしてください。',
       noOtherSessions: '他のアクティブなデバイスはありません',
       currentDeviceTag: '現在のデバイス',
       onlineSessionTag: 'オンラインセッション',
@@ -184,12 +192,12 @@ export default {
     },
     sessionMeta: {
       credentialType: 'クレデンシャルタイプ',
-      legacyCredentialType: 'レガシサインインクレデンシャル',
+      legacyCredentialType: 'レガシーサインインクレデンシャル',
       lastLoginTime: '最終サインイン時刻',
       firstLoginTime: '初回サインイン時刻',
       lastActiveTime: '最終アクティブ時刻',
       sessionExpiresAt: 'セッション有効期限',
-      legacySessionUnsupported: 'レガシクレデンシャルでは利用できません。再度サインインして表示してください。',
+      legacySessionUnsupported: 'レガシークレデンシャルでは利用できません。再度サインインして表示してください。',
     },
     messages: {
       copyAccountIdSuccess: 'アカウントIDをコピーしました',
@@ -1088,8 +1096,8 @@ export default {
       responseFieldsTitle: '応答フィールド',
       examplesTitle: '例',
       responseFields: {
-        conversationId: '続行トークンの会話ID',
-        endUserId: '続行トークンのエンドユーザーID',
+        conversationId: '後続リクエストのconversation_id',
+        endUserId: '後続リクエストのエンドユーザーID',
         messageId: '単一応答を追跡するためのメッセージID',
         id: '一意のメッセージID',
         answer: 'AIの完全な回答',
@@ -1107,7 +1115,7 @@ export default {
       },
       tips: 'ヒント：',
       firstConversationTip:
-        '最初のリクエストでは、app_idとqueryのみが必要です。バックエンドはend_user_id、conversation_id、message_idを自動生成します。続行トークンでは、最初の応答から返されたend_user_idとconversation_idを含めてください。',
+        '最初のリクエストでは、app_idとqueryのみが必要です。バックエンドはend_user_id、conversation_id、message_idを自動生成します。後続リクエストでは、最初の応答から返されたend_user_idとconversation_idを含めてください。',
       scenarios: 'ユースケース',
       requestExample: 'リクエスト例',
       responseExample: '応答例',
@@ -1130,7 +1138,7 @@ export default {
       continueStep3: '続行リクエストでこれら2つの値を送信して会話を継続',
       continueKeyPointTitle: '重要ポイント：',
       continueKeyPointDescription:
-        'AIは前の会話内容（"こんにちは"）を記憶し、回答で履歴コンテキストを参照できます。これが多段チャットの核心价值です。',
+        'AIは前の会話内容（"こんにちは"）を記憶し、回答で履歴コンテキストを参照できます。これが多段チャットの核心価値です。',
       continueStreamKeyPointDescription:
         'ストリーミング出力は会話コンテキストを保持しながらトークンごとに応答をプッシュします。ライブチャットUIに最適です。',
       responseFieldLabel: 'フィールド',
@@ -1224,8 +1232,8 @@ export default {
       startRecord: '録音を開始',
       stopRecord: '録音を停止',
       transcribing: '文字起こし中',
-      enableDeepThinking: 'ディープThinkingを有効化',
-      disableDeepThinking: 'ディープThinkingを無効化',
+      enableDeepThinking: '深層思考を有効化',
+      disableDeepThinking: '深層思考を無効化',
       sendMessage: 'メッセージを送信',
     },
     messages: {
@@ -1278,8 +1286,8 @@ export default {
         datasetRetrieval: 'ナレッジ検索',
         agentAction: 'ツール呼び出し',
         agentMessage: 'エージェントメッセージ',
-        deepThinking: 'ディープThinking',
-        deepThinkingTooltip: 'ディープThinking計画プロセス',
+        deepThinking: '深層思考',
+        deepThinkingTooltip: '深層思考計画プロセス',
         fallback: 'ランタイムステップ',
       },
     },
@@ -1292,11 +1300,11 @@ export default {
         artifact: '成果物',
       },
       generatedAttachment: '生成された添付ファイル',
-      fallbackStepTitle: 'ディープ実行ステップ',
+      fallbackStepTitle: '深層実行ステップ',
       todoSummary: '{count} 件のToDo',
-      totalSteps: '{count} 件のディープ実行ステップ',
-      title: 'ディープThinkingタイムライン',
-      empty: 'ディープ実行タイムライン',
+      totalSteps: '{count} 件の深層実行ステップ',
+      title: '深層思考タイムライン',
+      empty: '深層実行タイムライン',
       running: '実行中',
       generatedImages: '生成された画像',
       imageCount: '{count} 件の画像',
@@ -1314,8 +1322,8 @@ export default {
     deepThinking: {
       collapse: '思考を折りたたむ',
       thinking: '思考中...',
-      finished: 'ディープThinking完了（{latency}秒）',
-      waiting: 'ディープThinkingが進行中请稍候...',
+      finished: '深層思考完了（{latency}秒）',
+      waiting: '深層思考が進行中です。お待ちください...',
     },
     gallery: {
       generatedImages: '生成された画像',
@@ -1346,7 +1354,7 @@ export default {
       loading: '読み込み中',
       loadedAll: 'すべてのデータを読み込みました',
       previewMode: 'プレビューモード',
-      debuggedPassed: 'デバッグ済み',
+      debuggedPassed: 'デバッグ成功',
       addToMySpace: 'マイスペースに追加',
       loadGraphFailed: 'ワークフローグラフの読み込みに失敗しました',
     },
@@ -1456,7 +1464,7 @@ export default {
       addToMySpaceFailed: '追加に失敗しました',
       workflowIdMissing: 'ワークフローIDが欠落しており、追加できません',
       addToMySpaceSuccess: 'マイスペースに追加: {name}',
-      debuggedPassed: 'デバッグ済み',
+      debuggedPassed: 'デバッグ成功',
       notDebugged: 'デバッグされていない',
     },
     detail: {
@@ -2177,6 +2185,61 @@ export default {
       placeholder: 'デバッグメッセージを送信',
       emptyCompare: 'メッセージを送信して会話を開始',
     },
+  },
+  workspace: {
+    generateIconFailed: 'アイコンの生成に失敗しました。後ほど再試行するか、手動でアイコンをアップロードしてください。',
+    workflow: {
+      deleteFailed: 'ワークフローの削除に失敗しました。後ほど再試行してください。',
+      deleteTitle: 'このワークフローを削除しますか？',
+      deleteContent:
+        'ワークフローを削除すると、公開済みのWebアプリ、公開API、連携先のソーシャルメディアから利用できなくなります。一時的に停止する場合は、公開を停止してください。',
+      createdSuccessfully: 'ワークフローを作成しました',
+    },
+    dataset: {
+      deleteFailed: 'データセットの削除に失敗しました。後ほど再試行してください。',
+      deleteTitle: 'データセットを削除しますか？',
+      deleteContent:
+        'データセットを削除すると、関連するアプリケーションはデータセットを使用できなくなり、すべてのプロンプト設定とドキュメントが永久に削除されます。',
+    },
+    document: {
+      deleteFailed: 'ドキュメントの削除に失敗しました。後ほど再試行してください。',
+      updateStatusFailed: 'ドキュメントの状態を更新できませんでした。後ほど再試行してください。',
+      deleteTitle: 'このドキュメントを削除しますか？',
+      deleteContent:
+        'ドキュメントを削除すると、データセットやベクトルデータベースから検索できなくなります。一時的に検索対象から除外する場合は、ドキュメントを無効にしてください。',
+    },
+    segment: {
+      deleteFailed: 'ドキュメントセグメントの削除に失敗しました。後ほど再試行してください。',
+      updateStatusFailed: 'ドキュメントセグメントの状態を更新できませんでした。後ほど再試行してください。',
+      deleteTitle: 'このドキュメントセグメントを削除しますか？',
+      deleteContent:
+        'ドキュメントセグメントを削除すると、データセットやベクトルデータベースから検索できなくなります。一時的に検索対象から除外する場合は、セグメントを無効にしてください。',
+    },
+    conversation: {
+      deleteFailed: '会話の削除に失敗しました。後ほど再試行してください。',
+      deleteTitle: 'この会話を削除しますか？',
+      deleteContent:
+        '会話を削除すると、この会話のすべてのチャット履歴が完全に削除され、復元できなくなります。',
+    },
+    apiKey: {
+      deleteFailed: 'APIキーの削除に失敗しました。後ほど再試行してください。',
+      deleteTitle: 'このAPIキーを削除しますか？',
+      deleteContent:
+        'APIキーを削除すると、そのキーではOpenAgentパーソナルスペースのAgentにアクセスできなくなります。この操作は取り消せません。一時的に無効にする場合は、キーの無効化機能をご利用ください。',
+      createdSuccessfully: 'APIキーを作成しました',
+    },
+    tool: {
+      deleteFailed: 'プラグインの削除に失敗しました。後ほど再試行してください。',
+      deleteTitle: 'このツールを削除しますか？',
+      deleteContent: 'ツールの削除は取り消せません。AIアプリケーションはツールにアクセスできなくなります。',
+      validateOpenAPISchema: {
+        failed: 'OpenAPI Schemaの検証に失敗しました。後ほど再試行してください。',
+      },
+      updateFailed: 'プラグインの更新に失敗しました。後ほど再試行してください。',
+      createFailed: 'プラグインの作成に失敗しました。後ほど再試行してください。',
+    },
+    saveFailed: '保存に失敗しました。再試行してください。',
+    deleteFailed: '削除に失敗しました。再試行してください。',
   },
   codeAssistant: {
     title: 'Python コード生成 AI アシスタント',

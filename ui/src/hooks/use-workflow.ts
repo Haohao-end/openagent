@@ -106,7 +106,7 @@ export const useCreateWorkflow = () => {
     shouldNavigate: () => boolean = () => true,
   ) => {
     if (!isValidWorkflowToolCallName(req.tool_call_name)) {
-      throw new Error('英文名称仅支持字母、数字和下划线，且以字母/下划线为开头')
+      throw new Error(t('workflowEditor.workflowModal.toolCallNameRule'))
     }
 
     const requestId = ++latestRequest
@@ -117,7 +117,7 @@ export const useCreateWorkflow = () => {
       if (requestId !== latestRequest) return
 
       // 4.创建成功提示并跳转页面
-      Message.success('创建工作流成功')
+      Message.success(t('workspace.workflow.createdSuccessfully'))
       if (!shouldNavigate()) return
       await router.push({
         name: 'space-workflows-detail',
@@ -147,7 +147,7 @@ export const useUpdateWorkflow = () => {
   // 2.定义更新工作流处理器
   const handleUpdateWorkflow = async (workflow_id: string, req: UpdateWorkflowRequest) => {
     if (!isValidWorkflowToolCallName(req.tool_call_name)) {
-      throw new Error('英文名称仅支持字母、数字和下划线，且以字母/下划线为开头')
+      throw new Error(t('workflowEditor.workflowModal.toolCallNameRule'))
     }
 
     const requestId = ++latestRequest
@@ -198,9 +198,8 @@ export const useGetWorkflow = () => {
 export const useDeleteWorkflow = () => {
   const handleDeleteWorkflow = (workflow_id: string, callback?: () => void) => {
     Modal.warning({
-      title: '要删除该工作流吗?',
-      content:
-        '删除工作流后，发布的WebApp、开放API以及关联的社交媒体平台均无法使用该工作流，如果需要暂停工作流，可使用取消发布功能。',
+      title: t('workspace.workflow.deleteTitle'),
+      content: t('workspace.workflow.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -210,7 +209,7 @@ export const useDeleteWorkflow = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除工作流失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.workflow.deleteFailed')))
           throw error
         }
       },
@@ -295,7 +294,7 @@ export const useUpdateDraftGraph = () => {
       is_notify && Message.success(resp.message)
       return true
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, '保存工作流失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('workflowEditor.workflowModal.saveFailed')))
       return false
     } finally {
       loading.value = false
@@ -438,10 +437,10 @@ export const useRegenerateIcon = () => {
       icon.value = resp.data.icon
       return resp.data.icon
     } catch (error: unknown) {
-      let errorMessage = '重新生成图标失败，请稍后重试'
+      let errorMessage = t('appStudio.createModal.regenerateIconFailed')
       const normalizedMessage = getErrorMessage(error, '')
       if (normalizedMessage.includes('API_KEY')) {
-        errorMessage = '图标生成服务暂时不可用，请联系管理员配置 API Key'
+        errorMessage = t('appStudio.createModal.iconServiceUnavailable')
       }
       if (shouldNotifyError()) Message.error(errorMessage)
       throw error
@@ -466,7 +465,7 @@ export const useGenerateIconPreview = () => {
       icon.value = resp.data.icon
       return resp.data.icon
     } catch (error: unknown) {
-      if (shouldNotifyError()) Message.error(getErrorMessage(error, '生成图标失败，请稍后重试或手动上传图标'))
+      if (shouldNotifyError()) Message.error(getErrorMessage(error, t('workspace.generateIconFailed')))
       throw error
     } finally {
       loading.value = false
