@@ -9,6 +9,7 @@ import {
   type CredentialLike,
 } from '@/utils/auth'
 import { createRequestError, getErrorMessage, isRequestError } from '@/utils/error'
+import { i18n } from '@/i18n'
 
 // 1.超时时间为100s
 const TIME_OUT = 100000
@@ -266,7 +267,7 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
 
     if (!isApiResponse(json)) {
       throw createRequestError({
-        message: '响应数据格式错误',
+        message: i18n.global.t('common.requestErrors.invalidResponse'),
         status: response.status,
         response: json,
       })
@@ -294,7 +295,7 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
     if (json.code === httpCode.notFound) {
       await router.push({ name: 'errors-not-found' })
       throw createRequestError({
-        message: json.message || '资源不存在',
+        message: json.message || i18n.global.t('common.requestErrors.notFound'),
         code: json.code,
         status: response.status,
         response: json,
@@ -304,7 +305,7 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
     if (json.code === httpCode.forbidden) {
       await router.push({ name: 'errors-forbidden' })
       throw createRequestError({
-        message: json.message || '无权限访问',
+        message: json.message || i18n.global.t('common.requestErrors.forbidden'),
         code: json.code,
         status: response.status,
         response: json,
@@ -312,7 +313,7 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
     }
 
     throw createRequestError({
-      message: json.message || '请求失败',
+      message: json.message || i18n.global.t('common.requestErrors.requestFailed'),
       code: json.code,
       status: response.status,
       response: json,
@@ -324,12 +325,12 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
 
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw createRequestError({
-        message: isTimeoutAbort ? '接口已超时' : '请求已取消',
+        message: isTimeoutAbort ? i18n.global.t('common.requestErrors.timeout') : i18n.global.t('common.requestErrors.cancelled'),
         cause: error,
       })
     }
 
-    throw normalizeUnknownError(error, '请求失败')
+    throw normalizeUnknownError(error, i18n.global.t('common.requestErrors.requestFailed'))
   } finally {
     globalThis.clearTimeout(timeoutId)
     externalSignal?.removeEventListener('abort', abortListener)
@@ -348,7 +349,7 @@ const handleStream = <TData>(
     if (!response.ok) {
       reject(
         createRequestError({
-          message: '网络请求失败',
+          message: i18n.global.t('common.requestErrors.networkRequestFailed'),
           status: response.status,
         }),
       )
@@ -359,7 +360,7 @@ const handleStream = <TData>(
     if (!reader) {
       reject(
         createRequestError({
-          message: '流式响应不可读',
+          message: i18n.global.t('common.requestErrors.streamUnreadable'),
           status: response.status,
         }),
       )
@@ -385,7 +386,7 @@ const handleStream = <TData>(
 
     const rejectAndCancel = (error: unknown) => {
       void reader.cancel(error).catch(() => {})
-      reject(normalizeUnknownError(error, '解析流式数据失败'))
+      reject(normalizeUnknownError(error, i18n.global.t('common.requestErrors.streamParseFailed')))
     }
 
     const read = () => {
@@ -438,7 +439,7 @@ const handleStream = <TData>(
           read()
         })
         .catch((error: unknown) => {
-          reject(normalizeUnknownError(error, '读取流式数据失败'))
+          reject(normalizeUnknownError(error, i18n.global.t('common.requestErrors.streamReadFailed')))
         })
     }
 
@@ -557,7 +558,7 @@ export const upload = <T>(url: string, options: UploadOptions = {}): Promise<T> 
       if (xhr.status !== 200) {
         reject(
           createRequestError({
-            message: '上传失败',
+            message: i18n.global.t('common.requestErrors.uploadFailed'),
             status: xhr.status,
             response: xhr.response,
           }),
@@ -570,7 +571,7 @@ export const upload = <T>(url: string, options: UploadOptions = {}): Promise<T> 
       if (!isApiResponse(response)) {
         reject(
           createRequestError({
-            message: '上传失败: 响应格式错误',
+            message: i18n.global.t('common.requestErrors.uploadInvalidResponse'),
             status: xhr.status,
             response,
           }),
@@ -598,7 +599,7 @@ export const upload = <T>(url: string, options: UploadOptions = {}): Promise<T> 
 
       reject(
         createRequestError({
-          message: response.message || '上传失败',
+          message: response.message || i18n.global.t('common.requestErrors.uploadFailed'),
           code: response.code,
           status: xhr.status,
           response,
@@ -610,7 +611,7 @@ export const upload = <T>(url: string, options: UploadOptions = {}): Promise<T> 
       removeAbortListener()
       reject(
         createRequestError({
-          message: '上传超时',
+          message: i18n.global.t('common.requestErrors.uploadTimeout'),
           status: xhr.status,
         }),
       )
@@ -621,7 +622,7 @@ export const upload = <T>(url: string, options: UploadOptions = {}): Promise<T> 
       console.error('[Upload] Network error')
       reject(
         createRequestError({
-          message: '网络错误',
+          message: i18n.global.t('common.requestErrors.networkError'),
           status: xhr.status,
         }),
       )

@@ -14,6 +14,22 @@ export default {
     confirmPassword: 'Confirm new password',
   },
   common: {
+    requestErrors: {
+      invalidResponse: 'Invalid response data format',
+      notFound: 'Resource not found',
+      forbidden: 'Access forbidden',
+      requestFailed: 'Request failed',
+      timeout: 'Request timed out',
+      cancelled: 'Request cancelled',
+      networkRequestFailed: 'Network request failed',
+      streamUnreadable: 'Streaming response is unreadable',
+      streamParseFailed: 'Failed to parse streaming data',
+      streamReadFailed: 'Failed to read streaming data',
+      uploadFailed: 'Upload failed',
+      uploadInvalidResponse: 'Upload failed: invalid response format',
+      uploadTimeout: 'Upload timed out',
+      networkError: 'Network error',
+    },
     actions: {
       cancel: 'Cancel',
       save: 'Save',

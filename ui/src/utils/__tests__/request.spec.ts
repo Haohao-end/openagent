@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { post, ssePost, upload } from '@/utils/request'
+import { i18n, getAppLocale, setAppLocale, SUPPORTED_LOCALES } from '@/i18n'
 
 const { routerPush } = vi.hoisted(() => ({
   routerPush: vi.fn().mockResolvedValue(undefined),
@@ -217,6 +218,101 @@ describe('request utils', () => {
     } finally {
       log.mockRestore()
       error.mockRestore()
+    }
+  })
+})
+
+
+describe('localized request errors', () => {
+  it.each(SUPPORTED_LOCALES)('uses the selected locale %s for request failures', async (locale) => {
+    const previous = getAppLocale()
+    const t = (key: string) => i18n.global.t(`common.requestErrors.${key}`)
+
+    try {
+      setAppLocale(locale)
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ invalid: true }), { status: 200 }),
+      ))
+
+      await expect(post('/invalid')).rejects.toMatchObject({
+        message: t('invalidResponse'),
+        status: 200,
+      })
+
+      for (const [code, key, status] of [
+        ['not_found', 'notFound', 404],
+        ['forbidden', 'forbidden', 403],
+        ['fail', 'requestFailed', 400],
+      ] as const) {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+          new Response(JSON.stringify({ code, message: '', data: null }), { status }),
+        ))
+
+        await expect(post('/failed')).rejects.toMatchObject({
+          message: t(key),
+          code,
+          status,
+        })
+      }
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({
+          code: 'fail',
+          message: 'server-specific-error',
+          data: null,
+        }), { status: 400 }),
+      ))
+
+      await expect(post('/server-error')).rejects.toMatchObject({
+        message: 'server-specific-error',
+        code: 'fail',
+        status: 400,
+      })
+
+      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(null))
+
+      await expect(post('/network-error')).rejects.toMatchObject({
+        message: t('requestFailed'),
+      })
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+        new Response(null, { status: 503 }),
+      ))
+
+      await expect(ssePost('/stream', {}, vi.fn())).rejects.toMatchObject({
+        message: t('networkRequestFailed'),
+        status: 503,
+      })
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+        new Response(null, { status: 200 }),
+      ))
+
+      await expect(ssePost('/stream', {}, vi.fn())).rejects.toMatchObject({
+        message: t('streamUnreadable'),
+      })
+
+      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(
+        new DOMException('Aborted', 'AbortError'),
+      ))
+
+      await expect(post('/cancelled')).rejects.toMatchObject({
+        message: t('cancelled'),
+      })
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+        new Response(null, { status: 401 }),
+      ))
+
+      await expect(ssePost('/unauthorized', {}, vi.fn())).rejects.toMatchObject({
+        message: 'unauthorized',
+        code: 'unauthorized',
+        status: 401,
+      })
+    } finally {
+      setAppLocale(previous)
+      vi.unstubAllGlobals()
     }
   })
 })

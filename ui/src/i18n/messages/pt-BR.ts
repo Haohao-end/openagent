@@ -14,6 +14,22 @@ export default {
         confirmPassword: 'Confirmar nova senha'
     },
     common: {
+    requestErrors: {
+      invalidResponse: 'Formato de resposta inválido',
+      notFound: 'Recurso não encontrado',
+      forbidden: 'Acesso negado',
+      requestFailed: 'Falha na solicitação',
+      timeout: 'Tempo limite da solicitação excedido',
+      cancelled: 'Solicitação cancelada',
+      networkRequestFailed: 'Falha na solicitação de rede',
+      streamUnreadable: 'Não foi possível ler a resposta em streaming',
+      streamParseFailed: 'Falha ao interpretar os dados do streaming',
+      streamReadFailed: 'Falha ao ler os dados do streaming',
+      uploadFailed: 'Falha no envio',
+      uploadInvalidResponse: 'Falha no envio: formato de resposta inválido',
+      uploadTimeout: 'Tempo limite do envio excedido',
+      networkError: 'Erro de rede',
+    },
         actions: {
             cancel: 'Cancelar',
             save: 'Salvar',

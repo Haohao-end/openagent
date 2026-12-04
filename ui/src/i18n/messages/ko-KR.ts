@@ -14,6 +14,22 @@ export default {
     confirmPassword: '새 비밀번호 확인',
   },
   common: {
+    requestErrors: {
+      invalidResponse: '응답 데이터 형식이 올바르지 않습니다',
+      notFound: '리소스를 찾을 수 없습니다',
+      forbidden: '접근 권한이 없습니다',
+      requestFailed: '요청에 실패했습니다',
+      timeout: '요청 시간이 초과되었습니다',
+      cancelled: '요청이 취소되었습니다',
+      networkRequestFailed: '네트워크 요청에 실패했습니다',
+      streamUnreadable: '스트리밍 응답을 읽을 수 없습니다',
+      streamParseFailed: '스트리밍 데이터 분석에 실패했습니다',
+      streamReadFailed: '스트리밍 데이터를 읽지 못했습니다',
+      uploadFailed: '업로드에 실패했습니다',
+      uploadInvalidResponse: '업로드 실패: 응답 형식이 올바르지 않습니다',
+      uploadTimeout: '업로드 시간이 초과되었습니다',
+      networkError: '네트워크 오류',
+    },
     actions: {
       cancel: '취소',
       save: '저장',

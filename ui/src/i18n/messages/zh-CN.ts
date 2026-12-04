@@ -14,6 +14,22 @@ export default {
     confirmPassword: '确认新密码',
   },
   common: {
+    requestErrors: {
+      invalidResponse: '响应数据格式错误',
+      notFound: '资源不存在',
+      forbidden: '无权限访问',
+      requestFailed: '请求失败',
+      timeout: '接口已超时',
+      cancelled: '请求已取消',
+      networkRequestFailed: '网络请求失败',
+      streamUnreadable: '流式响应不可读',
+      streamParseFailed: '解析流式数据失败',
+      streamReadFailed: '读取流式数据失败',
+      uploadFailed: '上传失败',
+      uploadInvalidResponse: '上传失败: 响应格式错误',
+      uploadTimeout: '上传超时',
+      networkError: '网络错误',
+    },
     actions: {
       cancel: '取消',
       save: '保存',

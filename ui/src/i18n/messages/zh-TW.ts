@@ -14,6 +14,22 @@ export default {
         confirmPassword: '確認新密碼'
     },
     common: {
+    requestErrors: {
+      invalidResponse: '回應資料格式錯誤',
+      notFound: '資源不存在',
+      forbidden: '無存取權限',
+      requestFailed: '請求失敗',
+      timeout: '介面已逾時',
+      cancelled: '請求已取消',
+      networkRequestFailed: '網路請求失敗',
+      streamUnreadable: '串流回應無法讀取',
+      streamParseFailed: '解析串流資料失敗',
+      streamReadFailed: '讀取串流資料失敗',
+      uploadFailed: '上傳失敗',
+      uploadInvalidResponse: '上傳失敗：回應格式錯誤',
+      uploadTimeout: '上傳逾時',
+      networkError: '網路錯誤',
+    },
         actions: {
             cancel: '取消',
             save: '儲存',

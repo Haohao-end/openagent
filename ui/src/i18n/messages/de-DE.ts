@@ -14,6 +14,22 @@ export default {
     confirmPassword: 'Neues Passwort bestätigen',
   },
   common: {
+    requestErrors: {
+      invalidResponse: 'Ungültiges Antwortdatenformat',
+      notFound: 'Ressource nicht gefunden',
+      forbidden: 'Zugriff verweigert',
+      requestFailed: 'Anfrage fehlgeschlagen',
+      timeout: 'Zeitüberschreitung bei der Anfrage',
+      cancelled: 'Anfrage abgebrochen',
+      networkRequestFailed: 'Netzwerkanfrage fehlgeschlagen',
+      streamUnreadable: 'Streaming-Antwort kann nicht gelesen werden',
+      streamParseFailed: 'Streaming-Daten konnten nicht verarbeitet werden',
+      streamReadFailed: 'Streaming-Daten konnten nicht gelesen werden',
+      uploadFailed: 'Upload fehlgeschlagen',
+      uploadInvalidResponse: 'Upload fehlgeschlagen: ungültiges Antwortformat',
+      uploadTimeout: 'Zeitüberschreitung beim Upload',
+      networkError: 'Netzwerkfehler',
+    },
     actions: {
       cancel: 'Abbrechen',
       save: 'Speichern',
