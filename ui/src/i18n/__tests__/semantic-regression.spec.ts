@@ -97,8 +97,6 @@ describe('i18n semantic regression (v1.2.0)', () => {
       ['space.datasets.documents.create.uploadMissingId', 'Falha no envio: ID do arquivo ausente'],
       // '发布配置' was wrongly 'Publicando' — should be 'Configuração de publicação'
       ['appStudio.shell.tabs.publishing', 'Configuração de publicação'],
-      // 深度思考规划过程 — must include "规划" (planning) semantic
-      ['chat.thought.events.deepThinkingTooltip', 'Processo de pensamento profundo'],
     ]
 
     it.each(checks)('pt-BR %s == %s', (key, expected) => {

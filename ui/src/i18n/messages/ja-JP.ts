@@ -1315,7 +1315,7 @@ export default {
       collapse: '思考を折りたたむ',
       thinking: '思考中...',
       finished: '深層思考完了（{latency}秒）',
-      waiting: '深層思考が進行中お待ちください...',
+      waiting: '深層思考が進行中です。お待ちください...',
     },
     gallery: {
       generatedImages: '生成された画像',

@@ -216,10 +216,10 @@ export default {
         },
         searchPlaceholder: 'Pesquisar por palavra-chave',
         tools: {
-            openapiSchemaExampleTitle: 'Esquema OpenAPI Exemplo',
-            showExample: 'Show Exemplo',
-            hideExample: 'Hide Exemplo',
-            useExample: 'Use Exemplo',
+            openapiSchemaExampleTitle: 'Exemplo de Esquema OpenAPI',
+            showExample: 'Mostrar exemplo',
+            hideExample: 'Ocultar exemplo',
+            useExample: 'Usar exemplo',
             close: 'Fechar',
             schemaHint: 'Você pode colar JSON Schema diretamente ou deixar a IA preenchê-lo.',
             aiHint: 'Descrição da solicitação de IA (suporte a várias linhas)',
@@ -396,7 +396,7 @@ export default {
                     characterCount: 'Caracteres',
                     hitCount: 'Número de recuperações',
                     relatedApps: 'Aplicativos relacionados',
-                    processingStatus: 'Processando Status',
+                    processingStatus: 'Status de Processamento',
                     enabledStatus: 'Ativado',
                     uploadedAt: 'Enviado às',
                     actions: 'Ações',
@@ -1146,7 +1146,7 @@ export default {
             spans: 'Etapas de execução',
             thought: 'Pensamento',
             observation: 'Observação',
-            toolInput: 'Ferramenta Input',
+            toolInput: 'Entrada da Ferramenta',
             noSpans: 'Nenhum dado de execução disponível'
         },
         compareMessages: {
@@ -1176,7 +1176,7 @@ export default {
             presetPrompt: 'Alterações no prompt predefinido',
             presetPromptPlaceholder: 'Deixe vazio para manter o prompt original',
             appliedPatches: 'Alterações aplicadas',
-            executeReplay: 'Execute Reproduzir',
+            executeReplay: 'Executar Reprodução',
             snapshotReady: 'Snapshot e alterações gerados com sucesso',
             noPatches: 'Nenhuma correção de configuração aplicada',
             executeFailed: 'Falha ao executar a reprodução'
@@ -1256,7 +1256,7 @@ export default {
                 agentAction: 'Chamada de ferramenta',
                 agentMessage: 'Mensagem do agente',
                 deepThinking: 'Pensamento profundo',
-                deepThinkingTooltip: 'Processo de pensamento profundo',
+                deepThinkingTooltip: 'Processo de planejamento de pensamento profundo',
                 fallback: 'Etapa de execução'
             }
         },
@@ -1283,7 +1283,7 @@ export default {
             commandPreview: 'Prévia do comando',
             resultPreview: 'Prévia do resultado',
             protocolPreview: 'Prévia do protocolo',
-            noOutput: 'Não output',
+            noOutput: 'Sem saída',
             recoverableProtocolIssue: 'Problema recuperável de protocolo',
             autoRecoveredAttachment: 'Anexo recuperado automaticamente',
             finalFailure: 'Falha definitiva'
@@ -1703,7 +1703,7 @@ export default {
             keyboardHint: 'Pressione Enter para enviar, Shift + Enter para uma nova linha',
             clearCompare: 'Limpar comparação',
             outputDiff: 'Diferença de saída mais recente',
-            emptyOutput: 'Não output',
+            emptyOutput: 'Sem saída',
             elapsedDiff: 'Tempo decorrido em relação à referência: {value}',
             errorTypeDiff: 'Tipo de erro',
             error: 'Erro',
@@ -2069,7 +2069,7 @@ export default {
                 openingQuestions: 'Perguntas de abertura ({count})',
                 noOpening: 'Nenhuma mensagem de abertura configurada',
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
-                speechToText: 'Speech-to-Texto',
+                speechToText: 'Transferência de fala para texto',
                 textToSpeech: 'Conversão de texto para Fala',
                 reviewConfig: 'Revisar configuração'
             }
