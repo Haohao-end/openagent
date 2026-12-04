@@ -6,7 +6,7 @@
   <p align="center">
     Eine End-to-End-Plattform für KI-Agenten zum Erstellen, Orchestrieren, Veröffentlichen und Betreiben von KI-Anwendungen.
     <br />
-    Flask + LangChain/LangGraph-Backend, Vue-3-Arbeitsbereich, visuelle Workflows, Datensätze, Tools und OpenAPI-Zustellung.
+    Flask + LangChain/LangGraph-Backend, Vue-3-Arbeitsbereich, visuelle Workflows, Datensätze, Tools und OpenAPI-Anbindung.
   </p>
 
   <p align="center">
@@ -76,7 +76,7 @@ Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung a
 
 Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
-Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.md).
+Detaillierte Details zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
 
 ### Verwendete Technologien
 
@@ -240,7 +240,7 @@ Wichtige Fähigkeiten:
 - Fähigkeit-Integration: Binden Sie Plugins, MCP, Skills, Child-Agent-Apps, Workflows und Datensätze über einen einzigen Arbeitsbereich.
 - Komplexe Aufgaben-Ausführung: Mit aktiviertem `Deep Research` kann die App Arbeit in Schritte aufteilen und gebundene Fähigkeiten über eine längere Ausführungskette koordinieren.
 - Sandbox und Artefakt-Ausgabe: Unterstützen Sie Script-Ausführung, Code-Handhabung, Dateigenerierung und Anhangsexport für Aufgaben, die konkrete Ausgaben benötigen.
-- Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungs-Zeitströme, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
+- Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungszeitlinien, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
 
 Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
@@ -258,7 +258,7 @@ Erstellen Sie Workflows mit Knoten wie LLM, Tool, Datensatzabfrage, Code, HTTP-A
 
 Erstellen Sie Datensätze, laden Sie Dokumente hoch, inspizieren Sie Segmente und verbinden Sie Abfrage-Knoten in Workflows oder KI-Apps für wissensaktiviertes Verhalten.
 
-### 5. OpenAPI-Zustellung
+### 5. OpenAPI-Anbindung
 
 <img width="2560" height="1418" alt="OpenAgent OpenAPI" src="https://github.com/user-attachments/assets/40769d35-89e1-4b76-9686-a431a77a42c7" />
 

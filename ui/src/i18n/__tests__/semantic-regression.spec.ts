@@ -77,8 +77,8 @@ describe('i18n semantic regression (v1.2.0)', () => {
       ['appStudio.abilities.sourceOwn', 'Meus aplicativos'],
       // 'Despublicared' -> 'Despublicado'
       ['appStudio.published.statuses.unpublished', 'Despublicado'],
-      // 'Publicaring' -> 'Publicando'
-      ['appStudio.shell.tabs.publishing', 'Publicando'],
+      // 'Publicando' was wrong for 发布配置 — should be 'Configuração de publicação'
+      ['appStudio.shell.tabs.publishing', 'Configuração de publicação'],
       // 'Depurarged' -> 'Depuração concluída'
       ['store.workflows.debuggedPassed', 'Depuração concluída'],
       // 'Editarado' -> 'Editado'
@@ -95,6 +95,10 @@ describe('i18n semantic regression (v1.2.0)', () => {
       ['chat.thought.copied', 'Raciocínio copiado'],
       // 'ID do arquivo ausente' instead of 'file ID missing'
       ['space.datasets.documents.create.uploadMissingId', 'Falha no envio: ID do arquivo ausente'],
+      // '发布配置' was wrongly 'Publicando' — should be 'Configuração de publicação'
+      ['appStudio.shell.tabs.publishing', 'Configuração de publicação'],
+      // 深度思考规划过程 — must include "规划" (planning) semantic
+      ['chat.thought.events.deepThinkingTooltip', 'Processo de pensamento profundo'],
     ]
 
     it.each(checks)('pt-BR %s == %s', (key, expected) => {
@@ -157,6 +161,18 @@ describe('i18n semantic regression (v1.2.0)', () => {
         expect(v).not.toContain('レガシクレデンシャル')
       }
     })
+
+    // 深度执行步骤 must not be confused with 深度思考步骤
+    it('ja-JP distinguishes 深度执行 (deep execution) from 深度思考 (deep thinking)', () => {
+      // deep execution keys should use 深層実行 not 深層思考
+      const execKeys = [...entries.entries()]
+        .filter(([key]) => key.includes('fallbackStep') || key.includes('totalSteps'))
+        .map(([, v]) => v)
+      for (const v of execKeys) {
+        // execution steps should NOT say 思考 (thinking)
+        expect(v).not.toContain('深層思考ステップ')
+      }
+    })
   })
 
   // --- ko-KR: unified terminology ---
@@ -177,9 +193,14 @@ describe('i18n semantic regression (v1.2.0)', () => {
       expect(bad).toHaveLength(0)
     })
 
-    it('ko-KR heading1 is not "-heading 1"', () => {
+    it('ko-KR heading1 is not "-heading 1" or "헤드라인 1"', () => {
       const v = entries.get('chat.markdown.heading1')
-      expect(v).toBe('헤드라인 1')
+      expect(v).toBe('1단계 제목')
+    })
+
+    it('ko-KR heading2/3 use Korean not English "Heading"', () => {
+      expect(entries.get('chat.markdown.heading2')).toBe('2단계 제목')
+      expect(entries.get('chat.markdown.heading3')).toBe('3단계 제목')
     })
   })
 
@@ -208,6 +229,22 @@ describe('i18n semantic regression (v1.2.0)', () => {
       if (v) {
         expect(v).not.toContain('Regeln')
       }
+    })
+
+    // Veraltetes Zugangsdaten — "Veraltetes" is neuter but "Zugangsdaten" is plural
+    it('de-DE has no "Veraltetes Zugangsdaten" (grammar)', () => {
+      const bad = [...entries.entries()].filter(([, v]) =>
+        v.includes('Veraltetes Zugangsdaten'),
+      )
+      expect(bad).toHaveLength(0)
+    })
+
+    // Generiertes Anhang — "Anhang" is masculine (der Anhang), not neuter
+    it('de-DE has no "Generiertes Anhang" (grammar)', () => {
+      const bad = [...entries.entries()].filter(([, v]) =>
+        v.includes('Generiertes Anhang'),
+      )
+      expect(bad).toHaveLength(0)
     })
   })
 })

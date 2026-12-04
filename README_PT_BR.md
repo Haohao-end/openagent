@@ -52,13 +52,13 @@
 
 <img alt="Visão Geral do OpenAgent" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, autoria visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
+OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, criação visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
 
 O que a base de código atual já oferece:
 
-- Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de apps de AI.
-- Crie e gerencie apps de AI a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
-- Ative a Pesquisa Profunda (Deep Research) para que o app decomponha tarefas complexas e coordene capacidades vinculadas através de execução multi-etapa, adequado para cenários que exigem raciocínio profundo e resultados concretos.
+- Use o assistente inicial para rotear solicitações de usuários para agentes públicos publicados através de A2A, ou transforme requisitos em linguagem natural em novos fluxos de criação de aplicativos de IA.
+- Crie e gerencie aplicativos de IA a partir de um workspace dedicado com rascunho, publicação, análise, comparação de versões e comparação de prompts.
+- Ative a Pesquisa Profunda (Deep Research) para que o app decomponha tarefas complexas e coordene capacidades vinculadas através de execução em múltiplas etapas, adequado para cenários que exigem raciocínio profundo e resultados concretos.
 - Crie fluxos de trabalho visualmente com nós para LLMs, chamadas de ferramentas, recuperação de conjuntos de dados, execução de código, requisições HTTP, ramificação, processamento de texto, transformações de template e extração estruturada de parâmetros.
 - Gerencie conjuntos de dados, envie documentos, inspecione segmentos e conecte recuperação a agentes e fluxos de trabalho.
 - Navegue por apps, ferramentas e fluxos de trabalho públicos através de visualizações estilo loja.
@@ -226,7 +226,7 @@ npm run test:unit -- --run
 
 <img width="2560" height="1418" alt="OpenAgent Assistente Inicial" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de apps de AI. A mesma superfície também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
+Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de aplicativos de IA. A mesma superfície também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
 
 ### 2. Workspace de App e Pesquisa Profunda
 
@@ -256,7 +256,7 @@ Crie fluxos de trabalho com nós como LLM, ferramenta, recuperação de conjunto
 
 <img width="2560" height="1418" alt="OpenAgent Gerenciamento de Conjuntos de Dados" src="https://github.com/user-attachments/assets/6f000681-db56-461a-bac9-a2dd5d6cd009" />
 
-Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou apps de AI para comportamento habilitado por conhecimento.
+Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou aplicativos de IA para comportamento habilitado por conhecimento.
 
 ### 5. Entrega OpenAPI
 

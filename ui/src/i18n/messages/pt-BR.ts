@@ -1396,7 +1396,7 @@ export default {
             autoSavedAt: 'Salvo automaticamente em {time}',
             tabs: {
                 orchestration: 'Orquestração',
-                publishing: 'Publicando',
+                publishing: 'Configuração de publicação',
                 analytics: 'Análise',
                 versions: 'Versões',
                 promptCompare: 'Comparar Test'

@@ -42,7 +42,7 @@ export default {
       active: 'Aktiv',
       revoked: 'Widerrufen',
       expired: 'Abgelaufen',
-      legacy: 'Veraltetes Zugangsdaten',
+      legacy: 'Veraltete Zugangsdaten',
     },
     conversation: {
       renameFailed: 'Die Konversation konnte nicht umbenannt werden. Bitte versuchen Sie es erneut.',
@@ -184,7 +184,7 @@ export default {
     },
     sessionMeta: {
       credentialType: 'Art des Zugangsdatens',
-      legacyCredentialType: 'Veraltetes Zugangsdaten',
+      legacyCredentialType: 'Veraltete Zugangsdaten',
       lastLoginTime: 'Letzte Anmeldezeit',
       firstLoginTime: 'Erste Anmeldezeit',
       lastActiveTime: 'Zuletzt aktiv',
@@ -1281,7 +1281,7 @@ export default {
         reflection: 'Zusammenfassung',
         artifact: 'Ergebnisobjekt',
       },
-      generatedAttachment: 'Generiertes Anhang',
+      generatedAttachment: 'Generierter Anhang',
       fallbackStepTitle: 'Tiefer Ausführungsschritt',
       todoSummary: '{count} To-Dos',
       totalSteps: '{count} tiefe Ausführungsschritte',
