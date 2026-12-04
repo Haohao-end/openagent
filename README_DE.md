@@ -146,7 +146,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 
    Für Docker Compose setzen Sie auch den gleichen `WEAVIATE_API_KEY` in `docker/.env`. Compose liest diese Datei, um die zulässige Schlüsselliste von Weaviate zu konfigurieren; `api/.env` liefert den Schlüssel an die OpenAgent-Dienste.
 
-   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise Version für Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
+   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise Minor-Version für Minor-Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
 
 4. Den Docker-Stack starten.
 

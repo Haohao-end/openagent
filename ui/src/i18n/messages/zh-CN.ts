@@ -2195,7 +2195,7 @@ export default {
     conversation: {
       deleteTitle: '要删除该会话吗？',
       deleteContent:
-        '删除会话信息后，删除会话后，该会话下的所有聊天记录将被永远删除，无法找回。',
+        '删除会话信息后，该会话下的所有聊天记录将被永远删除，无法找回。',
     },
     apiKey: {
       deleteTitle: '要删除该API秘钥吗？',

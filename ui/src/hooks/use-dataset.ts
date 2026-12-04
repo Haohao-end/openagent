@@ -424,7 +424,7 @@ export const useUpdateSegmentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('space.segments.saveFailed')))
+      Message.error(getErrorMessage(error, t('space.datasets.documents.segmentsModal.saveFailed')))
       throw error
     }
   }

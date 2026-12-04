@@ -176,7 +176,7 @@ export const useUpdateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('tool.updateFailed'))
+      return notifyRequestError(error, t('workspace.tool.updateFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -201,7 +201,7 @@ export const useCreateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('tool.createFailed'))
+      return notifyRequestError(error, t('workspace.tool.createFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -226,7 +226,7 @@ export const useValidateOpenAPISchema = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('tool.validateOpenAPISchema.failed'))
+      return notifyRequestError(error, t('workspace.tool.validateOpenAPISchema.failed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }

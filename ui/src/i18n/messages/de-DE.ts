@@ -152,9 +152,9 @@ export default {
       title: 'Geräte',
       description: 'Überprüfen Sie aktive Geräte, den jüngsten Anmeldeverlauf und Warnungen zu neuen IP-Risiken.',
       legacySessionCapableWarning:
-        'Ihr aktuelles Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie „Andere Geräte abmelden“ verwenden. Sie können aktuelle Sitzungen weiterhin einsehen und einzeln abmelden.',
+        ' Ihre aktuellen Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie “Andere Geräte abmelden” verwenden. Sie können aktuelle Sitzungen weiterhin einsehen und einzeln abmelden.',
       currentLegacyWarning:
-        'Dieses Gerät verwendet noch ein veraltetes Zugangsdaten, daher können die erste Anmeldezeit und die Ablaufzeit der Sitzung unvollständig angezeigt werden. Melden Sie sich erneut an, um alle Sitzungsdetails einzusehen.',
+        'Dieses Gerät verwendet noch veraltete Zugangsdaten, daher können die erste Anmeldezeit und die Ablaufzeit der Sitzung unvollständig angezeigt werden. Melden Sie sich erneut an, um alle Sitzungsdetails einzusehen.',
       latestUnusualLoginAlert:
         'Es wurde eine Anmeldung von einer neuen IP-Adresse erkannt: {ip} um {time}. Wenn dies nicht von Ihnen war, ändern Sie Ihr Passwort und melden Sie andere Geräte umgehend ab. Eine Erinnerung wird auch an Ihre verknüpfte E-Mail gesendet.',
       onlineDevices: 'Online-Geräte',
@@ -167,7 +167,7 @@ export default {
       revoke: 'Abmelden',
       revokeOthers: 'Andere Geräte abmelden',
       currentCredentialLegacy:
-        'Ihr aktuelles Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
+        ' Ihre aktuellen Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
       noOtherSessions: 'Es gibt keine anderen aktiven Geräte',
       currentDeviceTag: 'Aktuelles Gerät',
       onlineSessionTag: 'Online-Sitzung',

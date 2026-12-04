@@ -4,7 +4,7 @@
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    Uma plataforma de AI Agent de ponta a ponta para criar, orquestrar, publicar e operar aplicações de AI.
+    Uma plataforma de IA Agent de ponta a ponta para criar, orquestrar, publicar e operar aplicações de IA.
     <br />
     Backend Flask + LangChain/LangGraph, workspace Vue 3, fluxos de trabalho visuais, conjuntos de dados, ferramentas e entrega via OpenAPI.
   </p>
@@ -52,7 +52,7 @@
 
 <img alt="Visão Geral do OpenAgent" src="https://github.com/user-attachments/assets/0f8f7517-1622-46ea-9554-fb13af4841a1" />
 
-OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de AI, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, criação visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
+OpenAgent é uma plataforma full-stack para equipes que constroem aplicações de IA, e não apenas um demo de chat. O repositório combina um backend Flask, workers Celery, frontend Vue 3, criação visual de fluxos de trabalho, gerenciamento de conjuntos de dados e documentos, publicação de apps e fluxos de trabalho públicos, e entrega via OpenAPI.
 
 O que a base de código atual já oferece:
 
@@ -80,7 +80,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 
 ### Tecnologias
 
-- Framework e orquestração de AI: LangChain, LangGraph, orquestração de fluxos de trabalho, chamada de ferramentas, delegação A2A, skills, memória
+- Framework e orquestração de IA: LangChain, LangGraph, orquestração de fluxos de trabalho, chamada de ferramentas, delegação A2A, skills, memória
 - Conhecimento e recuperação: RAG, recuperação semântica, recuperação full-text, recuperação híbrida, Weaviate, FAISS
 - Backend: Python, Flask, SQLAlchemy, Celery, Flask-SocketIO, Redis, PostgreSQL
 - Frontend: Vue 3, JavaScript / TypeScript, Vite, TailwindCSS, Pinia, Vue Flow, Arco Design
@@ -107,7 +107,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
   </a>
 </p>
 
-- Bloome é uma plataforma de IM com agentes de AI onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
 <p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
@@ -232,7 +232,7 @@ Use a página inicial como o ponto de entrada padrão do assistente para rotear 
 
 <img width="1920" height="1080" alt="OpenAgent Workspace de App Pesquisa Profunda" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-O workspace de app é a área de trabalho principal para um app de AI, não uma página de configurações independente. O lado esquerdo lida com modelos, prompts e vinculação de capacidades. O lado direito é usado para depuração em tempo real, rastros de execução e verificação de resultados. No codebase atual, o termo `Pesquisa Profunda` (Deep Research) no README mapeia para o modo de pensamento profundo atrás de `enable_deep_thinking`.
+O workspace de app é a área de trabalho principal para um app de IA, não uma página de configurações independente. O lado esquerdo lida com modelos, prompts e vinculação de capacidades. O lado direito é usado para depuração em tempo real, rastros de execução e verificação de resultados. No codebase atual, o termo `Pesquisa Profunda` (Deep Research) no README mapeia para o modo de pensamento profundo atrás de `enable_deep_thinking`.
 
 Capacidades principais:
 
