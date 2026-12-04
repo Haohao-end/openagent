@@ -76,7 +76,7 @@ Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung a
 
 Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
-Detaillierte Details zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
+Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
 
 ### Verwendete Technologien
 

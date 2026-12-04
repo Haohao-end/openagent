@@ -2,6 +2,10 @@ import { ref } from 'vue'
 import { authorize, provider } from '@/services/oauth'
 import { Message } from '@arco-design/web-vue'
 import { type LoginAuthorizationData } from '@/models/auth'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 
 export const useProvider = () => {
   // 1.定义hooks所需数据
@@ -48,9 +52,9 @@ export const useAuthorize = () => {
       if (requestId === latestRequest) {
         authorization.value = resp.data
         if (intent === 'bind') {
-          Message.success('绑定成功，正在返回设置中心')
+          Message.success(t('layout.account.oauthBindRedirect'))
         } else if (!resp.data.challenge_required) {
-          Message.success('登录成功，正在跳转')
+          Message.success(t('layout.account.oauthLoginRedirect'))
         }
       }
       return resp

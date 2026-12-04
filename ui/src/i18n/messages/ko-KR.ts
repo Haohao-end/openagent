@@ -75,6 +75,14 @@ export default {
       login: '로그인',
       oauthBindSuccess: '{provider} 연결 완료',
       oauthBindSuccessFallback: '타사 계정 연결 완료',
+      oauthLoginRedirect: '로그인 성공, 리디렉션 중',
+      oauthBindRedirect: '바인딩 성공, 설정 센터로 돌아가는 중',
+    },
+    webApp: {
+      loadAppFailed: '앱을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      sendFailed: '메시지를 보내는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      stopFailed: '응답을 중지하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      loadConversationListFailed: '대화 목록을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
     },
   },
   settings: {
@@ -2174,6 +2182,15 @@ export default {
       placeholder: '디버깅 메시지 보내기',
       emptyCompare: '메시지를 보내어 대화 시작',
     },
+  },
+  workspace: {
+    confirmDelete: {
+      title: '이 항목을 삭제하시겠습니까?',
+      content: '이 항목을 삭제하면 관련된 모든 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.',
+    },
+    createdSuccessfully: '성공적으로 생성되었습니다',
+    saveFailed: '저장에 실패했습니다. 다시 시도해 주세요.',
+    deleteFailed: '삭제에 실패했습니다. 다시 시도해 주세요.',
   },
   codeAssistant: {
     title: 'Python 코드 생성 AI 어시스턴트',

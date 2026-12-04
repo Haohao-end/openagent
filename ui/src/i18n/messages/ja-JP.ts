@@ -75,6 +75,14 @@ export default {
       login: 'ログイン',
       oauthBindSuccess: '{provider} のリンクに成功しました',
       oauthBindSuccessFallback: 'サードパーティアカウントのリンクに成功しました',
+      oauthLoginRedirect: 'ログインに成功しました。リダイレクトします',
+      oauthBindRedirect: 'バインディングに成功しました。設定センターへ戻ります',
+    },
+    webApp: {
+      loadAppFailed: 'アプリの読み込みに失敗しました。後ほど再試行してください。',
+      sendFailed: 'メッセージの送信中に失敗しました。後ほど再試行してください。',
+      stopFailed: '応答の停止中に失敗しました。後ほど再試行してください。',
+      loadConversationListFailed: '会話リストの読み込みに失敗しました。後ほど再試行してください。',
     },
   },
   settings: {
@@ -1296,7 +1304,7 @@ export default {
       todoSummary: '{count} 件のToDo',
       totalSteps: '{count} 件の深層実行ステップ',
       title: '深層思考タイムライン',
-      empty: '深層思考タイムライン',
+      empty: '深層実行タイムライン',
       running: '実行中',
       generatedImages: '生成された画像',
       imageCount: '{count} 件の画像',
@@ -2177,6 +2185,15 @@ export default {
       placeholder: 'デバッグメッセージを送信',
       emptyCompare: 'メッセージを送信して会話を開始',
     },
+  },
+  workspace: {
+    confirmDelete: {
+      title: 'このアイテムを削除しますか?',
+      content: 'アイテムを削除すると、関連するデータがすべて永久に削除されます。この操作は元に戻せません。',
+    },
+    createdSuccessfully: '正常に作成されました',
+    saveFailed: '保存に失敗しました。再試行してください。',
+    deleteFailed: '削除に失敗しました。再試行してください。',
   },
   codeAssistant: {
     title: 'Python コード生成 AI アシスタント',

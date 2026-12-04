@@ -75,6 +75,14 @@ export default {
       login: '登录',
       oauthBindSuccess: '{provider} 绑定成功',
       oauthBindSuccessFallback: '第三方账号绑定成功',
+      oauthLoginRedirect: '登录成功，正在跳转',
+      oauthBindRedirect: '绑定成功，正在返回设置中心',
+    },
+    webApp: {
+      loadAppFailed: '加载应用失败，请稍后重试',
+      sendFailed: '发送消息失败，请稍后重试',
+      stopFailed: '停止响应失败，请稍后重试',
+      loadConversationListFailed: '加载会话列表失败，请稍后重试',
     },
   },
   settings: {
@@ -2162,5 +2170,14 @@ export default {
     functionRule: '• 函数名必须为 {code}',
     parameterRule: '• 使用 {code} 获取参数',
     returnRule: '• 返回字典对象，字段名需与输出参数一致',
+  },
+  workspace: {
+    confirmDelete: {
+      title: '确定删除该项目？',
+      content: '删除该项目后，相关的所有数据将被永久删除，无法恢复。',
+    },
+    createdSuccessfully: '创建工作流成功',
+    saveFailed: '保存失败，请稍后重试',
+    deleteFailed: '删除失败，请稍后重试',
   },
 }

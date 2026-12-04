@@ -22,6 +22,10 @@ import {
 } from '@/services/conversation'
 import { Message, Modal } from '@arco-design/web-vue'
 import { getErrorMessage } from '@/utils/error'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 export const useGetConversationMessagesWithPage = () => {
   // 1.定义hooks所需数据
   const loading = ref(false)
@@ -98,8 +102,8 @@ export const useGetConversationMessagesWithPage = () => {
 export const useDeleteConversation = () => {
   const handleDeleteConversation = (conversation_id: string, success_callback?: () => void) => {
     Modal.warning({
-      title: '要删除该会话么?',
-      content: '删除会话信息后，删除会话后，该会话下的所有聊天记录将被永远删除，无法找回。',
+      title: t('workspace.confirmDelete.title'),
+      content: t('workspace.confirmDelete.content'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -110,7 +114,7 @@ export const useDeleteConversation = () => {
           // 2.调用callback函数指定回调功能
           success_callback && success_callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, '删除会话失败，请稍后重试'))
+          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
           throw error
         }
       },

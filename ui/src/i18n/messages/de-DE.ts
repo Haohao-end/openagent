@@ -75,6 +75,14 @@ export default {
       login: 'Anmelden',
       oauthBindSuccess: '{provider} erfolgreich verknüpft',
       oauthBindSuccessFallback: 'Drittanbieter-Konto erfolgreich verknüpft',
+      oauthLoginRedirect: 'Login erfolgreich, Weiterleitung',
+      oauthBindRedirect: 'Verknüpfung erfolgreich, zurück zur Einstellungen',
+    },
+    webApp: {
+      loadAppFailed: 'App konnte nicht geladen werden. Bitte später erneut versuchen.',
+      sendFailed: 'Nachricht konnte nicht gesendet werden. Bitte später erneut versuchen.',
+      stopFailed: 'Antwort konnte nicht gestoppt werden. Bitte später erneut versuchen.',
+      loadConversationListFailed: 'Konversationsliste konnte nicht geladen werden. Bitte später erneut versuchen.',
     },
   },
   settings: {
@@ -2132,6 +2140,15 @@ export default {
       placeholder: 'Eine Debugging-Nachricht senden',
       emptyCompare: 'Senden Sie eine Nachricht, um die Konversation zu starten',
     },
+  },
+  workspace: {
+    confirmDelete: {
+      title: 'Diesen Artikel löschen?',
+      content: 'Wenn Sie diesen Artikel löschen, werden alle damit verbundenen Daten dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',
+    },
+    createdSuccessfully: 'Erfolgreich erstellt',
+    saveFailed: 'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.',
+    deleteFailed: 'Löschen fehlgeschlagen. Bitte versuchen Sie es erneut.',
   },
   codeAssistant: {
     title: 'KI-Assistent für Python-Codegenerierung',

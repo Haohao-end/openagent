@@ -226,7 +226,7 @@ npm run test:unit -- --run
 
 <img width="2560" height="1418" alt="OpenAgent Assistente Inicial" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de aplicativos de IA. A mesma superfície também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
+Use a página inicial como o ponto de entrada padrão do assistente para rotear perguntas dos usuários para os agentes públicos publicados mais relevantes através de A2A, ou descreva uma nova ideia em linguagem natural e acione a criação de aplicativos de IA. A mesma interface também suporta conversas com várias interações, prompts sugeridos, upload de imagens e entrada de áudio.
 
 ### 2. Workspace de App e Pesquisa Profunda
 
@@ -256,7 +256,7 @@ Crie fluxos de trabalho com nós como LLM, ferramenta, recuperação de conjunto
 
 <img width="2560" height="1418" alt="OpenAgent Gerenciamento de Conjuntos de Dados" src="https://github.com/user-attachments/assets/6f000681-db56-461a-bac9-a2dd5d6cd009" />
 
-Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou aplicativos de IA para comportamento habilitado por conhecimento.
+Crie conjuntos de dados, envie documentos, inspecione segmentos e conecte nós de recuperação em fluxos de trabalho ou aplicativos de IA para comportamento orientado a conhecimento.
 
 ### 5. Entrega OpenAPI
 

@@ -13,6 +13,10 @@ import {
 import { Message, Modal } from '@arco-design/web-vue'
 import type { CreateApiToolProviderRequest, UpdateApiToolProviderRequest } from '@/models/api-tool'
 import { getErrorMessage } from '@/utils/error'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 
 const notifyRequestError = (error: unknown, fallbackMessage: string) => {
   Message.error(getErrorMessage(error, fallbackMessage))
@@ -134,8 +138,8 @@ export const useGetApiToolProvidersWithPage = () => {
 export const useDeleteApiToolProvider = () => {
   const handleDelete = (provider_id: string, success_callback?: () => void) => {
     Modal.warning({
-      title: '删除这个工具?',
-      content: '删除工具是不可逆的。AI应用将无法再访问您的工具',
+      title: t('workspace.confirmDelete.title'),
+      content: t('workspace.confirmDelete.content'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -143,7 +147,7 @@ export const useDeleteApiToolProvider = () => {
           Message.success(resp.message)
           success_callback && success_callback()
         } catch (error: unknown) {
-          notifyRequestError(error, '删除插件失败，请稍后重试')
+          notifyRequestError(error, t('workspace.deleteFailed'))
           throw error
         }
       },
@@ -172,7 +176,7 @@ export const useUpdateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, '更新插件失败，请稍后重试')
+      return notifyRequestError(error, t('workspace.saveFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -197,7 +201,7 @@ export const useCreateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, '创建插件失败，请稍后重试')
+      return notifyRequestError(error, t('workspace.saveFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -222,7 +226,7 @@ export const useValidateOpenAPISchema = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, '校验 OpenAPI Schema 失败，请稍后重试')
+      return notifyRequestError(error, t('workspace.saveFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -248,10 +252,10 @@ export const useRegenerateIcon = () => {
       return resp.data.icon
     } catch (error: unknown) {
       if (requestId !== latestRequest) return
-      let errorMessage = '重新生成图标失败，请稍后重试'
+      let errorMessage = t('appStudio.createModal.regenerateIconFailed')
       const normalizedMessage = getErrorMessage(error, '')
       if (normalizedMessage.includes('API_KEY')) {
-        errorMessage = '图标生成服务暂时不可用，请联系管理员配置 API Key'
+        errorMessage = t('appStudio.createModal.iconServiceUnavailable')
       }
       if (shouldNotifyError()) Message.error(errorMessage)
       throw error
@@ -285,7 +289,7 @@ export const useGenerateIconPreview = () => {
     } catch (error: unknown) {
       if (requestId !== latestRequest) return
       if (shouldNotifyError()) {
-        Message.error(getErrorMessage(error, '生成图标失败，请稍后重试或手动上传图标'))
+        Message.error(getErrorMessage(error, t('appStudio.createModal.generateIconFailed')))
       }
       throw error
     } finally {

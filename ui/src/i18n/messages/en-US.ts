@@ -75,6 +75,14 @@ export default {
       login: 'Log In',
       oauthBindSuccess: '{provider} linked successfully',
       oauthBindSuccessFallback: 'Third-party account linked successfully',
+      oauthLoginRedirect: 'Login successful, redirecting now',
+      oauthBindRedirect: 'Binding successful, returning to Settings',
+    },
+    webApp: {
+      loadAppFailed: 'Failed to load the app. Please try again later.',
+      sendFailed: 'Failed to send message. Please try again later.',
+      stopFailed: 'Failed to stop the response. Please try again later.',
+      loadConversationListFailed: 'Failed to load the conversation list. Please try again later.',
     },
   },
   settings: {
@@ -2182,5 +2190,14 @@ export default {
     functionRule: '• The function name must be {code}',
     parameterRule: '• Use {code} to get parameters',
     returnRule: '• Return a dictionary and keep the field names consistent with the outputs',
+  },
+  workspace: {
+    confirmDelete: {
+      title: 'Delete this item?',
+      content: 'Deleting this item will permanently remove all associated data. This action cannot be undone.',
+    },
+    createdSuccessfully: 'Created successfully',
+    saveFailed: 'Failed to save. Please try again.',
+    deleteFailed: 'Failed to delete. Please try again.',
   },
 }

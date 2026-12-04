@@ -74,8 +74,16 @@ export default {
             logout: '登出',
             login: '登入',
             oauthBindSuccess: '{provider} 繫結成功',
-            oauthBindSuccessFallback: '第三方帳號繫結成功'
-        }
+            oauthBindSuccessFallback: '第三方帳號繫結成功',
+            oauthLoginRedirect: '登入成功，正在跳轉',
+            oauthBindRedirect: '繫結成功，正在返回設定中心',
+        },
+        webApp: {
+            loadAppFailed: '載入應用程式失敗，請稍後重試',
+            sendFailed: '發送訊息失敗，請稍後重試',
+            stopFailed: '停止回應失敗，請稍後重試',
+            loadConversationListFailed: '載入會話列表失敗，請稍後重試',
+        },
     },
     settings: {
         title: '設定中心',
@@ -2112,7 +2120,16 @@ export default {
             emptyCompare: '傳送一則訊息開始對話'
         }
     },
-    codeAssistant: {
+    workspace: {
+    confirmDelete: {
+      title: '確定刪除該項目?',
+      content: '刪除該項目後，相關的所有資料將被永久刪除，無法恢復。',
+    },
+    createdSuccessfully: '創建成功',
+    saveFailed: '保存失敗，請稍後重試',
+    deleteFailed: '刪除失敗，請稍後重試',
+  },
+  codeAssistant: {
       title: 'Python 程式碼生成 AI 助理',
       requestRequired: '請輸入需求描述',
       requestFailed: 'AI 請求失敗',

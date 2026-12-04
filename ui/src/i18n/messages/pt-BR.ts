@@ -74,8 +74,16 @@ export default {
             logout: 'Sair',
             login: 'Entrar',
             oauthBindSuccess: '{provider} vinculado com sucesso',
-            oauthBindSuccessFallback: 'Conta de terceiros vinculada com sucesso'
-        }
+            oauthBindSuccessFallback: 'Conta de terceiros vinculada com sucesso',
+            oauthLoginRedirect: 'Login bem-sucedido, redirecionando',
+            oauthBindRedirect: 'Vinculação bem-sucedida, voltando às Configurações',
+        },
+        webApp: {
+            loadAppFailed: 'Falha ao carregar o aplicativo. Tente novamente mais tarde.',
+            sendFailed: 'Falha ao enviar mensagem. Tente novamente mais tarde.',
+            stopFailed: 'Falha ao parar a resposta. Tente novamente mais tarde.',
+            loadConversationListFailed: 'Falha ao carregar a lista de conversas. Tente novamente mais tarde.',
+        },
     },
     settings: {
         title: 'Configurações',
@@ -1413,7 +1421,7 @@ export default {
             workflowActionFailed: 'A ação do fluxo de trabalho falhou. Tente novamente.',
             publishSharedSuccess: 'O aplicativo foi publicado e compartilhado com a loja.',
             publishUpdatedSuccess: 'A configuração do aplicativo foi atualizada.',
-            cancelPublishConfirmTitle: 'Despublicar este agente de aplicativo?',
+            cancelPublishConfirmTitle: 'Despublicar este aplicativo de agente?',
             cancelPublishConfirmContent: 'Após a despublicação, o aplicativo será removido da loja, e o WebApp e as publicações de canais sociais deixarão de funcionar.',
             cancelPublishSuccess: 'O aplicativo foi despublicado e removido da loja.',
             cancelPublishFailed: 'Falha ao cancelar a publicação do aplicativo',
@@ -2069,7 +2077,7 @@ export default {
                 openingQuestions: 'Perguntas de abertura ({count})',
                 noOpening: 'Nenhuma mensagem de abertura configurada',
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
-                speechToText: 'Transferência de fala para texto',
+                speechToText: 'Conversão de fala em texto',
                 textToSpeech: 'Conversão de texto para Fala',
                 reviewConfig: 'Revisar configuração'
             }
@@ -2112,7 +2120,16 @@ export default {
             emptyCompare: 'Envie uma mensagem para iniciar a conversa'
         }
     },
-    codeAssistant: {
+    workspace: {
+    confirmDelete: {
+      title: 'Excluir este item?',
+      content: 'Ao excluir este item, todos os dados associados serão removidos permanentemente. Esta ação não pode ser desfeita.',
+    },
+    createdSuccessfully: 'Criado com sucesso',
+    saveFailed: 'Falha ao salvar. Tente novamente.',
+    deleteFailed: 'Falha ao excluir. Tente novamente.',
+  },
+  codeAssistant: {
       title: 'Assistente de IA para Geração de Código Python',
       requestRequired: 'Descreva sua solicitação',
       requestFailed: 'Falha na solicitação de IA',

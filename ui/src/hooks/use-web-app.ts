@@ -3,6 +3,10 @@ import { getWebApp, getWebAppConversations, stopWebAppChat, webAppChat } from '@
 import type { WebAppChatRequest } from '@/models/web-app'
 import { Message } from '@arco-design/web-vue'
 import { getErrorMessage } from '@/utils/error'
+import { i18n } from '@/i18n'
+
+const t = (key: string, params?: Record<string, unknown>) =>
+  params ? i18n.global.t(key, params) : i18n.global.t(key)
 
 const runWithLoading = async <T>(
   loadingRef: { value: boolean },
@@ -37,7 +41,7 @@ export const useGetWebApp = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      Message.error(getErrorMessage(error, '加载应用失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('layout.webApp.loadAppFailed')))
       throw error
     } finally {
       if (requestId === latestRequest) loading.value = false
@@ -63,7 +67,7 @@ export const useWebAppChat = () => {
       await webAppChat(token, req, onData, signal)
     } catch (error: unknown) {
       if (signal?.aborted) return
-      Message.error(getErrorMessage(error, '发送消息失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('layout.webApp.sendFailed')))
       throw error
     } finally {
       loading.value = false
@@ -79,7 +83,7 @@ export const useStopWebAppChat = () => {
 
   // 2.定义停止WebApp对话处理器
   const handleStopWebAppChat = async (token: string, task_id: string) => {
-    await runWithLoading(loading, '停止响应失败，请稍后重试', async () => {
+    await runWithLoading(loading, t('layout.webApp.stopFailed'), async () => {
       await stopWebAppChat(token, task_id)
     })
   }
@@ -109,7 +113,7 @@ export const useGetAppConversations = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      Message.error(getErrorMessage(error, '加载会话列表失败，请稍后重试'))
+      Message.error(getErrorMessage(error, t('layout.webApp.loadConversationListFailed')))
       throw error
     } finally {
       if (requestId === latestRequest) loading.value = false

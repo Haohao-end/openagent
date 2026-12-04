@@ -65,8 +65,8 @@ describe('i18n semantic regression (v1.2.0)', () => {
       ['space.tools.aiFilled', 'Esquema OpenAPI preenchido por IA'],
       // 'copied' -> 'copiado'
       ['openapi.apiKeys.copiedSuccess', 'Chave da API copiada para a área de transferência'],
-      // 'planning process' -> 'processo de pensamento'
-      ['chat.thought.events.deepThinkingTooltip', 'Processo de pensamento profundo'],
+      // 'planning process' -> 'processo de pensamento profundo'
+      ['chat.thought.events.deepThinkingTooltip', 'Processo de planejamento de pensamento profundo'],
       // 'Recolher thinking' -> 'Recolher pensamento'
       ['chat.deepThinking.collapse', 'Recolher pensamento'],
       // 'Texto-to-speech' -> 'Conversão de texto para fala'
