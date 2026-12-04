@@ -152,7 +152,7 @@ export default {
       title: 'Geräte',
       description: 'Überprüfen Sie aktive Geräte, den jüngsten Anmeldeverlauf und Warnungen zu neuen IP-Risiken.',
       legacySessionCapableWarning:
-        ' Ihre aktuellen Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie “Andere Geräte abmelden” verwenden. Sie können aktuelle Sitzungen weiterhin einsehen und einzeln abmelden.',
+        'Ihre aktuellen Zugangsdaten sind veraltet. Melden Sie sich erneut an, bevor Sie „Andere Geräte abmelden“ verwenden. Sie können bestehende Sitzungen weiterhin einsehen und einzeln abmelden.',
       currentLegacyWarning:
         'Dieses Gerät verwendet noch veraltete Zugangsdaten, daher können die erste Anmeldezeit und die Ablaufzeit der Sitzung unvollständig angezeigt werden. Melden Sie sich erneut an, um alle Sitzungsdetails einzusehen.',
       latestUnusualLoginAlert:
@@ -167,7 +167,7 @@ export default {
       revoke: 'Abmelden',
       revokeOthers: 'Andere Geräte abmelden',
       currentCredentialLegacy:
-        ' Ihre aktuellen Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
+        'Ihre aktuellen Zugangsdaten sind veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
       noOtherSessions: 'Es gibt keine anderen aktiven Geräte',
       currentDeviceTag: 'Aktuelles Gerät',
       onlineSessionTag: 'Online-Sitzung',
@@ -1344,7 +1344,7 @@ export default {
       loading: 'Wird geladen',
       loadedAll: 'Alle Daten geladen',
       previewMode: 'Vorschau-Modus',
-      debuggedPassed: 'Durch Debugging bestätigt',
+      debuggedPassed: 'Debugging erfolgreich',
       addToMySpace: 'Zu meinem Bereich hinzufügen',
       loadGraphFailed: 'Der Workflow-Graph konnte nicht geladen werden',
     },
@@ -1454,7 +1454,7 @@ export default {
       addToMySpaceFailed: 'Hinzufügen fehlgeschlagen',
       workflowIdMissing: 'Workflow-ID fehlt und kann nicht hinzugefügt werden',
       addToMySpaceSuccess: 'Zu meinem Bereich hinzugefügt: {name}',
-      debuggedPassed: 'Durch Debugging bestätigt',
+      debuggedPassed: 'Debugging erfolgreich',
       notDebugged: 'Nicht durch Debugging bestätigt',
     },
     detail: {
@@ -2142,39 +2142,49 @@ export default {
     },
   },
   workspace: {
+    generateIconFailed: 'Das Symbol konnte nicht generiert werden. Bitte versuchen Sie es später erneut oder laden Sie ein Symbol manuell hoch.',
     workflow: {
+      deleteFailed: 'Der Workflow konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Diesen Workflow löschen?',
       deleteContent:
-        'Nach dem Löschen des Workflows können die veröffentlichte WebApp, die OpenAPI und die verbundenen Social-Media-Plattformen den Workflow nicht mehr verwenden. Wenn Sie den Workflow pausieren möchten, können Sie die Unveröffentlichungsfunktion verwenden.',
+        'Nach dem Löschen des Workflows können veröffentlichte Web-Apps, öffentliche APIs und verbundene Social-Media-Plattformen ihn nicht mehr verwenden. Wenn Sie den Workflow nur vorübergehend aussetzen möchten, heben Sie seine Veröffentlichung auf.',
       createdSuccessfully: 'Workflow erfolgreich erstellt',
     },
     dataset: {
+      deleteFailed: 'Der Datensatz konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Diesen Datensatz löschen?',
       deleteContent:
         'Nach dem Löschen des Datensatzes können ihn abhängige Anwendungen nicht mehr verwenden, und alle Prompt-Konfigurationen und Dokumente werden dauerhaft gelöscht.',
     },
     document: {
+      deleteFailed: 'Das Dokument konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
+      updateStatusFailed: 'Der Dokumentstatus konnte nicht aktualisiert werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Dieses Dokument löschen?',
       deleteContent:
-        'Nach dem Löschen des Dokuments kann es nicht mehr aus dem Knowledge-Base-Datensatz oder der Vektor-Datenbank abgerufen werden. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+        'Nach dem Löschen des Dokuments kann es nicht mehr aus der Wissensdatenbank oder Vektordatenbank abgerufen werden. Um es vorübergehend von der Suche auszuschließen, deaktivieren Sie es stattdessen.',
     },
     segment: {
+      deleteFailed: 'Das Dokumentsegment konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
+      updateStatusFailed: 'Der Status des Dokumentsegments konnte nicht aktualisiert werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Dieses Dokumentsegment löschen?',
       deleteContent:
-        'Nach dem Löschen des Dokumentsegments kann es nicht mehr aus dem Knowledge-Base-Datensatz oder der Vektor-Datenbank abgerufen werden. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+        'Nach dem Löschen des Dokumentsegments kann es nicht mehr aus der Wissensdatenbank oder Vektordatenbank abgerufen werden. Um es vorübergehend von der Suche auszuschließen, deaktivieren Sie es stattdessen.',
     },
     conversation: {
+      deleteFailed: 'Die Konversation konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Diese Konversation löschen?',
       deleteContent:
         'Nach dem Löschen der Konversation werden alle Chat-Protokolle dieser Konversation dauerhaft gelöscht und können nicht wiederhergestellt werden.',
     },
     apiKey: {
+      deleteFailed: 'Der API-Schlüssel konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Diesen API-Schlüssel löschen?',
       deleteContent:
-        'Nach dem Löschen des API-Schlüssels kann dieser nicht mehr zum Zugriff auf Agents in Ihrem OpenAgent-Persönlichen Raum verwendet werden. Diese Aktion kann nicht rückgängig gemacht werden. Um den Zugriff vorübergehend auszusetzen, deaktivieren Sie stattdessen den Schlüssel.',
+        'Nach dem Löschen kann dieser API-Schlüssel nicht mehr für den Zugriff auf Agenten in Ihrem persönlichen OpenAgent-Arbeitsbereich verwendet werden. Dieser Vorgang kann nicht rückgängig gemacht werden. Deaktivieren Sie den Schlüssel, wenn Sie den Zugriff nur vorübergehend aussetzen möchten.',
       createdSuccessfully: 'API-Schlüssel erfolgreich erstellt',
     },
     tool: {
+      deleteFailed: 'Das Plugin konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut.',
       deleteTitle: 'Dieses Werkzeug löschen?',
       deleteContent: 'Das Löschen eines Werkzeugs ist irreversibel. KI-Anwendungen können Ihr Werkzeug nicht mehr verwenden.',
       validateOpenAPISchema: {

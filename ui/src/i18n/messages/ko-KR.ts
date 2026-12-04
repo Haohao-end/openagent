@@ -713,7 +713,7 @@ export default {
     errorCopyFailed: '오류 세부 정보를 복사하지 못했습니다',
     running: '워크플로우 실행 중',
     runFailed: '워크플로우 실패',
-    runSuccess: '완료',
+    runSuccess: '실행 성공',
     startRun: '시작',
     input: '입력',
     output: '출력',
@@ -752,7 +752,7 @@ export default {
     addVariableSuccess: '변수 추가 완료',
     addExtractorFieldSuccess: '추출 필드 추가 완료',
     keepAtLeastOneExtractor: '최소 1개의 추출 필드를 유지하세요',
-    previewNodeSuccess: '노드 [{name}] 실행 완료',
+    previewNodeSuccess: '노드 [{name}] 실행 성공',
     totalConsumption: '총 소비',
     totalTime: '총 시간',
     toolConsumption: '플러그인 소비',
@@ -2184,39 +2184,49 @@ export default {
     },
   },
   workspace: {
+    generateIconFailed: '아이콘 생성에 실패했습니다. 나중에 다시 시도하거나 아이콘을 직접 업로드하세요.',
     workflow: {
+      deleteFailed: '워크플로우 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 워크플로우를 삭제하시겠습니까?',
       deleteContent:
         '워크플로우를 삭제하면 공개된 WebApp, 개방 API 및 연결된 소셜 미디어 플랫폼에서 이 워크플로우를 사용할 수 없습니다. 워크플로우를 일시 중지하려면 취소 게시 기능을 사용할 수 있습니다.',
       createdSuccessfully: '워크플로우가 생성되었습니다',
     },
     dataset: {
+      deleteFailed: '데이터셋 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '데이터셋을 삭제하시겠습니까?',
       deleteContent:
         '데이터셋을 삭제하면 연결된 애플리케이션에서 해당 데이터셋을 더 이상 사용할 수 없으며, 모든 프롬프트 설정과 문서가 영구적으로 삭제됩니다.',
     },
     document: {
+      deleteFailed: '문서 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
+      updateStatusFailed: '문서 상태 업데이트에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 문서를 삭제하시겠습니까?',
       deleteContent:
-        '문서를 삭제하면 데이터셋/벡터 데이터베이스에서 이 문서를 검색할 수 없으며, 일시적으로 검색을 닫으려면 비활성화 기능을 선택할 수 있습니다.',
+        '문서를 삭제하면 데이터셋이나 벡터 데이터베이스에서 해당 문서를 검색할 수 없습니다. 일시적으로 검색 대상에서 제외하려면 문서를 비활성화하세요.',
     },
     segment: {
+      deleteFailed: '문서 세그먼트 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
+      updateStatusFailed: '문서 세그먼트 상태 업데이트에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 문서 세그먼트를 삭제하시겠습니까?',
       deleteContent:
-        '문서 세그먼트를 삭제하면 데이터셋/벡터 데이터베이스에서 이 세그먼트를 검색할 수 없으며, 일시적으로 검색을 닫으려면 비활성화 기능을 선택할 수 있습니다.',
+        '문서 세그먼트를 삭제하면 데이터셋이나 벡터 데이터베이스에서 해당 세그먼트를 검색할 수 없습니다. 일시적으로 검색 대상에서 제외하려면 세그먼트를 비활성화하세요.',
     },
     conversation: {
+      deleteFailed: '대화 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 대화를 삭제하시겠습니까?',
       deleteContent:
         '대화를 삭제하면 해당 대화의 모든 채팅 기록이 영구적으로 삭제되며 복구할 수 없습니다.',
     },
     apiKey: {
+      deleteFailed: 'API 키 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 API 키를 삭제하시겠습니까?',
       deleteContent:
-        'API 키를 삭제하면 해당 키는 OpenAgent 개인 공간의 Agent에 다시 사용할 수 없습니다. 이 작업은 되돌릴 수 없습니다. 일시적으로 접근을 중지하려면 키를 비활성화하세요.',
+        'API 키를 삭제하면 해당 키로 OpenAgent 개인 공간의 에이전트에 접근할 수 없습니다. 이 작업은 되돌릴 수 없습니다. 접근을 일시적으로 중지하려면 키를 비활성화하세요.',
       createdSuccessfully: 'API 키가 생성되었습니다',
     },
     tool: {
+      deleteFailed: '플러그인 삭제에 실패했습니다. 나중에 다시 시도해 주세요.',
       deleteTitle: '이 도구를 삭제하시겠습니까?',
       deleteContent: '도구 삭제는 되돌릴 수 없습니다. AI 애플리케이션에서 도구에 액세스할 수 없게 됩니다.',
       validateOpenAPISchema: {

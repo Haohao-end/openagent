@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import * as ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import zhCN from '@/i18n/messages/zh-CN'
 import enUS from '@/i18n/messages/en-US'
@@ -209,5 +211,36 @@ describe('i18n hook static translation keys', () => {
       const value = entries.get(key)
       expect(value, `${locale} key "${key}"`).toBeDefined()
     })
+  })
+})
+
+describe('actual hook translation references', () => {
+  const files = [
+    'use-workflow.ts', 'use-dataset.ts', 'use-conversation.ts',
+    'use-api-key.ts', 'use-tool.ts', 'use-web-app.ts', 'use-oauth.ts',
+  ]
+
+  it.each(files)('checks every static translation call in %s', (file) => {
+    const source = readFileSync(new URL('../../hooks/' + file, import.meta.url), 'utf8')
+    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
+    const keys = new Set<string>()
+    function visit(node: ts.Node) {
+      if (ts.isCallExpression(node)) {
+        const name = node.expression.getText(ast)
+        const arg = node.arguments[0]
+        if ((name === 't' || name === 'i18n.global.t') && arg && ts.isStringLiteralLike(arg)) {
+          keys.add(arg.text)
+        }
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(ast)
+    expect(keys.size).toBeGreaterThan(0)
+    for (const locale of SUPPORTED_LOCALES) {
+      const entries = collectEntries(MESSAGE_MAP[locale])
+      for (const key of keys) {
+        expect(entries.get(key), locale + ':' + key).toBeTruthy()
+      }
+    }
   })
 })

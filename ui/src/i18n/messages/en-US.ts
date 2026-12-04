@@ -1344,7 +1344,7 @@ export default {
       loading: 'Loading',
       loadedAll: 'All data loaded',
       previewMode: 'Preview Mode',
-      debuggedPassed: 'Debugged',
+      debuggedPassed: 'Debugging successful',
       addToMySpace: 'Add to My Space',
       loadGraphFailed: 'Failed to load the workflow graph',
     },
@@ -1454,7 +1454,7 @@ export default {
       addToMySpaceFailed: 'Failed to add',
       workflowIdMissing: 'Workflow ID is missing and cannot be added',
       addToMySpaceSuccess: 'Added to My Space: {name}',
-      debuggedPassed: 'Debugged',
+      debuggedPassed: 'Debugging successful',
       notDebugged: 'Not debugged',
     },
     detail: {
@@ -2192,39 +2192,49 @@ export default {
     returnRule: '• Return a dictionary and keep the field names consistent with the outputs',
   },
   workspace: {
+    generateIconFailed: 'Failed to generate the icon. Please try again later or upload an icon manually.',
     workflow: {
+      deleteFailed: 'Failed to delete the workflow. Please try again later.',
       deleteTitle: 'Delete this workflow?',
       deleteContent:
         'After deleting the workflow, the published WebApp, OpenAPI, and associated social media platforms will no longer be able to use it. If you need to pause the workflow, you can use the unpublish feature.',
       createdSuccessfully: 'Workflow created successfully',
     },
     dataset: {
+      deleteFailed: 'Failed to delete the dataset. Please try again later.',
       deleteTitle: 'Delete this dataset?',
       deleteContent:
         'After deleting the dataset, apps that rely on it will no longer be able to use it, and all prompt configurations and documents will be permanently deleted.',
     },
     document: {
+      deleteFailed: 'Failed to delete the document. Please try again later.',
+      updateStatusFailed: 'Failed to update the document status. Please try again later.',
       deleteTitle: 'Delete this document?',
       deleteContent:
         'After deleting the document, the dataset/vector database will no longer be able to retrieve it. If you need to temporarily disable retrieval, you can use the disable feature.',
     },
     segment: {
+      deleteFailed: 'Failed to delete the document segment. Please try again later.',
+      updateStatusFailed: 'Failed to update the document segment status. Please try again later.',
       deleteTitle: 'Delete this document segment?',
       deleteContent:
         'After deleting the document segment, the dataset/vector database will no longer be able to retrieve it. If you need to temporarily disable retrieval, you can use the disable feature.',
     },
     conversation: {
+      deleteFailed: 'Failed to delete the conversation. Please try again later.',
       deleteTitle: 'Delete this conversation?',
       deleteContent:
         'Once this conversation is deleted, all chat records under it will be permanently deleted and cannot be recovered.',
     },
     apiKey: {
+      deleteFailed: 'Failed to delete the API key. Please try again later.',
       deleteTitle: 'Delete this API key?',
       deleteContent:
         'Once this API key is deleted, it can no longer be used to access agents in your OpenAgent personal workspace. This action cannot be undone. To suspend access temporarily, disable the key instead.',
       createdSuccessfully: 'API key created successfully',
     },
     tool: {
+      deleteFailed: 'Failed to delete the plugin. Please try again later.',
       deleteTitle: 'Delete this tool?',
       deleteContent: 'Deleting a tool is irreversible. AI applications will no longer be able to access your tool.',
       validateOpenAPISchema: {

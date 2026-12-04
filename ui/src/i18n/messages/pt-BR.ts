@@ -2121,39 +2121,49 @@ export default {
         }
     },
     workspace: {
+    generateIconFailed: 'Falha ao gerar o ícone. Tente novamente mais tarde ou envie um ícone manualmente.',
     workflow: {
+      deleteFailed: 'Falha ao excluir o fluxo de trabalho. Tente novamente mais tarde.',
       deleteTitle: 'Excluir este fluxo de trabalho?',
       deleteContent:
         'Após excluir o fluxo de trabalho, a WebApp publicada, a OpenAPI e as plataformas de mídia social associadas não poderão mais usá-lo. Se precisar pausar o fluxo de trabalho, pode usar a função de despublicação.',
       createdSuccessfully: 'Fluxo de trabalho criado com sucesso',
     },
     dataset: {
+      deleteFailed: 'Falha ao excluir o conjunto de dados. Tente novamente mais tarde.',
       deleteTitle: 'Excluir este conjunto de dados?',
       deleteContent:
         'Após excluir o conjunto de dados, os aplicativos que dependem dele não poderão mais usá-lo, e todas as configurações de prompt e documentos serão excluídos permanentemente.',
     },
     document: {
+      deleteFailed: 'Falha ao excluir o documento. Tente novamente mais tarde.',
+      updateStatusFailed: 'Falha ao atualizar o status do documento. Tente novamente mais tarde.',
       deleteTitle: 'Excluir este documento?',
       deleteContent:
         'Após excluir o documento, o conjunto de dados/banco de vetores não poderá mais recuperá-lo. Se precisar desativar temporariamente a recuperação, pode usar a função de desabilitar.',
     },
     segment: {
+      deleteFailed: 'Falha ao excluir o segmento do documento. Tente novamente mais tarde.',
+      updateStatusFailed: 'Falha ao atualizar o status do segmento. Tente novamente mais tarde.',
       deleteTitle: 'Excluir este segmento do documento?',
       deleteContent:
         'Após excluir o segmento do documento, o conjunto de dados/banco de vetores não poderá mais recuperá-lo. Se precisar desativar temporariamente a recuperação, pode usar a função de desabilitar.',
     },
     conversation: {
+      deleteFailed: 'Falha ao excluir a conversa. Tente novamente mais tarde.',
       deleteTitle: 'Excluir esta conversa?',
       deleteContent:
         'Após excluir a conversa, todos os registros de chat desta conversa serão permanentemente excluídos e não poderão ser recuperados.',
     },
     apiKey: {
+      deleteFailed: 'Falha ao excluir a chave de API. Tente novamente mais tarde.',
       deleteTitle: 'Excluir esta chave de API?',
       deleteContent:
-        'Após excluir a chave de API, essa chave não poderá mais ser usada para acessar Agents no espaço pessoal OpenAgent. Esta ação não pode ser desfeita. Para suspender o acesso temporariamente, desative a chave.',
+        'Após excluir esta chave de API, ela não poderá mais ser usada para acessar os agentes do seu espaço pessoal no OpenAgent. Esta ação não pode ser desfeita. Para suspender o acesso temporariamente, desative a chave.',
       createdSuccessfully: 'Chave de API criada com sucesso',
     },
     tool: {
+      deleteFailed: 'Falha ao excluir o plugin. Tente novamente mais tarde.',
       deleteTitle: 'Excluir esta ferramenta?',
       deleteContent: 'Excluir uma ferramenta é irreversível. Aplicativos de IA não poderão mais acessar sua ferramenta.',
       validateOpenAPISchema: {

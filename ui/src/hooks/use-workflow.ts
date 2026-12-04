@@ -209,7 +209,7 @@ export const useDeleteWorkflow = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.workflow.deleteFailed')))
           throw error
         }
       },
@@ -294,7 +294,7 @@ export const useUpdateDraftGraph = () => {
       is_notify && Message.success(resp.message)
       return true
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('workspace.saveFailed')))
+      Message.error(getErrorMessage(error, t('workflowEditor.workflowModal.saveFailed')))
       return false
     } finally {
       loading.value = false
@@ -465,7 +465,7 @@ export const useGenerateIconPreview = () => {
       icon.value = resp.data.icon
       return resp.data.icon
     } catch (error: unknown) {
-      if (shouldNotifyError()) Message.error(getErrorMessage(error, t('appStudio.createModal.generateIconFailed')))
+      if (shouldNotifyError()) Message.error(getErrorMessage(error, t('workspace.generateIconFailed')))
       throw error
     } finally {
       loading.value = false

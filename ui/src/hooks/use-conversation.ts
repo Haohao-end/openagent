@@ -114,7 +114,7 @@ export const useDeleteConversation = () => {
           // 2.调用callback函数指定回调功能
           success_callback && success_callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.conversation.deleteFailed')))
           throw error
         }
       },

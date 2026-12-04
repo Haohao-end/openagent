@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Message, Modal } from '@arco-design/web-vue'
+import { i18n, getAppLocale, setAppLocale, SUPPORTED_LOCALES } from '@/i18n'
 
 const mocks = vi.hoisted(() => ({
   createApiKey: vi.fn(),
@@ -363,12 +364,32 @@ describe('useCreateApiKey race condition', () => {
     resolve2({ message: 'created second', data: { api_key: 'key-2' } })
     const res2 = await req2
     expect(res2).toBe('key-2')
-    expect(Message.success).toHaveBeenCalledWith('created second')
+    expect(Message.success).toHaveBeenCalledWith(i18n.global.t('workspace.apiKey.createdSuccessfully'))
     expect(loading.value).toBe(false)
 
     resolve1({ message: 'created first', data: { api_key: 'key-1' } })
     const res1 = await req1
     expect(res1).toBeUndefined()
-    expect(Message.success).not.toHaveBeenCalledWith('created first')
+    expect(Message.success).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('API key creation localization', () => {
+  it.each(SUPPORTED_LOCALES)('uses the selected locale %s', async (locale) => {
+    const previous = getAppLocale()
+    try {
+      vi.clearAllMocks()
+      setAppLocale(locale)
+      mocks.createApiKey.mockResolvedValueOnce({
+        message: '创建成功',
+        data: { api_key: 'test-key' },
+      })
+      const { handleCreateApiKey } = useCreateApiKey()
+      expect(await handleCreateApiKey({ remark: 'test', is_active: true })).toBe('test-key')
+      expect(i18n.global.te('workspace.apiKey.createdSuccessfully', locale)).toBe(true)
+      expect(Message.success).toHaveBeenCalledWith(i18n.global.t('workspace.apiKey.createdSuccessfully'))
+    } finally {
+      setAppLocale(previous)
+    }
   })
 })

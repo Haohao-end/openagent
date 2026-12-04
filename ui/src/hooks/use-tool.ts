@@ -147,7 +147,7 @@ export const useDeleteApiToolProvider = () => {
           Message.success(resp.message)
           success_callback && success_callback()
         } catch (error: unknown) {
-          notifyRequestError(error, t('workspace.deleteFailed'))
+          notifyRequestError(error, t('workspace.tool.deleteFailed'))
           throw error
         }
       },
@@ -289,7 +289,7 @@ export const useGenerateIconPreview = () => {
     } catch (error: unknown) {
       if (requestId !== latestRequest) return
       if (shouldNotifyError()) {
-        Message.error(getErrorMessage(error, t('appStudio.createModal.generateIconFailed')))
+        Message.error(getErrorMessage(error, t('workspace.generateIconFailed')))
       }
       throw error
     } finally {

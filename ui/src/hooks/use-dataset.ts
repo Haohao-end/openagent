@@ -110,7 +110,7 @@ export const useDeleteDataset = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.dataset.deleteFailed')))
           throw error
         }
       },
@@ -268,7 +268,7 @@ export const useDeleteDocument = () => {
           Message.success(resp.message)
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.document.deleteFailed')))
           throw error
         }
       },
@@ -290,7 +290,7 @@ export const useUpdateDocumentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('space.datasets.saveFailed')))
+      Message.error(getErrorMessage(error, t('workspace.document.updateStatusFailed')))
       throw error
     }
   }
@@ -401,7 +401,7 @@ export const useDeleteSegment = () => {
           Message.success(resp.message)
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.segment.deleteFailed')))
           throw error
         }
       },
@@ -424,7 +424,7 @@ export const useUpdateSegmentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('space.datasets.documents.segmentsModal.saveFailed')))
+      Message.error(getErrorMessage(error, t('workspace.segment.updateStatusFailed')))
       throw error
     }
   }
@@ -642,7 +642,7 @@ export const useUpdateDocumentName = () => {
     dataset_id: string,
     document_id: string,
     name: string,
-    fallbackMessage = t('workspace.saveFailed'),
+    fallbackMessage = t('space.datasets.documents.renameModal.saveFailed'),
   ) => {
     try {
       loading.value = true
@@ -705,7 +705,7 @@ export const useGenerateIconPreview = () => {
       return resp.data.icon
     } catch (error: unknown) {
       if (shouldNotifyError()) {
-        Message.error(getErrorMessage(error, t('appStudio.createModal.generateIconFailed')))
+        Message.error(getErrorMessage(error, t('workspace.generateIconFailed')))
       }
       throw error
     } finally {

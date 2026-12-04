@@ -101,7 +101,7 @@ export const useDeleteApiKey = () => {
           // 2.调用callback函数指定回调功能
           callback && callback()
         } catch (error: unknown) {
-          Message.error(getErrorMessage(error, t('workspace.deleteFailed')))
+          Message.error(getErrorMessage(error, t('workspace.apiKey.deleteFailed')))
           throw error
         }
       },
@@ -182,7 +182,7 @@ export const useCreateApiKey = () => {
       loading.value = true
       const resp = await createApiKey(req)
       if (requestId !== latestRequest) return
-      Message.success(resp.message || t('workspace.apiKey.createdSuccessfully'))
+      Message.success(t('workspace.apiKey.createdSuccessfully'))
       return String(resp.data?.api_key || '')
     } catch (error) {
       if (requestId !== latestRequest) return
