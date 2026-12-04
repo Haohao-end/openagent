@@ -1351,7 +1351,7 @@ export default {
       loading: '로딩 중',
       loadedAll: '모든 데이터 로드 완료',
       previewMode: '미리보기 모드',
-      debuggedPassed: '디버깅 완료',
+      debuggedPassed: '디버깅 통과',
       addToMySpace: '내 공간에 추가',
       loadGraphFailed: '워크플로우 그래프 로드에 실패했습니다',
     },
@@ -1461,7 +1461,7 @@ export default {
       addToMySpaceFailed: '추가에 실패했습니다',
       workflowIdMissing: '워크플로우 ID 가 누락되어 추가할 수 없습니다',
       addToMySpaceSuccess: '내 공간에 추가: {name}',
-      debuggedPassed: '디버깅 완료',
+      debuggedPassed: '디버깅 통과',
       notDebugged: '디버깅되지 않음',
     },
     detail: {
@@ -2184,11 +2184,45 @@ export default {
     },
   },
   workspace: {
-    confirmDelete: {
-      title: '이 항목을 삭제하시겠습니까?',
-      content: '이 항목을 삭제하면 관련된 모든 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.',
+    workflow: {
+      deleteTitle: '이 워크플로우를 삭제하시겠습니까?',
+      deleteContent:
+        '워크플로우를 삭제하면 공개된 WebApp, 개방 API 및 연결된 소셜 미디어 플랫폼에서 이 워크플로우를 사용할 수 없습니다. 워크플로우를 일시 중지하려면 취소 게시 기능을 사용할 수 있습니다.',
     },
-    createdSuccessfully: '성공적으로 생성되었습니다',
+    dataset: {
+      deleteTitle: '데이터셋을 삭제하시겠습니까?',
+      deleteContent:
+        '데이터셋을 삭제하면 해당 데이터셋에 연결된 애플리케이션은 더 이상 사용할 수 없으며, 모든 프롬프트 구성과 문서가 영구적으로 삭제됩니다.',
+    },
+    document: {
+      deleteTitle: '이 문서를 삭제하시겠습니까?',
+      deleteContent:
+        '문서를 삭제하면 데이터셋/벡터 데이터베이스에서 이 문서를 검색할 수 없으며, 일시적으로 검색을 닫으려면 비활성화 기능을 선택할 수 있습니다.',
+    },
+    segment: {
+      deleteTitle: '이 문서 세그먼트를 삭제하시겠습니까?',
+      deleteContent:
+        '문서 세그먼트를 삭제하면 데이터셋/벡터 데이터베이스에서 이 세그먼트를 검색할 수 없으며, 일시적으로 검색을 닫으려면 비활성화 기능을 선택할 수 있습니다.',
+    },
+    conversation: {
+      deleteTitle: '이 대화을 삭제하시겠습니까?',
+      deleteContent:
+        '대화를 삭제하면 해당 대화의 모든 채팅 기록이 영구적으로 삭제되며 복구할 수 없습니다.',
+    },
+    apiKey: {
+      deleteTitle: '이 API 키를 삭제하시겠습니까?',
+      deleteContent:
+        'API 키를 삭제하면 OpenAgent 개인 공간의 모든 Agent에 액세스할 수 없으며 복구할 수 없습니다. 일시적으로 닫으려면 비활성화 기능을 사용하세요.',
+    },
+    tool: {
+      deleteTitle: '이 도구를 삭제하시겠습니까?',
+      deleteContent: '도구 삭제는 되돌릴 수 없습니다. AI 애플리케이션에서 도구에 액세스할 수 없게 됩니다.',
+      validateOpenAPISchema: {
+        failed: 'OpenAPI Schema 검증에 실패했습니다. 나중에 다시 시도해 주세요.',
+      },
+      updateFailed: '플러그인 업데이트에 실패했습니다. 나중에 다시 시도해 주세요.',
+      createFailed: '플러그인 생성에 실패했습니다. 나중에 다시 시도해 주세요.',
+    },
     saveFailed: '저장에 실패했습니다. 다시 시도해 주세요.',
     deleteFailed: '삭제에 실패했습니다. 다시 시도해 주세요.',
   },

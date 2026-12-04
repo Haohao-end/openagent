@@ -138,8 +138,8 @@ export const useGetApiToolProvidersWithPage = () => {
 export const useDeleteApiToolProvider = () => {
   const handleDelete = (provider_id: string, success_callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.tool.deleteTitle'),
+      content: t('workspace.tool.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -176,7 +176,7 @@ export const useUpdateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('workspace.saveFailed'))
+      return notifyRequestError(error, t('tool.updateFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -201,7 +201,7 @@ export const useCreateApiToolProvider = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('workspace.saveFailed'))
+      return notifyRequestError(error, t('tool.createFailed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }
@@ -226,7 +226,7 @@ export const useValidateOpenAPISchema = () => {
       return true
     } catch (error: unknown) {
       if (requestId !== latestRequest) return false
-      return notifyRequestError(error, t('workspace.saveFailed'))
+      return notifyRequestError(error, t('tool.validateOpenAPISchema.failed'))
     } finally {
       if (requestId === latestRequest) loading.value = false
     }

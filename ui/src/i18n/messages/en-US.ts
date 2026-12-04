@@ -2192,11 +2192,45 @@ export default {
     returnRule: '• Return a dictionary and keep the field names consistent with the outputs',
   },
   workspace: {
-    confirmDelete: {
-      title: 'Delete this item?',
-      content: 'Deleting this item will permanently remove all associated data. This action cannot be undone.',
+    workflow: {
+      deleteTitle: 'Delete this workflow?',
+      deleteContent:
+        'After deleting the workflow, the published WebApp, OpenAPI, and associated social media platforms will no longer be able to use it. If you need to pause the workflow, you can use the unpublish feature.',
     },
-    createdSuccessfully: 'Created successfully',
+    dataset: {
+      deleteTitle: 'Delete this dataset?',
+      deleteContent:
+        'After deleting the dataset, apps that rely on it will no longer be able to use it, and all prompt configurations and documents will be permanently deleted.',
+    },
+    document: {
+      deleteTitle: 'Delete this document?',
+      deleteContent:
+        'After deleting the document, the dataset/vector database will no longer be able to retrieve it. If you need to temporarily disable retrieval, you can use the disable feature.',
+    },
+    segment: {
+      deleteTitle: 'Delete this document segment?',
+      deleteContent:
+        'After deleting the document segment, the dataset/vector database will no longer be able to retrieve it. If you need to temporarily disable retrieval, you can use the disable feature.',
+    },
+    conversation: {
+      deleteTitle: 'Delete this conversation?',
+      deleteContent:
+        'After deleting the conversation, all chat records under this conversation will be permanently deleted and cannot be recovered.',
+    },
+    apiKey: {
+      deleteTitle: 'Delete this API key?',
+      deleteContent:
+        'After deleting the API key, you will not be able to access all Agents in the OpenAgent personal space with it, and it cannot be recovered. If you need temporary closure, please use the disable feature.',
+    },
+    tool: {
+      deleteTitle: 'Delete this tool?',
+      deleteContent: 'Deleting a tool is irreversible. AI applications will no longer be able to access your tool.',
+      validateOpenAPISchema: {
+        failed: 'Failed to validate OpenAPI Schema. Please try again later.',
+      },
+      updateFailed: 'Failed to update the plugin. Please try again later.',
+      createFailed: 'Failed to create the plugin. Please try again later.',
+    },
     saveFailed: 'Failed to save. Please try again.',
     deleteFailed: 'Failed to delete. Please try again.',
   },

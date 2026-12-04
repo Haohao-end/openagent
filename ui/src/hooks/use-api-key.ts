@@ -90,8 +90,8 @@ export const useGetApiKeysWithPage = () => {
 export const useDeleteApiKey = () => {
   const handleDeleteApiKey = (api_key_id: string, callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.apiKey.deleteTitle'),
+      content: t('workspace.apiKey.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -182,7 +182,7 @@ export const useCreateApiKey = () => {
       loading.value = true
       const resp = await createApiKey(req)
       if (requestId !== latestRequest) return
-      Message.success(resp.message || t('workspace.createdSuccessfully'))
+      Message.success(resp.message || t('workspace.apiKey.createdSuccessfully'))
       return String(resp.data?.api_key || '')
     } catch (error) {
       if (requestId !== latestRequest) return

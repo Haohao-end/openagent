@@ -117,7 +117,7 @@ export const useCreateWorkflow = () => {
       if (requestId !== latestRequest) return
 
       // 4.创建成功提示并跳转页面
-      Message.success(t('workspace.createdSuccessfully'))
+      Message.success(t('workspace.workflow.createdSuccessfully'))
       if (!shouldNavigate()) return
       await router.push({
         name: 'space-workflows-detail',
@@ -147,7 +147,7 @@ export const useUpdateWorkflow = () => {
   // 2.定义更新工作流处理器
   const handleUpdateWorkflow = async (workflow_id: string, req: UpdateWorkflowRequest) => {
     if (!isValidWorkflowToolCallName(req.tool_call_name)) {
-      throw new Error('英文名称仅支持字母、数字和下划线，且以字母/下划线为开头')
+      throw new Error(t('workflowEditor.workflowModal.toolCallNameRule'))
     }
 
     const requestId = ++latestRequest
@@ -198,8 +198,8 @@ export const useGetWorkflow = () => {
 export const useDeleteWorkflow = () => {
   const handleDeleteWorkflow = (workflow_id: string, callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.workflow.deleteTitle'),
+      content: t('workspace.workflow.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {

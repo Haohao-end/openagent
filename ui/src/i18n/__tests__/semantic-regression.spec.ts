@@ -80,7 +80,7 @@ describe('i18n semantic regression (v1.2.0)', () => {
       // 'Publicando' was wrong for 发布配置 — should be 'Configuração de publicação'
       ['appStudio.shell.tabs.publishing', 'Configuração de publicação'],
       // 'Depurarged' -> 'Depuração concluída'
-      ['store.workflows.debuggedPassed', 'Depuração concluída'],
+      ['store.workflows.debuggedPassed', 'Depuração bem-sucedida'],
       // 'Editarado' -> 'Editado'
       ['space.tools.recentEdited', 'Editado recentemente'],
       // 'Enviared At' -> 'Enviado às'

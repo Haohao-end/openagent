@@ -1331,7 +1331,7 @@ export default {
             loading: 'Carregando',
             loadedAll: 'Todos data loaded',
             previewMode: 'Modo de visualização',
-            debuggedPassed: 'Depuração concluída',
+            debuggedPassed: 'Depuração bem-sucedida',
             addToMySpace: 'Adicionar ao meu espaço',
             loadGraphFailed: 'Falha ao carregar o gráfico do fluxo de trabalho'
         },
@@ -1437,7 +1437,7 @@ export default {
             addToMySpaceFailed: 'Falha ao adicionar',
             workflowIdMissing: 'O ID do fluxo de trabalho está ausente e não é possível adicioná-lo',
             addToMySpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
-            debuggedPassed: 'Depuração concluída',
+            debuggedPassed: 'Depuração bem-sucedida',
             notDebugged: 'Não depurado'
         },
         detail: {
@@ -2121,11 +2121,45 @@ export default {
         }
     },
     workspace: {
-    confirmDelete: {
-      title: 'Excluir este item?',
-      content: 'Ao excluir este item, todos os dados associados serão removidos permanentemente. Esta ação não pode ser desfeita.',
+    workflow: {
+      deleteTitle: 'Excluir este fluxo de trabalho?',
+      deleteContent:
+        'Após excluir o fluxo de trabalho, a WebApp publicada, a OpenAPI e as plataformas de mídia social associadas não poderão mais usá-lo. Se precisar pausar o fluxo de trabalho, pode usar a função de despublicação.',
     },
-    createdSuccessfully: 'Criado com sucesso',
+    dataset: {
+      deleteTitle: 'Excluir este conjunto de dados?',
+      deleteContent:
+        'Após excluir o conjunto de dados, os aplicativos que dependem dele não poderão mais usá-lo, e todas as configurações de prompt e documentos serão excluídos permanentemente.',
+    },
+    document: {
+      deleteTitle: 'Excluir este documento?',
+      deleteContent:
+        'Após excluir o documento, o conjunto de dados/banco de vetores não poderá mais recuperá-lo. Se precisar desativar temporariamente a recuperação, pode usar a função de desabilitar.',
+    },
+    segment: {
+      deleteTitle: 'Excluir este segmento do documento?',
+      deleteContent:
+        'Após excluir o segmento do documento, o conjunto de dados/banco de vetores não poderá mais recuperá-lo. Se precisar desativar temporariamente a recuperação, pode usar a função de desabilitar.',
+    },
+    conversation: {
+      deleteTitle: 'Excluir esta conversa?',
+      deleteContent:
+        'Após excluir a conversa, todos os registros de chat desta conversa serão permanentemente excluídos e não poderão ser recuperados.',
+    },
+    apiKey: {
+      deleteTitle: 'Excluir esta chave de API?',
+      deleteContent:
+        'Após excluir a chave de API, não será mais possível acessar todos os Agents no espaço pessoal OpenAgent com ela, e não pode ser recuperada. Se precisar de fechamento temporário, use a função de desabilitar.',
+    },
+    tool: {
+      deleteTitle: 'Excluir esta ferramenta?',
+      deleteContent: 'Excluir uma ferramenta é irreversível. Aplicativos de IA não poderão mais acessar sua ferramenta.',
+      validateOpenAPISchema: {
+        failed: 'Falha ao validar o Schema OpenAPI. Tente novamente mais tarde.',
+      },
+      updateFailed: 'Falha ao atualizar o plugin. Tente novamente mais tarde.',
+      createFailed: 'Falha ao criar o plugin. Tente novamente mais tarde.',
+    },
     saveFailed: 'Falha ao salvar. Tente novamente.',
     deleteFailed: 'Falha ao excluir. Tente novamente.',
   },

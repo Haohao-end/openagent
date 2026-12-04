@@ -102,8 +102,8 @@ export const useGetConversationMessagesWithPage = () => {
 export const useDeleteConversation = () => {
   const handleDeleteConversation = (conversation_id: string, success_callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.conversation.deleteTitle'),
+      content: t('workspace.conversation.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {

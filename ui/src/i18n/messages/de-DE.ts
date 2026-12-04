@@ -76,7 +76,7 @@ export default {
       oauthBindSuccess: '{provider} erfolgreich verknüpft',
       oauthBindSuccessFallback: 'Drittanbieter-Konto erfolgreich verknüpft',
       oauthLoginRedirect: 'Login erfolgreich, Weiterleitung',
-      oauthBindRedirect: 'Verknüpfung erfolgreich, zurück zur Einstellungen',
+      oauthBindRedirect: 'Verknüpfung erfolgreich, zurück zum Einstellungszentrum',
     },
     webApp: {
       loadAppFailed: 'App konnte nicht geladen werden. Bitte später erneut versuchen.',
@@ -152,9 +152,9 @@ export default {
       title: 'Geräte',
       description: 'Überprüfen Sie aktive Geräte, den jüngsten Anmeldeverlauf und Warnungen zu neuen IP-Risiken.',
       legacySessionCapableWarning:
-        'Ihr aktuelles Zugangsdatum ist veraltet. Melden Sie sich erneut an, bevor Sie „Andere Geräte abmelden“ verwenden. Sie können aktuelle Sitzungen weiterhin einsehen und einzeln abmelden.',
+        'Ihr aktuelles Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie „Andere Geräte abmelden“ verwenden. Sie können aktuelle Sitzungen weiterhin einsehen und einzeln abmelden.',
       currentLegacyWarning:
-        'Dieses Gerät verwendet noch ein veraltetes Zugangsdatum, daher können die erste Anmeldezeit und die Ablaufzeit der Sitzung unvollständig angezeigt werden. Melden Sie sich erneut an, um alle Sitzungsdetails einzusehen.',
+        'Dieses Gerät verwendet noch ein veraltetes Zugangsdaten, daher können die erste Anmeldezeit und die Ablaufzeit der Sitzung unvollständig angezeigt werden. Melden Sie sich erneut an, um alle Sitzungsdetails einzusehen.',
       latestUnusualLoginAlert:
         'Es wurde eine Anmeldung von einer neuen IP-Adresse erkannt: {ip} um {time}. Wenn dies nicht von Ihnen war, ändern Sie Ihr Passwort und melden Sie andere Geräte umgehend ab. Eine Erinnerung wird auch an Ihre verknüpfte E-Mail gesendet.',
       onlineDevices: 'Online-Geräte',
@@ -167,7 +167,7 @@ export default {
       revoke: 'Abmelden',
       revokeOthers: 'Andere Geräte abmelden',
       currentCredentialLegacy:
-        'Ihr aktuelles Zugangsdatum ist veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
+        'Ihr aktuelles Zugangsdaten ist veraltet. Melden Sie sich erneut an, bevor Sie andere Geräte verwalten.',
       noOtherSessions: 'Es gibt keine anderen aktiven Geräte',
       currentDeviceTag: 'Aktuelles Gerät',
       onlineSessionTag: 'Online-Sitzung',
@@ -2142,11 +2142,45 @@ export default {
     },
   },
   workspace: {
-    confirmDelete: {
-      title: 'Diesen Artikel löschen?',
-      content: 'Wenn Sie diesen Artikel löschen, werden alle damit verbundenen Daten dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.',
+    workflow: {
+      deleteTitle: 'Diesen Workflow löschen?',
+      deleteContent:
+        'Nach dem Löschen des Workflows können die veröffentlichte WebApp, die OpenAPI und die verbundenen Social-Media-Plattformen den Workflow nicht mehr verwenden. Wenn Sie den Workflow pausieren möchten, können Sie die Unveröffentlichungsfunktion verwenden.',
     },
-    createdSuccessfully: 'Erfolgreich erstellt',
+    dataset: {
+      deleteTitle: 'Diesen Datensatz löschen?',
+      deleteContent:
+        'Nach dem Löschen des Datensatzes können ihn abhängige Anwendungen nicht mehr verwenden, und alle Prompt-Konfigurationen und Dokumente werden dauerhaft gelöscht.',
+    },
+    document: {
+      deleteTitle: 'Dieses Dokument löschen?',
+      deleteContent:
+        'Nach dem Löschen des Dokuments kann der Datensatz/Vektor-Datenbank es nicht mehr abrufen. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+    },
+    segment: {
+      deleteTitle: 'Dieses Dokumentsegment löschen?',
+      deleteContent:
+        'Nach dem Löschen des Dokumentsegments kann der Datensatz/Vektor-Datenbank es nicht mehr abrufen. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+    },
+    conversation: {
+      deleteTitle: 'Diese Konversation löschen?',
+      deleteContent:
+        'Nach dem Löschen der Konversation werden alle Chat-Protokolle dieser Konversation dauerhaft gelöscht und können nicht wiederhergestellt werden.',
+    },
+    apiKey: {
+      deleteTitle: 'Diesen API-Schlüssel löschen?',
+      deleteContent:
+        'Nach dem Löschen des API-Schlüssels können Sie nicht mehr auf alle Agents im OpenAgent-Persönlichen Raum zugreifen, und er kann nicht wiederhergestellt werden. Für temporäre Sperrung verwenden Sie bitte die Deaktivierungsfunktion.',
+    },
+    tool: {
+      deleteTitle: 'Dieses Werkzeug löschen?',
+      deleteContent: 'Das Löschen eines Werkzeugs ist irreversibel. KI-Anwendungen können Ihr Werkzeug nicht mehr verwenden.',
+      validateOpenAPISchema: {
+        failed: 'Validierung des OpenAPI-Schemas fehlgeschlagen. Bitte später erneut versuchen.',
+      },
+      updateFailed: 'Aktualisierung des Plugins fehlgeschlagen. Bitte später erneut versuchen.',
+      createFailed: 'Erstellung des Plugins fehlgeschlagen. Bitte später erneut versuchen.',
+    },
     saveFailed: 'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.',
     deleteFailed: 'Löschen fehlgeschlagen. Bitte versuchen Sie es erneut.',
   },

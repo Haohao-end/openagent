@@ -1096,8 +1096,8 @@ export default {
       responseFieldsTitle: '応答フィールド',
       examplesTitle: '例',
       responseFields: {
-        conversationId: '続行トークンの会話ID',
-        endUserId: '続行トークンのエンドユーザーID',
+        conversationId: '後続リクエストのconversation_id',
+        endUserId: '後続リクエストのエンドユーザーID',
         messageId: '単一応答を追跡するためのメッセージID',
         id: '一意のメッセージID',
         answer: 'AIの完全な回答',
@@ -1115,7 +1115,7 @@ export default {
       },
       tips: 'ヒント：',
       firstConversationTip:
-        '最初のリクエストでは、app_idとqueryのみが必要です。バックエンドはend_user_id、conversation_id、message_idを自動生成します。続行トークンでは、最初の応答から返されたend_user_idとconversation_idを含めてください。',
+        '最初のリクエストでは、app_idとqueryのみが必要です。バックエンドはend_user_id、conversation_id、message_idを自動生成します。後続リクエストでは、最初の応答から返されたend_user_idとconversation_idを含めてください。',
       scenarios: 'ユースケース',
       requestExample: 'リクエスト例',
       responseExample: '応答例',
@@ -2187,11 +2187,45 @@ export default {
     },
   },
   workspace: {
-    confirmDelete: {
-      title: 'このアイテムを削除しますか?',
-      content: 'アイテムを削除すると、関連するデータがすべて永久に削除されます。この操作は元に戻せません。',
+    workflow: {
+      deleteTitle: 'このワークフローを削除しますか？',
+      deleteContent:
+        'ワークフローを削除すると、公開されたWebApp、開放API、関連するソーシャルメディアプラットフォームはすべてこのワークフローを使用できなくなります。ワークフローを一時停止する場合は、公開キャンセル機能を使用できます。',
     },
-    createdSuccessfully: '正常に作成されました',
+    dataset: {
+      deleteTitle: 'データセットを削除しますか？',
+      deleteContent:
+        'データセットを削除すると、関連するアプリケーションはデータセットを使用できなくなり、すべてのプロンプト設定とドキュメントが永久に削除されます。',
+    },
+    document: {
+      deleteTitle: 'このドキュメントを削除しますか？',
+      deleteContent:
+        'ドキュメントを削除すると、データセット/ベクターデータベースからこのドキュメントを検出できなくなります。一時的にドキュメントの検索を閉じる場合は、無効化機能を選択できます。',
+    },
+    segment: {
+      deleteTitle: 'このドキュメントセグメントを削除しますか？',
+      deleteContent:
+        'ドキュメントセグメントを削除すると、データセット/ベクターデータベースからこのセグメントを検出できなくなります。一時的にセグメントの検索を閉じる場合は、無効化機能を選択できます。',
+    },
+    conversation: {
+      deleteTitle: 'この会話を削除しますか？',
+      deleteContent:
+        '会話を削除すると、该会話下のすべてのチャット記録が永久に削除され、回復できなくなります。',
+    },
+    apiKey: {
+      deleteTitle: 'このAPIキーを削除しますか？',
+      deleteContent:
+        'APIキーを削除すると、OpenAgentパーソナルスペースのすべてのAgentにアクセスできなくなり、復元できません。一時的に閉じる場合は、無効化機能を使用してください。',
+    },
+    tool: {
+      deleteTitle: 'このツールを削除しますか？',
+      deleteContent: 'ツールの削除は取り消せません。AIアプリケーションはツールにアクセスできなくなります。',
+      validateOpenAPISchema: {
+        failed: 'OpenAPI Schemaの検証に失敗しました。後ほど再試行してください。',
+      },
+      updateFailed: 'プラグインの更新に失敗しました。後ほど再試行してください。',
+      createFailed: 'プラグインの作成に失敗しました。後ほど再試行してください。',
+    },
     saveFailed: '保存に失敗しました。再試行してください。',
     deleteFailed: '削除に失敗しました。再試行してください。',
   },

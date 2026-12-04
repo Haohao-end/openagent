@@ -2121,11 +2121,45 @@ export default {
         }
     },
     workspace: {
-    confirmDelete: {
-      title: '確定刪除該項目?',
-      content: '刪除該項目後，相關的所有資料將被永久刪除，無法恢復。',
+    workflow: {
+      deleteTitle: '確定刪除該工作流？',
+      deleteContent:
+        '刪除工作流後，發布的WebApp、開放API以及關聯的社交媒體平台均無法使用該工作流，如果需要暫停工作流，可使用取消發布功能。',
     },
-    createdSuccessfully: '創建成功',
+    dataset: {
+      deleteTitle: '要刪除知識庫嗎？',
+      deleteContent:
+        '刪除知識庫後，關聯該知識庫的應用將無法再使用該知識庫，所有的提示配置和檔案都將被永久刪除',
+    },
+    document: {
+      deleteTitle: '要刪除該檔案嗎？',
+      deleteContent:
+        '刪除檔案後，知識庫/向量資料庫將無法檢索該檔案，如需暫時關閉該檔案的檢索，可以選擇禁用功能',
+    },
+    segment: {
+      deleteTitle: '要刪除該檔案片段嗎？',
+      deleteContent:
+        '刪除檔案片段後，知識庫/向量資料庫將無法檢索該檔案片段，如需暫時關閉該檔案片段的檢索，可以選擇禁用功能。',
+    },
+    conversation: {
+      deleteTitle: '要刪除該會話嗎？',
+      deleteContent:
+        '刪除會話資訊後，該會話下的所有聊天記錄將被永遠刪除，無法找回。',
+    },
+    apiKey: {
+      deleteTitle: '要刪除該API金鑰嗎？',
+      deleteContent:
+        '刪除金鑰後，無法使用该金鑰访问 OpenAgent 個人空間中的所有 Agent，並且無法恢復，如果臨時關閉請使用禁用功能。',
+    },
+    tool: {
+      deleteTitle: '刪除這個工具？',
+      deleteContent: '刪除工具是不可逆的。AI應用將無法再訪問您的工具',
+      validateOpenAPISchema: {
+        failed: '校驗 OpenAPI Schema 失敗，請稍後重試',
+      },
+      updateFailed: '更新插件失敗，請稍後重試',
+      createFailed: '創建插件失敗，請稍後重試',
+    },
     saveFailed: '保存失敗，請稍後重試',
     deleteFailed: '刪除失敗，請稍後重試',
   },

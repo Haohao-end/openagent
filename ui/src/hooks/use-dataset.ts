@@ -99,8 +99,8 @@ export const useGetDatasetsWithPage = () => {
 export const useDeleteDataset = () => {
   const handleDelete = (dataset_id: string, callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.dataset.deleteTitle'),
+      content: t('workspace.dataset.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -258,8 +258,8 @@ export const useGetDocumentsWithPage = () => {
 export const useDeleteDocument = () => {
   const handleDelete = (dataset_id: string, document_id: string, callback?: () => void) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.document.deleteTitle'),
+      content: t('workspace.document.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -290,7 +290,7 @@ export const useUpdateDocumentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('workspace.saveFailed')))
+      Message.error(getErrorMessage(error, t('space.datasets.saveFailed')))
       throw error
     }
   }
@@ -391,8 +391,8 @@ export const useDeleteSegment = () => {
     callback?: () => void,
   ) => {
     Modal.warning({
-      title: t('workspace.confirmDelete.title'),
-      content: t('workspace.confirmDelete.content'),
+      title: t('workspace.segment.deleteTitle'),
+      content: t('workspace.segment.deleteContent'),
       hideCancel: false,
       onOk: async () => {
         try {
@@ -424,7 +424,7 @@ export const useUpdateSegmentEnabled = () => {
       Message.success(resp.message)
       callback && callback()
     } catch (error: unknown) {
-      Message.error(getErrorMessage(error, t('workspace.saveFailed')))
+      Message.error(getErrorMessage(error, t('space.segments.saveFailed')))
       throw error
     }
   }
