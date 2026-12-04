@@ -2196,6 +2196,7 @@ export default {
       deleteTitle: 'Delete this workflow?',
       deleteContent:
         'After deleting the workflow, the published WebApp, OpenAPI, and associated social media platforms will no longer be able to use it. If you need to pause the workflow, you can use the unpublish feature.',
+      createdSuccessfully: 'Workflow created successfully',
     },
     dataset: {
       deleteTitle: 'Delete this dataset?',
@@ -2215,12 +2216,13 @@ export default {
     conversation: {
       deleteTitle: 'Delete this conversation?',
       deleteContent:
-        'After deleting the conversation, all chat records under this conversation will be permanently deleted and cannot be recovered.',
+        'Once this conversation is deleted, all chat records under it will be permanently deleted and cannot be recovered.',
     },
     apiKey: {
       deleteTitle: 'Delete this API key?',
       deleteContent:
-        'After deleting the API key, you will not be able to access all Agents in the OpenAgent personal space with it, and it cannot be recovered. If you need temporary closure, please use the disable feature.',
+        'Once this API key is deleted, it can no longer be used to access agents in your OpenAgent personal workspace. This action cannot be undone. To suspend access temporarily, disable the key instead.',
+      createdSuccessfully: 'API key created successfully',
     },
     tool: {
       deleteTitle: 'Delete this tool?',

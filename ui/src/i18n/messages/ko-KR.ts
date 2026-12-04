@@ -2188,11 +2188,12 @@ export default {
       deleteTitle: '이 워크플로우를 삭제하시겠습니까?',
       deleteContent:
         '워크플로우를 삭제하면 공개된 WebApp, 개방 API 및 연결된 소셜 미디어 플랫폼에서 이 워크플로우를 사용할 수 없습니다. 워크플로우를 일시 중지하려면 취소 게시 기능을 사용할 수 있습니다.',
+      createdSuccessfully: '워크플로우가 생성되었습니다',
     },
     dataset: {
       deleteTitle: '데이터셋을 삭제하시겠습니까?',
       deleteContent:
-        '데이터셋을 삭제하면 해당 데이터셋에 연결된 애플리케이션은 더 이상 사용할 수 없으며, 모든 프롬프트 구성과 문서가 영구적으로 삭제됩니다.',
+        '데이터셋을 삭제하면 연결된 애플리케이션에서 해당 데이터셋을 더 이상 사용할 수 없으며, 모든 프롬프트 설정과 문서가 영구적으로 삭제됩니다.',
     },
     document: {
       deleteTitle: '이 문서를 삭제하시겠습니까?',
@@ -2212,7 +2213,8 @@ export default {
     apiKey: {
       deleteTitle: '이 API 키를 삭제하시겠습니까?',
       deleteContent:
-        'API 키를 삭제하면 OpenAgent 개인 공간의 모든 Agent에 액세스할 수 없으며 복구할 수 없습니다. 일시적으로 닫으려면 비활성화 기능을 사용하세요.',
+        'API 키를 삭제하면 해당 키는 OpenAgent 개인 공간의 Agent에 다시 사용할 수 없습니다. 이 작업은 되돌릴 수 없습니다. 일시적으로 접근을 중지하려면 키를 비활성화하세요.',
+      createdSuccessfully: 'API 키가 생성되었습니다',
     },
     tool: {
       deleteTitle: '이 도구를 삭제하시겠습니까?',

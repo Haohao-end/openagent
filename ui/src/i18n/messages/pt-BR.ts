@@ -1087,7 +1087,7 @@ export default {
                 description: 'Descrição'
             },
             tips: 'Dica:',
-            firstConversationTip: 'Para a primeira solicitação, apenas app_id e consulta são necessários. O backend gerará automaticamente end_user_id, ID da conversa e message_id. Para rodadas subsequentes, inclua o end_user_id e o ID da conversa retornados pela primeira resposta.',
+            firstConversationTip: 'Para a primeira solicitação, apenas app_id e query são necessários. O backend gerará automaticamente end_user_id, conversation_id e message_id. Para rodadas subsequentes, inclua o end_user_id e o conversation_id retornados pela primeira resposta.',
             scenarios: 'Casos de uso',
             requestExample: 'Solicitação Exemplo',
             responseExample: 'Resposta Exemplo',
@@ -1099,11 +1099,11 @@ export default {
             continueStreamTitle: 'Chat multi-roda por streaming',
             blockScenario: 'Ideal quando é necessário receber a resposta completa de uma vez, como em tarefas em lote ou em segundo plano.',
             streamScenario: 'Ideal para exibir respostas em tempo real, como interfaces de chat ou perguntas e respostas ao vivo.',
-            continueScenario: 'Útil quando você precisa manter o contexto da conversa em várias rodadas. Passe end_user_id e ID da conversa para preservar o histórico.',
-            continueNeedIds: 'Necessário: end_user_id e ID da conversa devem ser obtidos da primeira resposta.',
+            continueScenario: 'Útil quando você precisa manter o contexto da conversa em várias rodadas. Passe end_user_id e conversation_id para preservar o histórico.',
+            continueNeedIds: 'Necessário: end_user_id e conversation_id devem ser obtidos da primeira resposta.',
             continueStepsTitle: 'Etapas:',
-            continueStep1: 'Para a primeira solicitação, envie apenas app_id e consulta',
-            continueStep2: 'Leia end_user_id e ID da conversa da resposta',
+            continueStep1: 'Para a primeira solicitação, envie apenas app_id e query',
+            continueStep2: 'Leia end_user_id e conversation_id da resposta',
             continueStep3: 'Envie esses dois valores nas próximas requisições para continuar a conversa',
             continueKeyPointTitle: 'Chave point:',
             continueKeyPointDescription: 'A IA pode lembrar o conteúdo da conversa anterior ("olá") e referenciar o contexto histórico em sua resposta. Esse é o valor central do chat multi-roda.',
@@ -1113,7 +1113,7 @@ export default {
             responseFieldDescription: 'Descrição',
             faqTitle: 'FAQ',
             faq1Question: 'Como implemento uma conversa com múltiplas interações?',
-            faq1Answer: 'A primeira solicitação retorna end_user_id e ID da conversa. Inclua esses dois valores nas solicitações subsequentes e o sistema manterá o histórico da conversa automaticamente.',
+            faq1Answer: 'A primeira solicitação retorna end_user_id e conversation_id. Inclua esses dois valores nas solicitações subsequentes e o sistema manterá o histórico da conversa automaticamente.',
             faq2Question: 'Qual é a diferença entre respostas com e sem streaming?',
             faq2Answer: 'Sem streaming, a resposta é enviada de uma só vez quando estiver completa. Com streaming, a resposta é enviada em tempo real no formato SSE, ideal para exibição progressiva.',
             faq3Question: 'Por que minha requisição retorna o erro 401?',
@@ -1537,7 +1537,7 @@ export default {
                 actions: 'Ações'
             },
             statuses: {
-                unpublished: 'Despublicado',
+                unpublished: 'Não publicado',
                 published: 'Publicado',
                 unshared: 'Não compartilhado',
                 shared: 'Compartilhado',
@@ -2125,6 +2125,7 @@ export default {
       deleteTitle: 'Excluir este fluxo de trabalho?',
       deleteContent:
         'Após excluir o fluxo de trabalho, a WebApp publicada, a OpenAPI e as plataformas de mídia social associadas não poderão mais usá-lo. Se precisar pausar o fluxo de trabalho, pode usar a função de despublicação.',
+      createdSuccessfully: 'Fluxo de trabalho criado com sucesso',
     },
     dataset: {
       deleteTitle: 'Excluir este conjunto de dados?',
@@ -2149,7 +2150,8 @@ export default {
     apiKey: {
       deleteTitle: 'Excluir esta chave de API?',
       deleteContent:
-        'Após excluir a chave de API, não será mais possível acessar todos os Agents no espaço pessoal OpenAgent com ela, e não pode ser recuperada. Se precisar de fechamento temporário, use a função de desabilitar.',
+        'Após excluir a chave de API, essa chave não poderá mais ser usada para acessar Agents no espaço pessoal OpenAgent. Esta ação não pode ser desfeita. Para suspender o acesso temporariamente, desative a chave.',
+      createdSuccessfully: 'Chave de API criada com sucesso',
     },
     tool: {
       deleteTitle: 'Excluir esta ferramenta?',

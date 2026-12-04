@@ -4,7 +4,7 @@
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
 
   <p align="center">
-    Uma plataforma de IA Agent de ponta a ponta para criar, orquestrar, publicar e operar aplicações de IA.
+    Uma plataforma de agentes de IA de ponta a ponta para criar, orquestrar, publicar e operar aplicações de IA.
     <br />
     Backend Flask + LangChain/LangGraph, workspace Vue 3, fluxos de trabalho visuais, conjuntos de dados, ferramentas e entrega via OpenAPI.
   </p>

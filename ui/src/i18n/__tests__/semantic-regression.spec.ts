@@ -76,7 +76,7 @@ describe('i18n semantic regression (v1.2.0)', () => {
       // 'My Publicado' -> 'Publicado por mim'
       ['appStudio.abilities.sourceOwn', 'Meus aplicativos'],
       // 'Despublicared' -> 'Despublicado'
-      ['appStudio.published.statuses.unpublished', 'Despublicado'],
+      ['appStudio.published.statuses.unpublished', 'Não publicado'],
       // 'Publicando' was wrong for 发布配置 — should be 'Configuração de publicação'
       ['appStudio.shell.tabs.publishing', 'Configuração de publicação'],
       // 'Depurarged' -> 'Depuração concluída'

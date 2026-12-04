@@ -53,7 +53,7 @@ describe('useCreateWorkflow and useUpdateWorkflow mutations', () => {
       name: 'space-workflows-detail',
       params: { workflow_id: 'wf-2' },
     })
-    expect(Message.success).toHaveBeenCalledWith('workspace.workflow.createdSuccessfully')
+    expect(Message.success).toHaveBeenCalledWith('创建工作流成功')
     expect(loading.value).toBe(false)
 
     resolve1({ data: { id: 'wf-1' } })

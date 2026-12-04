@@ -2146,6 +2146,7 @@ export default {
       deleteTitle: 'Diesen Workflow löschen?',
       deleteContent:
         'Nach dem Löschen des Workflows können die veröffentlichte WebApp, die OpenAPI und die verbundenen Social-Media-Plattformen den Workflow nicht mehr verwenden. Wenn Sie den Workflow pausieren möchten, können Sie die Unveröffentlichungsfunktion verwenden.',
+      createdSuccessfully: 'Workflow erfolgreich erstellt',
     },
     dataset: {
       deleteTitle: 'Diesen Datensatz löschen?',
@@ -2155,12 +2156,12 @@ export default {
     document: {
       deleteTitle: 'Dieses Dokument löschen?',
       deleteContent:
-        'Nach dem Löschen des Dokuments kann der Datensatz/Vektor-Datenbank es nicht mehr abrufen. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+        'Nach dem Löschen des Dokuments kann es nicht mehr aus dem Knowledge-Base-Datensatz oder der Vektor-Datenbank abgerufen werden. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
     },
     segment: {
       deleteTitle: 'Dieses Dokumentsegment löschen?',
       deleteContent:
-        'Nach dem Löschen des Dokumentsegments kann der Datensatz/Vektor-Datenbank es nicht mehr abrufen. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
+        'Nach dem Löschen des Dokumentsegments kann es nicht mehr aus dem Knowledge-Base-Datensatz oder der Vektor-Datenbank abgerufen werden. Wenn Sie den Abruf vorübergehend deaktivieren möchten, können Sie die Deaktivierungsfunktion verwenden.',
     },
     conversation: {
       deleteTitle: 'Diese Konversation löschen?',
@@ -2170,7 +2171,8 @@ export default {
     apiKey: {
       deleteTitle: 'Diesen API-Schlüssel löschen?',
       deleteContent:
-        'Nach dem Löschen des API-Schlüssels können Sie nicht mehr auf alle Agents im OpenAgent-Persönlichen Raum zugreifen, und er kann nicht wiederhergestellt werden. Für temporäre Sperrung verwenden Sie bitte die Deaktivierungsfunktion.',
+        'Nach dem Löschen des API-Schlüssels kann dieser nicht mehr zum Zugriff auf Agents in Ihrem OpenAgent-Persönlichen Raum verwendet werden. Diese Aktion kann nicht rückgängig gemacht werden. Um den Zugriff vorübergehend auszusetzen, deaktivieren Sie stattdessen den Schlüssel.',
+      createdSuccessfully: 'API-Schlüssel erfolgreich erstellt',
     },
     tool: {
       deleteTitle: 'Dieses Werkzeug löschen?',

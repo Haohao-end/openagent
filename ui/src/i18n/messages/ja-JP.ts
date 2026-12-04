@@ -2191,6 +2191,7 @@ export default {
       deleteTitle: 'このワークフローを削除しますか？',
       deleteContent:
         'ワークフローを削除すると、公開されたWebApp、API公開、関連するソーシャルメディアプラットフォームはすべてこのワークフローを使用できなくなります。ワークフローを一時停止する場合は、公開停止機能を使用できます。',
+      createdSuccessfully: 'ワークフローを作成しました',
     },
     dataset: {
       deleteTitle: 'データセットを削除しますか？',
@@ -2215,7 +2216,8 @@ export default {
     apiKey: {
       deleteTitle: 'このAPIキーを削除しますか？',
       deleteContent:
-        'APIキーを削除すると、OpenAgentパーソナルスペースのすべてのAgentにアクセスできなくなり、復元できません。一時的に閉じる場合は、無効化機能を使用してください。',
+        'APIキーを削除すると、そのキーではOpenAgentパーソナルスペースのAgentにアクセスできなくなります。この操作は取り消せません。一時的に無効にする場合は、キーの無効化機能をご利用ください。',
+      createdSuccessfully: 'APIキーを作成しました',
     },
     tool: {
       deleteTitle: 'このツールを削除しますか？',

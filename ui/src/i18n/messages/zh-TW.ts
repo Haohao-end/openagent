@@ -2125,6 +2125,7 @@ export default {
       deleteTitle: '確定刪除該工作流？',
       deleteContent:
         '刪除工作流後，發布的WebApp、開放API以及關聯的社交媒體平台均無法使用該工作流，如果需要暫停工作流，可使用取消發布功能。',
+      createdSuccessfully: '工作流建立成功',
     },
     dataset: {
       deleteTitle: '要刪除知識庫嗎？',
@@ -2149,7 +2150,8 @@ export default {
     apiKey: {
       deleteTitle: '要刪除該API金鑰嗎？',
       deleteContent:
-        '刪除金鑰後，無法使用该金鑰访问 OpenAgent 個人空間中的所有 Agent，並且無法恢復，如果臨時關閉請使用禁用功能。',
+        '刪除金鑰後，將無法再使用該金鑰存取 OpenAgent 個人空間中的 Agent，且無法復原。若只需暫時停用，請使用停用功能。',
+      createdSuccessfully: 'API 金鑰建立成功',
     },
     tool: {
       deleteTitle: '刪除這個工具？',

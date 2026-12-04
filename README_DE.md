@@ -232,12 +232,12 @@ Nutzen Sie die Startseite als standardmäßigen Assistant-Einstiegspunkt, um Ben
 
 <img width="1920" height="1080" alt="OpenAgent App Workspace Deep Research" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-Der App-Arbeitsbereich ist der Hauptarbeitsbereich für eine KI-App, keine eigenständige Einstellungsseite. Die linke Seite behandelt Modell-, Prompt- und Fähigkeit-Zuordnungen. Die rechte Seite dient dem Live-Debugging, der Anzeige von Ausführungsprotokollen und der Ergebnisüberprüfung. Im aktuellen Codestand entspricht der Begriff `Deep Research` im README dem Deep-Thinking-Modus hinter `enable_deep_thinking`.
+Der App-Arbeitsbereich ist der Hauptarbeitsbereich für eine KI-App, keine eigenständige Einstellungsseite. Die linke Seite behandelt Modell-, Prompt- und Funktion-Zuordnungen. Die rechte Seite dient dem Live-Debugging, der Anzeige von Ausführungsprotokollen und der Ergebnisüberprüfung. Im aktuellen Codestand entspricht der Begriff `Deep Research` im README dem Deep-Thinking-Modus hinter `enable_deep_thinking`.
 
 Wichtige Fähigkeiten:
 
 - Konfiguration und Versionsverwaltung: Verwalten Sie Modelländerungen, Prompt-Logik, Entwürfe, Veröffentlichungen, Versionsvergleich, Prompt-Vergleich und App-Klone an einem Ort.
-- Fähigkeit-Integration: Binden Sie Plugins, MCP, Skills, Child-Agent-Apps, Workflows und Datensätze über einen einzigen Arbeitsbereich.
+- Funktions-Integration: Binden Sie Plugins, MCP, Skills, Child-Agent-Apps, Workflows und Datensätze über einen einzigen Arbeitsbereich.
 - Komplexe Aufgaben-Ausführung: Mit aktiviertem `Deep Research` kann die App Arbeit in Schritte aufteilen und gebundene Fähigkeiten über eine längere Ausführungskette koordinieren.
 - Sandbox und Artefakt-Ausgabe: Unterstützen Sie Script-Ausführung, Code-Handhabung, Dateigenerierung und Anhangsexport für Aufgaben, die konkrete Ausgaben benötigen.
 - Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungszeitlinien, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
