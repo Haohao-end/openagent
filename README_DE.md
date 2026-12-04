@@ -1,4 +1,4 @@
-<a id="readme-pool"></a>
+<a id="readme-top"></a>
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
@@ -56,10 +56,10 @@ OpenAgent ist eine Full-Stack-Plattform für Teams, die KI-Anwendungen entwickel
 
 Was der aktuelle Codestand bereits unterstützt:
 
-- Nutzen Sie den Home-Assistant, um Benutzeranfragen über A2A an veröffentlichte öffentliche Agenten weiterzuleiten, oder verwandeln Sie Anforderung in natürlicher Sprache in neue KI-App-Erstellungsflüsse.
+- Nutzen Sie den Home-Assistant, um Benutzeranfragen über A2A an veröffentlichte öffentliche Agenten weiterzuleiten, oder verwandeln Sie Anforderungen in natürlicher Sprache in neue KI-App-Erstellungsflüsse.
 - Erstellen und verwalten Sie KI-Apps aus einem dedizierten Arbeitsbereich mit Entwurfs-, Veröffentlichungs-, Analyse-, Versionsvergleichs- und Prompt-Vergleichsprozessen.
 - Aktivieren Sie Deep Research, damit die App komplexe Aufgaben zerlegt und gebundene Fähigkeiten über eine mehrstufige Ausführung koordiniert, geeignet für Szenarien, die tiefgreifendes Schlussfolgern und konkrete Ausgaben erfordern.
-- Entwerfen Sie Workflows visuell mit Knoten für LLMs, Tool-Aufrufe, Datensatzabfrage, Codeausführung, HTTP-Anfragen, Verzweigungen, Textverarbeitung, Vorlagen-Transformationen und strukturierte Parametererkennung.
+- Entwerfen Sie Workflows visuell mit Knoten für LLMs, Tool-Aufrufe, Datensatzabfrage, Codeausführung, HTTP-Anfragen, Verzweigungen, Textverarbeitung, Vorlagen-Transformationen und strukturierte Parameterextraktion.
 - Verwalten Sie Datensätze, laden Sie Dokumente hoch, inspizieren Sie Segmente und verbinden Sie die Abfrage mit Agenten und Workflows.
 - Durchsuchen Sie öffentliche Apps, Tools und Workflows über store-artige Ansichten.
 - Stellen Sie veröffentlichte Apps über REST und SSE über `POST /api/openapi/chat` bereit.
@@ -74,13 +74,13 @@ Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, tradi
 
 Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung anzusehen.
 
-Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesische Dokumentationsindex](docs/README.zh-CN.md) an.
+Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
 Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.md).
 
 ### Verwendete Technologien
 
-- KI-Framework und Orchestrierung: LangChain, LangGraph, Workflow-Orchestrierung, Tool-Calling, A2A-Delegation, Skills, Speicher
+- KI-Framework und Orchestrierung: LangChain, LangGraph, Workflow-Orchestrierung, Tool-Calling, A2A-Delegation, Skills, Memory
 - Wissen und Abfrage: RAG, semantische Abfrage, Volltextabfrage, Hybridabfrage, Weaviate, FAISS
 - Backend: Python, Flask, SQLAlchemy, Celery, Flask-SocketIO, Redis, PostgreSQL
 - Frontend: Vue 3, JavaScript / TypeScript, Vite, TailwindCSS, Pinia, Vue Flow, Arco Design
@@ -109,7 +109,7 @@ Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.
 
 - Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Offizielle Webseite: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-<p align="right">(<a href="#readme-pool">zurück nach oben</a>)</p>
+<p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
 ## Erste Schritte
 
@@ -146,7 +146,7 @@ Detaillierte Quellebene-Leitfaden: [Architekturdokumentation](docs/architecture.
 
    Für Docker Compose setzen Sie auch den gleichen `WEAVIATE_API_KEY` in `docker/.env`. Compose liest diese Datei, um die zulässige Schlüsselliste von Weaviate zu konfigurieren; `api/.env` liefert den Schlüssel an die OpenAgent-Dienste.
 
-   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise über jede Minor-Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
+   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise Version für Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
 
 4. Den Docker-Stack starten.
 
@@ -218,7 +218,7 @@ npm run build
 npm run test:unit -- --run
 ```
 
-<p align="right">(<a href="#readme-pool">zurück nach oben</a>)</p>
+<p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
 ## Nutzung
 
@@ -226,13 +226,13 @@ npm run test:unit -- --run
 
 <img width="2560" height="1418" alt="OpenAgent Home Assistant" src="https://github.com/user-attachments/assets/7ebb7827-838b-4bd2-b522-9f544f32416a" />
 
-Nutzen Sie die Startseite als standardmäßigen Assistant-Einstiegspunkt, um Benutzerfragen über A2A an die am besten passenden veröffentlichten öffentlichen Agenten weiterzuleiten, oder beschreiben Sie eine neue Idee in natürlicher Sprache und lösen Sie die KI-App-Erstellung aus. Die gleiche Oberfläche unterstützt auch Mehrturn-Chat, vorgeschlagene Prompts, Bild-Upload und Audioeingang.
+Nutzen Sie die Startseite als standardmäßigen Assistant-Einstiegspunkt, um Benutzerfragen über A2A an die am besten passenden veröffentlichten öffentlichen Agenten weiterzuleiten, oder beschreiben Sie eine neue Idee in natürlicher Sprache und lösen Sie die KI-App-Erstellung aus. Die gleiche Oberfläche unterstützt auch Multi-Turn-Chat, vorgeschlagene Prompts, Bild-Upload und Audioeingang.
 
 ### 2. App-Arbeitsbereich und Deep Research
 
 <img width="1920" height="1080" alt="OpenAgent App Workspace Deep Research" src="https://github.com/user-attachments/assets/2dd4dc3e-f216-4c8d-96e4-7a2f81e138ae" />
 
-Der App-Arbeitsbereich ist der Hauptarbeitsbereich für eine KI-App, keine eigenständige Einstellungsseite. Die linke Seite behandelt Modell-, Prompt- und Fähigkeit-Zuordnungen. Die rechte Seite dient zum Live-Debugging, Ausführungsprotokollen und Ergebnisüberprüfungen. Im aktuellen Codestand entspricht der Begriff `Deep Research` im README dem Deep-Thinking-Modus hinter `enable_deep_thinking`.
+Der App-Arbeitsbereich ist der Hauptarbeitsbereich für eine KI-App, keine eigenständige Einstellungsseite. Die linke Seite behandelt Modell-, Prompt- und Fähigkeit-Zuordnungen. Die rechte Seite dient dem Live-Debugging, der Anzeige von Ausführungsprotokollen und der Ergebnisüberprüfung. Im aktuellen Codestand entspricht der Begriff `Deep Research` im README dem Deep-Thinking-Modus hinter `enable_deep_thinking`.
 
 Wichtige Fähigkeiten:
 
@@ -242,7 +242,7 @@ Wichtige Fähigkeiten:
 - Sandbox und Artefakt-Ausgabe: Unterstützen Sie Script-Ausführung, Code-Handhabung, Dateigenerierung und Anhangsexport für Aufgaben, die konkrete Ausgaben benötigen.
 - Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungs-Zeitströme, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
 
-Aufrufbare Ausführungsprotokolle kommen mit Live-Läufen und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
+Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
 Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://boxd.sh)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
 
@@ -266,7 +266,7 @@ Veröffentlichen Sie eine App und rufen Sie sie über `POST /api/openapi/chat` m
 
 Verwalten Sie Anmeldeinformationen und unterstützte API-Key-Bereiche im [API-Key-Leitfaden](docs/api-keys.md).
 
-<p align="right">(<a href="#readme-pool">zurück nach oben</a>)</p>
+<p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
 ## Tests
 
@@ -291,4 +291,4 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 - Besonderer Dank an Ryan B für das verantwortungsvolle Melden einer SSRF-Sicherheitslücke in der benutzerdefinierten API-Tool-Server-URL und zur Verbesserung der ausgehenden Anfragensicherheit des Projekts.
 - Danke an 汪钶楠 (Wang Kenan) für das Melden eines AppleScript-Argumentbehandlungs-Problems im macOS-Screenshot-Helfer und zur Hilfe bei der Überprüfung einer sicheren Lösung.
 
-<p align="right">(<a href="#readme-pool">zurück nach oben</a>)</p>
+<p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>

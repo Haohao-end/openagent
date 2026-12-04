@@ -1,4 +1,4 @@
-<a id="readme-pivot"></a>
+<a id="readme-top"></a>
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent Logo" width="360" />
@@ -109,7 +109,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 
 - Bloome é uma plataforma de IM com agentes de AI onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Começando
 
@@ -218,7 +218,7 @@ npm run build
 npm run test:unit -- --run
 ```
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Uso
 
@@ -266,7 +266,7 @@ Publique um app e chame-o através de `POST /api/openapi/chat` com respostas pad
 
 Gerencie credenciais e escopos de API Key suportados no [Guia de API Key](docs/api-keys.md).
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
 ## Testes
 
@@ -287,8 +287,8 @@ O repositório já inclui testes automatizados de backend e frontend.
 ## Agradecimentos
 
 - Obrigado à Atlas Cloud e Bloome por apoiar o OpenAgent.
-- agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
-- agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
+- Agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
+- Agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
 - Obrigado a 汪钶楠 (Wang Kenan) por reportar uma preocupação de manipulação de argumentos AppleScript no helper de captura de tela do macOS e ajudar a verificar uma correção segura.
 
-<p align="right">(<a href="#readme-pivot">Voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>

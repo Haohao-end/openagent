@@ -144,9 +144,9 @@ export default {
       title: 'デバイス',
       description: 'アクティブなデバイス、最近のサインイン履歴、および新しいIPリスクアラートを確認します。',
       legacySessionCapableWarning:
-        '現在のクレデンシャルはレガシです。「他のデバイスをサインアウトする」機能を使用する前に、再度サインインしてください。現在のセッションの確認や個別のサインアウトは引き続き可能です。',
+        '現在のクレデンシャルはレガシーです。「他のデバイスをサインアウトする」機能を使用する前に、再度サインインしてください。現在のセッションの確認や個別のサインアウトは引き続き可能です。',
       currentLegacyWarning:
-        'このデバイスはまだレガシクレデンシャルを使用しているため、初回サインイン時間とセッション有効期限が不完全に表示される場合があります。再度サインインすると、完全なセッション詳細が表示されます。',
+        'このデバイスはまだレガシークレデンシャルを使用しているため、初回サインイン時間とセッション有効期限が不完全に表示される場合があります。再度サインインすると、完全なセッション詳細が表示されます。',
       latestUnusualLoginAlert:
         '新しいIPからのサインインが検出されました: {ip}、時刻 {time}。身に覚えのない場合は、パスワードを変更し、他のデバイスをただちにサインアウトしてください。紐付けメールアドレスにもリマインダーが送信されます。',
       onlineDevices: 'オンラインデバイス',
@@ -159,7 +159,7 @@ export default {
       revoke: 'サインアウト',
       revokeOthers: '他のデバイスをサインアウト',
       currentCredentialLegacy:
-        '現在のクレデンシャルはレガシです。他のデバイスを管理する前に再度サインインしてください。',
+        '現在のクレデンシャルはレガシーです。他のデバイスを管理する前に再度サインインしてください。',
       noOtherSessions: '他のアクティブなデバイスはありません',
       currentDeviceTag: '現在のデバイス',
       onlineSessionTag: 'オンラインセッション',
@@ -184,12 +184,12 @@ export default {
     },
     sessionMeta: {
       credentialType: 'クレデンシャルタイプ',
-      legacyCredentialType: 'レガシサインインクレデンシャル',
+      legacyCredentialType: 'レガシーサインインクレデンシャル',
       lastLoginTime: '最終サインイン時刻',
       firstLoginTime: '初回サインイン時刻',
       lastActiveTime: '最終アクティブ時刻',
       sessionExpiresAt: 'セッション有効期限',
-      legacySessionUnsupported: 'レガシクレデンシャルでは利用できません。再度サインインして表示してください。',
+      legacySessionUnsupported: 'レガシークレデンシャルでは利用できません。再度サインインして表示してください。',
     },
     messages: {
       copyAccountIdSuccess: 'アカウントIDをコピーしました',
@@ -1130,7 +1130,7 @@ export default {
       continueStep3: '続行リクエストでこれら2つの値を送信して会話を継続',
       continueKeyPointTitle: '重要ポイント：',
       continueKeyPointDescription:
-        'AIは前の会話内容（"こんにちは"）を記憶し、回答で履歴コンテキストを参照できます。これが多段チャットの核心价值です。',
+        'AIは前の会話内容（"こんにちは"）を記憶し、回答で履歴コンテキストを参照できます。これが多段チャットの核心価値です。',
       continueStreamKeyPointDescription:
         'ストリーミング出力は会話コンテキストを保持しながらトークンごとに応答をプッシュします。ライブチャットUIに最適です。',
       responseFieldLabel: 'フィールド',
@@ -1224,8 +1224,8 @@ export default {
       startRecord: '録音を開始',
       stopRecord: '録音を停止',
       transcribing: '文字起こし中',
-      enableDeepThinking: 'ディープThinkingを有効化',
-      disableDeepThinking: 'ディープThinkingを無効化',
+      enableDeepThinking: '深層思考を有効化',
+      disableDeepThinking: '深層思考を無効化',
       sendMessage: 'メッセージを送信',
     },
     messages: {
@@ -1278,8 +1278,8 @@ export default {
         datasetRetrieval: 'ナレッジ検索',
         agentAction: 'ツール呼び出し',
         agentMessage: 'エージェントメッセージ',
-        deepThinking: 'ディープThinking',
-        deepThinkingTooltip: 'ディープThinking計画プロセス',
+        deepThinking: '深層思考',
+        deepThinkingTooltip: '深層思考計画プロセス',
         fallback: 'ランタイムステップ',
       },
     },
@@ -1292,11 +1292,11 @@ export default {
         artifact: '成果物',
       },
       generatedAttachment: '生成された添付ファイル',
-      fallbackStepTitle: 'ディープ実行ステップ',
+      fallbackStepTitle: '深層思考ステップ',
       todoSummary: '{count} 件のToDo',
-      totalSteps: '{count} 件のディープ実行ステップ',
-      title: 'ディープThinkingタイムライン',
-      empty: 'ディープ実行タイムライン',
+      totalSteps: '{count} 件の深層思考ステップ',
+      title: '深層思考タイムライン',
+      empty: '深層思考タイムライン',
       running: '実行中',
       generatedImages: '生成された画像',
       imageCount: '{count} 件の画像',
@@ -1314,8 +1314,8 @@ export default {
     deepThinking: {
       collapse: '思考を折りたたむ',
       thinking: '思考中...',
-      finished: 'ディープThinking完了（{latency}秒）',
-      waiting: 'ディープThinkingが進行中请稍候...',
+      finished: '深層思考完了（{latency}秒）',
+      waiting: '深層思考が進行中お待ちください...',
     },
     gallery: {
       generatedImages: '生成された画像',

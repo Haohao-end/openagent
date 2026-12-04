@@ -1,4 +1,4 @@
-<a id="readme-pivot"></a>
+<a id="readme-top"></a>
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/15024f52-cb4d-4222-bd8e-b7aa385a6f3e" alt="OpenAgent ロゴ" width="360" />
@@ -109,7 +109,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 - Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。公式ウェブサイト：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-<p align="right">(<a href="#readme-pivot">トップに戻る</a>)</p>
+<p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
 ## 始め方
 
@@ -218,7 +218,7 @@ npm run build
 npm run test:unit -- --run
 ```
 
-<p align="right">(<a href="#readme-pivot">トップに戻る</a>)</p>
+<p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
 ## 使い方
 
@@ -266,7 +266,7 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 
 資格情報とサポートされている API Key スコープの管理は [API Key ガイド](docs/api-keys.md) を参照してください。
 
-<p align="right">(<a href="#readme-pivot">トップに戻る</a>)</p>
+<p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
 ## テスト
 
@@ -291,4 +291,4 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 - Ryan B 氏には、カスタム API ツールサーバーの URL における SSRF 脆弱性を責任ある形で報告し、本プロジェクトの外部送信リクエストのセキュリティ向上にご協力いただいたため、格別の感謝を申し上げます。
 - 汪钶楠（Wang Kenan）氏には、macOS 用スクリーンショットヘルパーにおける AppleScript 引数処理に関する懸念を報告され、安全な修正の検証にご協力いただいたため感謝申し上げます。
 
-<p align="right">(<a href="#readme-pivot">トップに戻る</a>)</p>
+<p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
