@@ -89,16 +89,6 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
 ### 赞助商
 
-#### Boxd
-
-<p align="center">
-  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="560" />
-  </a>
-</p>
-
-- Boxd 为 OpenAgent 提供云端虚拟机沙箱。设置 `SANDBOX_PROVIDER=boxd` 即可使用，详见[集成指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)和[沙箱文档](docs/sandbox.zh-CN.md)。
-
 #### Atlas Cloud
 
 <p align="center">
@@ -118,6 +108,16 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 </p>
 
 - Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。官方网站：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- Boxd 为 OpenAgent 提供云端虚拟机沙箱。设置 `SANDBOX_PROVIDER=boxd` 即可使用，详见[集成指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)和[沙箱文档](docs/sandbox.zh-CN.md)。
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 
