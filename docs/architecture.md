@@ -4,7 +4,7 @@ This guide maps the **current repository structure**, not an assertion about a s
 
 ## Component overview
 
-The [editable draw.io file](architecture.drawio) contains six pages: the system overview, API architecture, frontend architecture, Agent execution, workflow execution, and database/infrastructure. The first five map source components; the infrastructure page reflects this repository's Docker Compose configuration and is not a claim that every deployment uses that topology. Open it in [diagrams.net](https://app.diagrams.net/).
+The image below reuses the existing architecture illustration from the project README.
 
 <a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
   <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
