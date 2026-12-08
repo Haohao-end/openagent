@@ -68,11 +68,11 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 ## 아키텍처
 
-<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
-  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
+<a href="docs/architecture-overview.svg">
+  <img src="docs/architecture-overview.svg" alt="OpenAgent 소스 코드 아키텍처 개요" width="100%" />
 </a>
 
-전체 해상도의 아키텍처 이미지를 보려면 다이어그램을 클릭하세요.
+클릭하면 SVG를 확대할 수 있습니다. 소스 코드의 핵심 구성 요소를 보여 주며, 편집 가능한 draw.io 파일에 6개의 상세 다이어그램이 있습니다.
 
 [문서 인덱스](docs/README.md), [편집 가능한 아키텍처 다이어그램](docs/architecture.drawio), [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
 
