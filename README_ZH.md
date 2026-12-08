@@ -87,7 +87,6 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 - 基础设施与交付：Docker Compose、Nginx、OpenAPI、SSE
 - 模型接入：OpenAI、Atlas Cloud、DeepSeek、Grok、Google、Moonshot、Tongyi、Wenxin、Ollama、Zhipu
 
-
 ### 赞助商
 
 #### Boxd
@@ -99,7 +98,6 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 </p>
 
 - Boxd 为 OpenAgent 提供云端虚拟机沙箱。设置 `SANDBOX_PROVIDER=boxd` 即可使用，详见[集成指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)和[沙箱文档](docs/sandbox.zh-CN.md)。
-
 
 #### Atlas Cloud
 

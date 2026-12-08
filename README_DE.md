@@ -87,7 +87,6 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 - Infrastruktur und Bereitstellung: Docker Compose, Nginx, OpenAPI, SSE
 - Modell-Integrationen: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
 
-
 ### Gesponsert von
 
 #### Boxd
@@ -99,7 +98,6 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 </p>
 
 - Boxd stellt Cloud-VM-Sandboxes für OpenAgent bereit. Mit `SANDBOX_PROVIDER=boxd` können Sie diese verwenden. Siehe [Integrationsanleitung](https://docs.boxd.sh/use-cases/oss-integrations/openagent) und [Sandbox-Dokumentation](docs/sandbox.md).
-
 
 #### Atlas Cloud
 

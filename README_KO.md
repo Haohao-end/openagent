@@ -87,7 +87,6 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 - 인프라 및 제공: Docker Compose, Nginx, OpenAPI, SSE
 - 모델 통합: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
 
-
 ### 후원사
 
 #### Boxd
@@ -99,7 +98,6 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 </p>
 
 - Boxd는 OpenAgent용 클라우드 VM 샌드박스를 제공합니다. 사용하려면 `SANDBOX_PROVIDER=boxd`로 설정하세요. [연동 가이드](https://docs.boxd.sh/use-cases/oss-integrations/openagent)와 [샌드박스 문서](docs/sandbox.md)를 참고하세요.
-
 
 #### Atlas Cloud
 
