@@ -6,6 +6,7 @@ import { useCredentialStore } from '@/stores/credential'
 import { isCredentialLoggedIn } from '@/utils/auth'
 import { Message } from '@arco-design/web-vue'
 import { getErrorMessage } from '@/utils/error'
+import { useI18n } from 'vue-i18n'
 
 // 1.定义页面所需的数据
 const route = useRoute()
@@ -13,6 +14,7 @@ const router = useRouter()
 const credentialStore = useCredentialStore()
 const { authorization, handleAuthorize } = useAuthorize()
 const authorizeError = ref('')
+const { t } = useI18n()
 const providerName = computed(() => String(route.params?.provider_name ?? ''))
 const OAUTH_ACTION_STORAGE_KEY = 'account_oauth_action'
 const OAUTH_RESULT_STORAGE_KEY = 'account_oauth_result'
@@ -73,14 +75,14 @@ const persistPendingLoginChallenge = (payload: {
 onMounted(async () => {
   const oauthError = String(route.query?.error ?? '')
   if (oauthError) {
-    authorizeError.value = `第三方授权失败: ${oauthError}`
+    authorizeError.value = `${t('auth.oauth.authorizeFailed', { error: oauthError })}`
     Message.error(authorizeError.value)
     return
   }
 
   const code = parseAuthorizeCode()
   if (!code) {
-    authorizeError.value = '未获取到授权码(code)，请返回登录页重试'
+    authorizeError.value = t('auth.oauth.noCode')
     Message.error(authorizeError.value)
     return
   }
@@ -112,7 +114,7 @@ onMounted(async () => {
 
     if (authorizationResult.challenge_required) {
       persistPendingLoginChallenge(authorizationResult)
-      Message.warning('检测到新的登录环境，请完成邮箱验证码验证')
+      Message.warning(t('auth.errors.newLoginEnvironment'))
       await router.replace({ path: '/home', query: { login: '1', t: String(Date.now()) } })
       return
     }
@@ -123,7 +125,7 @@ onMounted(async () => {
     await router.replace({ path: '/home' })
   } catch (error: unknown) {
     sessionStorage.removeItem(OAUTH_ACTION_STORAGE_KEY)
-    authorizeError.value = getErrorMessage(error, '第三方授权登录失败，请重试')
+    authorizeError.value = getErrorMessage(error, t('auth.oauth.authorizeLoginFailed'))
     Message.error(authorizeError.value)
   }
 })
@@ -132,14 +134,14 @@ onMounted(async () => {
 <template>
   <div class="w-full min-h-screen flex items-center justify-center bg-white">
     <div class="flex flex-col items-center gap-4">
-      <a-spin v-if="!authorizeError" tip="第三方授权登录中..."></a-spin>
+      <a-spin v-if="!authorizeError" :tip="t('auth.oauth.loggingIn')"></a-spin>
       <template v-else>
         <div class="text-sm text-red-500">{{ authorizeError }}</div>
         <a-button
           type="primary"
           @click="router.replace({ path: '/home', query: { login: '1', t: String(Date.now()) } })"
         >
-          返回首页登录
+          {{ t('auth.oauth.backToLogin') }}
         </a-button>
       </template>
     </div>
