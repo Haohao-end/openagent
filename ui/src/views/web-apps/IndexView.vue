@@ -21,6 +21,7 @@ import {
 import { uploadImage } from '@/services/upload-file'
 import { useAccountStore } from '@/stores/account'
 import { Message } from '@arco-design/web-vue'
+import { useI18n } from 'vue-i18n'
 import AudioRecorder from 'js-audio-recorder'
 import type { GetWebAppConversationsResponse } from '@/models/web-app'
 import {
@@ -44,6 +45,7 @@ import MessageTraceModal from '@/components/chat/MessageTraceModal.vue'
 import CompareMessagesModal from '@/components/chat/CompareMessagesModal.vue'
 
 // 1.定义页面所需数据
+const { t } = useI18n()
 const route = useRoute()
 const messageTraceModalRef = ref<InstanceType<typeof MessageTraceModal> | null>(null)
 const compareMessagesModalRef = ref<InstanceType<typeof CompareMessagesModal> | null>(null)
@@ -300,17 +302,17 @@ const handleScroll = async (event: UIEvent) => {
 const handleSubmit = async () => {
   // 11.1 检测是否录入了query，如果没有则结束
   if (query.value.trim() === '') {
-    Message.warning('用户提问不能为空')
+    Message.warning(t('webApp.emptyQuery'))
     return
   }
 
   // 11.2 检测上次提问是否结束，如果没结束不能发起新提问
   if (webAppChatLoading.value) {
-    Message.warning('上一次提问还未结束，请稍等')
+    Message.warning(t('webApp.pendingQuery'))
     return
   }
   if (image_urls.value.length > 0 && !can_image_input.value) {
-    Message.warning('当前 WebApp 不支持图片输入，请移除图片后重试')
+    Message.warning(t('webApp.imageUnsupported'))
     return
   }
   const requestGeneration = ++webAppChatGeneration
@@ -503,9 +505,9 @@ const handleStartRecord = async () => {
   try {
     isRecording.value = true
     await recorder.start()
-    Message.success('开始录音')
+    Message.success(t('webApp.recordingStarted'))
   } catch {
-    Message.error('录音失败，请检查麦克风权限后重试')
+    Message.error(t('webApp.recordingFailed'))
     isRecording.value = false
   }
 }
@@ -525,7 +527,7 @@ const handleStopRecord = async () => {
       if (query.value !== currentQuery || selectedConversation.value !== currentConversationId) return
       query.value = text.value
     } catch {
-      Message.error('录音失败，请检查麦克风权限后重试')
+      Message.error(t('webApp.recordingFailed'))
     } finally {
       isRecording.value = false // 标记为停止录音
     }
@@ -604,13 +606,13 @@ onUnmounted(() => {
         <template #icon>
           <icon-edit />
         </template>
-        新增会话
+        {{ t('webApp.newConversation') }}
       </a-button>
       <!-- 会话列表 -->
       <div class="flex-1 overflow-scroll scrollbar-w-none">
         <!-- 置顶会话 -->
         <div class="mb-4">
-          <div class="text-gray-700 font-semibold mb-2">置顶会话</div>
+          <div class="text-gray-700 font-semibold mb-2">{{ t('webApp.pinnedConversations') }}</div>
           <!-- 空白骨架屏 -->
           <a-skeleton :loading="getWebAppConversationsLoading" animation>
             <a-skeleton-line :rows="2" :line-height="32" :line-spacing="4" />
@@ -640,10 +642,10 @@ onUnmounted(() => {
                   </template>
                 </a-button>
                 <template #content>
-                  <a-doption @click="() => changeIsPinned(idx, true)">取消置顶</a-doption>
-                  <a-doption @click="() => updateName(idx, true)">重命名</a-doption>
+                  <a-doption @click="() => changeIsPinned(idx, true)">{{ t('webApp.unpin') }}</a-doption>
+                  <a-doption @click="() => updateName(idx, true)">{{ t('webApp.rename') }}</a-doption>
                   <a-doption class="text-red-700" @click="() => deleteConversation(idx, true)">
-                    删除
+                    {{ t('webApp.delete') }}
                   </a-doption>
                 </template>
               </a-dropdown>
@@ -654,12 +656,12 @@ onUnmounted(() => {
             <template #image>
               <icon-empty :size="36" />
             </template>
-            暂无置顶会话
+            {{ t('webApp.emptyPinned') }}
           </a-empty>
         </div>
         <!-- 对话列表 -->
         <div class="mb-4">
-          <div class="text-gray-700 font-semibold mb-2">对话列表</div>
+          <div class="text-gray-700 font-semibold mb-2">{{ t('webApp.conversationList') }}</div>
           <!-- 空白骨架屏 -->
           <a-skeleton :loading="getWebAppConversationsLoading" animation>
             <a-skeleton-line :rows="2" :line-height="32" :line-spacing="4" />
@@ -701,10 +703,10 @@ onUnmounted(() => {
                   </template>
                 </a-button>
                 <template #content>
-                  <a-doption @click="() => changeIsPinned(idx, false)">置顶会话</a-doption>
-                  <a-doption @click="() => updateName(idx, false)"> 重命名</a-doption>
+                  <a-doption @click="() => changeIsPinned(idx, false)">{{ t('webApp.pin') }}</a-doption>
+                  <a-doption @click="() => updateName(idx, false)">{{ t('webApp.rename') }}</a-doption>
                   <a-doption class="text-red-700" @click="() => deleteConversation(idx, false)">
-                    删除
+                    {{ t('webApp.delete') }}
                   </a-doption>
                 </template>
               </a-dropdown>
@@ -721,7 +723,7 @@ onUnmounted(() => {
             <template #image>
               <icon-empty :size="36" />
             </template>
-            暂无会话列表
+            {{ t('webApp.emptyList') }}
           </a-empty>
         </div>
       </div>
@@ -803,7 +805,7 @@ onUnmounted(() => {
             <template #icon>
               <icon-poweroff />
             </template>
-            停止响应
+            {{ t('webApp.stopResponse') }}
           </a-button>
         </div>
       </div>
@@ -856,8 +858,8 @@ onUnmounted(() => {
             :audio-to-text-loading="audioToTextLoading"
             :is-recording="isRecording"
             :is-input-breathing="isInputBreathing"
-            clear-title="新增会话"
-            :placeholder="`给 &quot;${web_app?.name ?? '聊天机器人'}&quot; 发送消息`"
+            :clear-title="t('webApp.newConversation')"
+            :placeholder="t('webApp.sendPlaceholder', { name: web_app?.name ?? $t('webApp.botFallback') })"
             @clear="addConversation"
             @upload="triggerFileInput"
             @file-change="(event) => handleFileChange(event)"
@@ -875,7 +877,7 @@ onUnmounted(() => {
         </div>
         <!-- 底部提示信息 -->
         <div class="text-center text-gray-500 text-xs py-4">
-          内容由AI生成，无法确保真实准确，仅供参考
+          {{ t('webApp.aiDisclaimer') }}
         </div>
       </div>
     </div>

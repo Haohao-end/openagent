@@ -15,6 +15,7 @@ import { getErrorCode, getErrorMessage, getErrorReasonCode, getErrorResponseData
 import { type ValidatedError, Message } from '@arco-design/web-vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 type AuthView = 'login' | 'register' | 'registerVerify' | 'challenge' | 'forgot'
 type LoginChallengeSource = 'password' | 'oauth'
@@ -65,9 +66,6 @@ const STORAGE_KEY = 'login_credentials'
 const LOGIN_CHALLENGE_STORAGE_KEY = 'pending_login_challenge'
 const GENERIC_LOGIN_ERROR_MESSAGE = '账号不存在或者密码错误'
 const LEGACY_ACCOUNT_NOT_FOUND_MESSAGE = '账号不存在'
-const ACCOUNT_ALREADY_EXISTS_MESSAGE = '账号已存在，请直接登录'
-const RESET_CODE_SENT_MESSAGE = '如果该邮箱已注册，验证码已发送，请查收'
-const STRONG_PASSWORD_RULE_MESSAGE = '密码最少包含一个字母,一个数字,并且长度在8~16'
 const REQUEST_VALIDATE_ERROR_CODE = 'validate_error'
 const REQUEST_FAIL_ERROR_CODE = 'fail'
 const REASON_INVALID_CREDENTIALS = 'INVALID_CREDENTIALS'
@@ -124,6 +122,7 @@ const registerCountdown = ref(0)
 const registerTimer = ref<number>()
 const credentialStore = useCredentialStore()
 const router = useRouter()
+const { t } = useI18n()
 const { loading: passwordLoginLoading, authorization, handlePasswordLogin } = usePasswordLogin()
 const { loading: prepareRegisterLoading, handlePrepareRegister } = usePrepareRegister()
 const {
@@ -140,26 +139,26 @@ const { loading: resendLoginChallengeLoading, handleResendLoginChallenge } =
   useResendLoginChallenge()
 const { loading: providerLoading, redirect_url, handleProvider } = useProvider()
 const countdownText = computed(() => {
-  return countdown.value > 0 ? `${countdown.value}秒后重发` : '发送验证码'
+  return countdown.value > 0 ? t('common.actions.resendInSeconds', { count: countdown.value }) : t('common.actions.sendCode')
 })
 const challengeCountdownText = computed(() => {
-  return challengeCountdown.value > 0 ? `${challengeCountdown.value}秒后重发` : '重发验证码'
+  return challengeCountdown.value > 0 ? t('common.actions.resendInSeconds', { count: challengeCountdown.value }) : t('common.actions.sendCode')
 })
 const registerCountdownText = computed(() => {
-  return registerCountdown.value > 0 ? `${registerCountdown.value}秒后重发` : '重发验证码'
+  return registerCountdown.value > 0 ? t('common.actions.resendInSeconds', { count: registerCountdown.value }) : t('common.actions.sendCode')
 })
 const hasOauthOnlyProviders = computed(() => oauthOnlyProviders.value.length > 0)
 const challengeDescription = computed(() => {
   if (loginChallenge.value.risk_reason === 'new_ip') {
-    return `检测到本次登录来自新的 IP 环境。请输入发送到 ${loginChallenge.value.masked_email || '绑定邮箱'} 的验证码，确认是你本人操作。`
+    return t('authForm.challengeDescription.newIp', { email: loginChallenge.value.masked_email || t('authForm.challengeDescription.defaultEmail') })
   }
-  return `请输入发送到 ${loginChallenge.value.masked_email || '绑定邮箱'} 的验证码，完成本次登录验证。`
+  return t('authForm.challengeDescription.default', { email: loginChallenge.value.masked_email || t('authForm.challengeDescription.defaultEmail') })
 })
 const registerEntryDescription = computed(() => {
-  return `使用邮箱完成注册，我们会向 ${registerForm.value.email || '您的邮箱'} 发送验证码。`
+  return t('authForm.registerEntryDescription', { email: registerForm.value.email || t('authForm.registerDefaultEmail') })
 })
 const registerDescription = computed(() => {
-  return `该邮箱尚未注册。请输入发送到 ${registerForm.value.email || '您的邮箱'} 的验证码，完成注册并登录。`
+  return t('authForm.registerDescription', { email: registerForm.value.email || t('authForm.registerDefaultEmail') })
 })
 
 const getUserFriendlyErrorMessage = (error: unknown, fallback: string) => {
@@ -180,7 +179,7 @@ const getUserFriendlyErrorMessage = (error: unknown, fallback: string) => {
     normalizedMessage.includes('failed to fetch') ||
     normalizedMessage.includes('timeout')
   ) {
-    return '网络连接异常，请稍后重试'
+    return t('auth.errors.networkErrorRetry')
   }
 
   return rawMessage
@@ -463,19 +462,19 @@ const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email
 const handleSendCode = async () => {
   const email = forgotForm.value.email.trim()
   if (!email) {
-    Message.error('请输入邮箱地址')
+    Message.error(t('authForm.enterEmail'))
     return
   }
 
   if (!validateEmail(email)) {
-    Message.error('请输入有效的邮箱地址')
+    Message.error(t('authForm.enterValidEmail'))
     return
   }
 
   try {
     sendingCode.value = true
     const resp = await sendResetCode(email)
-    Message.success(resp.message || RESET_CODE_SENT_MESSAGE)
+    Message.success(resp.message || t('auth.errors.resetCodeSent'))
     forgotStep.value = 2
 
     clearCountdown()
@@ -487,7 +486,7 @@ const handleSendCode = async () => {
       }
     }, 1000)
   } catch (error: unknown) {
-    Message.error(getUserFriendlyErrorMessage(error, '发送验证码失败，请稍后重试'))
+    Message.error(getUserFriendlyErrorMessage(error, t('auth.errors.sendCodeFailed')))
   } finally {
     sendingCode.value = false
   }
@@ -507,24 +506,24 @@ const finalizeLoginSuccess = async (credential: LoginAuthorizationData) => {
   })
 
   if (props.redirectAfterLogin) {
-    Message.success('登录成功，正在跳转')
+    Message.success(t('auth.errors.loginSuccessRedirecting'))
     await router.replace({ path: '/home' })
     return
   }
 
-  Message.success('登录成功')
+  Message.success(t('auth.errors.loginSuccess'))
   emits('success')
 }
 
 const handleVerifyChallenge = async () => {
   if (!loginChallenge.value.challenge_id) {
-    errorMessage.value = '登录验证已失效，请重新登录'
+    errorMessage.value = t('auth.errors.loginVerificationExpired')
     backToLogin()
     return
   }
 
   if (!challengeCode.value.trim()) {
-    Message.error('请输入验证码')
+    Message.error(t('authForm.enterVerificationCode'))
     return
   }
 
@@ -537,7 +536,7 @@ const handleVerifyChallenge = async () => {
     clearLoginChallenge()
     await finalizeLoginSuccess(loginResult)
   } catch (error: unknown) {
-    errorMessage.value = getUserFriendlyErrorMessage(error, '登录验证失败，请重试')
+    errorMessage.value = getUserFriendlyErrorMessage(error, t('auth.errors.loginVerificationFailed'))
   }
 }
 
@@ -548,7 +547,7 @@ const handleResendChallengeCode = async () => {
     await handleResendLoginChallenge(loginChallenge.value.challenge_id)
     startChallengeCountdown()
   } catch (error: unknown) {
-    errorMessage.value = getUserFriendlyErrorMessage(error, '验证码发送失败，请稍后重试')
+    errorMessage.value = getUserFriendlyErrorMessage(error, t('auth.errors.verificationCodeSendFailed'))
   }
 }
 
@@ -564,7 +563,7 @@ const prepareRegisterByEmailAndPassword = async (
     Message.success(message)
     return { ok: true, message }
   } catch (error: unknown) {
-    const message = getUserFriendlyErrorMessage(error, '验证码发送失败，请稍后重试')
+    const message = getUserFriendlyErrorMessage(error, t('auth.errors.sendCodeFailed'))
     const reasonCode = getErrorReasonCode(error)
     const requestCode = getErrorCode(error)
     const providers =
@@ -591,22 +590,22 @@ const handleStartRegister = async () => {
   const password = registerForm.value.password
 
   if (!email) {
-    Message.error('请输入邮箱地址')
+    Message.error(t('auth.errors.enterEmail'))
     return
   }
 
   if (!validateEmail(email)) {
-    Message.error('请输入有效的邮箱地址')
+    Message.error(t('auth.errors.enterValidEmail'))
     return
   }
 
   if (!password) {
-    Message.error('请输入注册密码')
+    Message.error(t('auth.errors.enterPassword'))
     return
   }
 
   if (!STRONG_PASSWORD_REGEX.test(password)) {
-    Message.error(STRONG_PASSWORD_RULE_MESSAGE)
+    Message.error(t('auth.errors.strongPasswordRule'))
     return
   }
 
@@ -618,7 +617,7 @@ const handleStartRegister = async () => {
     loginForm.value.email = email
     loginForm.value.password = ''
     authView.value = 'login'
-    errorMessage.value = ACCOUNT_ALREADY_EXISTS_MESSAGE
+    errorMessage.value = t('auth.errors.accountAlreadyExists')
   }
 }
 
@@ -630,13 +629,13 @@ const handleResendRegisterCode = async () => {
     startRegisterCountdown()
     Message.success(resp.message || '验证码已发送到您的邮箱,请查收')
   } catch (error: unknown) {
-    Message.error(getUserFriendlyErrorMessage(error, '验证码发送失败，请稍后重试'))
+    Message.error(getUserFriendlyErrorMessage(error, t('auth.errors.sendCodeFailed')))
   }
 }
 
 const handleVerifyRegisterAction = async () => {
   if (!registerForm.value.code.trim()) {
-    Message.error('请输入验证码')
+    Message.error(t('authForm.enterVerificationCode'))
     return
   }
 
@@ -654,28 +653,28 @@ const handleVerifyRegisterAction = async () => {
     resetRegisterForm()
     await finalizeLoginSuccess(loginResult)
   } catch (error: unknown) {
-    errorMessage.value = getUserFriendlyErrorMessage(error, '注册失败，请稍后重试')
+    errorMessage.value = getUserFriendlyErrorMessage(error, t('auth.errors.registerFailed'))
   }
 }
 
 const handleResetPassword = async () => {
   if (!forgotForm.value.code) {
-    Message.error('请输入验证码')
+    Message.error(t('auth.errors.enterCode'))
     return
   }
 
   if (!forgotForm.value.new_password) {
-    Message.error('请输入新密码')
+    Message.error(t('auth.errors.enterNewPassword'))
     return
   }
 
   if (forgotForm.value.new_password !== forgotForm.value.confirm_password) {
-    Message.error('两次输入的密码不一致')
+    Message.error(t('auth.errors.passwordsDoNotMatch'))
     return
   }
 
   if (!STRONG_PASSWORD_REGEX.test(forgotForm.value.new_password)) {
-    Message.error(STRONG_PASSWORD_RULE_MESSAGE)
+    Message.error(t('auth.errors.strongPasswordRule'))
     return
   }
 
@@ -686,12 +685,12 @@ const handleResetPassword = async () => {
       forgotForm.value.code.trim(),
       forgotForm.value.new_password,
     )
-    Message.success('密码重置成功,请使用新密码登录')
+    Message.success(t('auth.errors.resetPasswordSuccess'))
     loginForm.value.email = forgotForm.value.email.trim()
     loginForm.value.password = ''
     backToLogin()
   } catch (error: unknown) {
-    Message.error(getUserFriendlyErrorMessage(error, '密码重置失败，请稍后重试'))
+    Message.error(getUserFriendlyErrorMessage(error, t('auth.errors.resetPasswordFailed')))
   } finally {
     resetting.value = false
   }
@@ -718,14 +717,14 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
 
     if (loginResult.challenge_required) {
       applyLoginChallenge(loginResult, 'password')
-      Message.warning('检测到新的登录环境，请完成邮箱验证码验证')
+      Message.warning(t('auth.errors.newLoginEnvironment'))
       return
     }
 
     saveCredentials()
     await finalizeLoginSuccess(loginResult)
   } catch (error: unknown) {
-    const message = getUserFriendlyErrorMessage(error, '登录失败，请检查邮箱和密码后重试')
+    const message = getUserFriendlyErrorMessage(error, t('auth.errors.loginFailedCheckCredentials'))
     const reasonCode = getErrorReasonCode(error)
     const shouldAutoRegister =
       reasonCode === REASON_INVALID_CREDENTIALS ||
@@ -738,7 +737,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
       }
 
       if (result.reasonCode === REASON_ACCOUNT_EXISTS) {
-        errorMessage.value = GENERIC_LOGIN_ERROR_MESSAGE
+        errorMessage.value = t('auth.errors.accountNotFoundOrWrongPassword')
         loginForm.value.password = ''
         return
       }
@@ -763,7 +762,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
     }
 
     errorMessage.value = message
-    if (message === '密码错误' || message === GENERIC_LOGIN_ERROR_MESSAGE) {
+    if (message === '密码错误' || message === GENERIC_LOGIN_ERROR_MESSAGE || message === t('auth.errors.accountNotFoundOrWrongPassword')) {
       loginForm.value.password = ''
     }
   }
@@ -799,7 +798,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               : authView === 'registerVerify'
                 ? '首次注册需要完成邮箱验证码验证'
                 : authView === 'challenge'
-                  ? '检测到新的登录环境，请完成邮箱验证码验证'
+                  ? '检测到本次登录来自新的 IP 环境。请输入发送到{email}的验证码，确认是你本人操作。'
                   : forgotStep === 1
                     ? '输入您的邮箱'
                     : '输入验证码并设置新密码'
@@ -888,7 +887,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
         <a-form-item
           field="email"
           class="login-input !mb-4"
-          :rules="[{ type: 'email', required: true, message: '登录/注册账号必须是合法的邮箱' }]"
+          :rules="[{ type: 'email', required: true, message: t('authForm.validEmailRules') }]"
           :validate-trigger="['change', 'blur']"
           hide-label
         >
@@ -897,7 +896,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             size="large"
             allow-clear
             autocomplete="username"
-            placeholder="登录/注册账号"
+            :placeholder="t('authForm.accountEmail')"
             :input-attrs="{ 'aria-label': $t('authForm.accountEmail') }"
           >
             <template #prefix>
@@ -909,7 +908,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
         <a-form-item
           field="password"
           class="login-input !mb-2"
-          :rules="[{ required: true, message: '账号密码不能为空' }]"
+          :rules="[{ required: true, message: t('authForm.passwordRequired') }]"
           :validate-trigger="['change', 'blur']"
           hide-label
         >
@@ -917,7 +916,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             v-model="loginForm.password"
             size="large"
             autocomplete="current-password"
-            placeholder="账号密码"
+            :placeholder="t('authForm.accountPassword')"
             :input-attrs="{ 'aria-label': $t('authForm.accountPassword') }"
           >
             <template #prefix>
@@ -927,9 +926,9 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
         </a-form-item>
 
         <div class="flex items-center justify-between text-sm text-slate-600 mb-4">
-          <a-checkbox v-model="rememberPassword" @change="handleRememberChange">记住密码</a-checkbox>
+          <a-checkbox v-model="rememberPassword" @change="handleRememberChange">{{ t('authForm.rememberPassword') }}</a-checkbox>
           <a-link class="!text-slate-500 hover:!text-slate-700" @click="openForgotPassword">
-            忘记密码?
+            {{ t('authForm.forgotPassword') }}
           </a-link>
         </div>
 
@@ -941,13 +940,13 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
           long
           class="login-submit-btn !text-base !font-medium"
         >
-          登录
+          {{ t('authForm.login') }}
         </a-button>
 
         <div class="text-center mt-4">
-          <span class="text-sm text-slate-500">没有账号？</span>
+          <span class="text-sm text-slate-500">{{ t('authForm.noAccount') }}</span>
           <a-link class="!text-slate-600 hover:!text-slate-800" @click="openRegister">
-            邮箱验证码注册
+            {{ t('authForm.registerWithCode') }}
           </a-link>
         </div>
 
@@ -981,7 +980,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                 />
               </svg>
             </template>
-            Google
+            {{ OAUTH_PROVIDER_LABELS.google }} {{ t('authForm.login') }}
           </a-button>
 
           <a-button
@@ -1000,7 +999,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                 <icon-github :size="12" />
               </span>
             </template>
-            GitHub
+            {{ OAUTH_PROVIDER_LABELS.github }} {{ t('authForm.login') }}
           </a-button>
         </div>
       </a-form>
@@ -1016,7 +1015,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             autocomplete="email"
             size="large"
             allow-clear
-            placeholder="请输入注册邮箱"
+            :placeholder="t('authForm.registerEmailPlaceholder')"
             :input-attrs="{ 'aria-label': $t('authForm.registerEmail') }"
             @keyup.enter="handleStartRegister"
           >
@@ -1031,7 +1030,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             v-model="registerForm.password"
             autocomplete="new-password"
             size="large"
-            placeholder="请设置密码(至少一个字母,一个数字,长度8-16位)"
+            :placeholder="t('authForm.registerPasswordPlaceholder')"
             :input-attrs="{ 'aria-label': $t('authForm.registerPassword') }"
             @keyup.enter="handleStartRegister"
           >
@@ -1055,7 +1054,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
         <div class="text-center mt-4">
           <span class="text-sm text-slate-500">已有账号？</span>
           <a-link class="!text-slate-600 hover:!text-slate-800" @click="backToLogin">
-            返回登录
+            {{ t('authForm.backToLogin') }}
           </a-link>
         </div>
       </div>
@@ -1079,7 +1078,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             autocomplete="one-time-code"
             :input-attrs="{ 'aria-label': $t('authForm.registerVerificationCode') }"
             size="large"
-            placeholder="请输入6位验证码"
+            :placeholder="t('authForm.verificationCodePlaceholder')"
             maxlength="6"
             @keyup.enter="handleVerifyRegisterAction"
           >
@@ -1131,7 +1130,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             autocomplete="one-time-code"
             :input-attrs="{ 'aria-label': $t('authForm.loginChallengeCode') }"
             size="large"
-            placeholder="请输入6位验证码"
+            :placeholder="t('authForm.verificationCodePlaceholder')"
             maxlength="6"
             @keyup.enter="handleVerifyChallenge"
           >
@@ -1161,13 +1160,13 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
           class="login-submit-btn !text-base !font-medium"
           @click="handleVerifyChallenge"
         >
-          完成登录验证
+          {{ t('authForm.completeLoginVerification') }}
         </a-button>
 
         <div class="text-center mt-4">
           <a-link class="!text-slate-500 hover:!text-slate-700" @click="backToLogin">
             <icon-left />
-            返回登录
+            {{ t('authForm.backToLogin') }}
           </a-link>
         </div>
       </div>
@@ -1180,7 +1179,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               autocomplete="email"
               size="large"
               allow-clear
-              placeholder="请输入邮箱"
+              :placeholder="t('authForm.emailPlaceholder')"
               :input-attrs="{ 'aria-label': $t('passwordResetForm.email') }"
               @keyup.enter="handleSendCode"
             >
@@ -1197,7 +1196,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             class="login-submit-btn !text-base !font-medium"
             @click="handleSendCode"
           >
-            发送验证码
+            {{ t('authForm.sendCode') }}
           </a-button>
         </div>
 
@@ -1207,7 +1206,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               v-model="forgotForm.code"
               autocomplete="one-time-code"
               size="large"
-              placeholder="请输入6位验证码"
+              :placeholder="t('authForm.verificationCodePlaceholder')"
               maxlength="6"
               :input-attrs="{ 'aria-label': $t('passwordResetForm.code') }"
               @keyup.enter="handleResetPassword"
@@ -1234,7 +1233,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               v-model="forgotForm.new_password"
               autocomplete="new-password"
               size="large"
-              placeholder="新密码(至少一个字母,一个数字,长度8-16位)"
+              :placeholder="t('authForm.newPasswordPlaceholder')"
               :input-attrs="{ 'aria-label': $t('passwordResetForm.newPassword') }"
             >
               <template #prefix>
@@ -1248,7 +1247,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               v-model="forgotForm.confirm_password"
               autocomplete="new-password"
               size="large"
-              placeholder="请再次输入新密码"
+              :placeholder="t('authForm.confirmPasswordPlaceholder')"
               :input-attrs="{ 'aria-label': $t('passwordResetForm.confirmPassword') }"
               @keyup.enter="handleResetPassword"
             >
@@ -1266,14 +1265,14 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
             class="login-submit-btn !text-base !font-medium"
             @click="handleResetPassword"
           >
-            重置密码
+            {{ t('authForm.resetPassword') }}
           </a-button>
         </div>
 
         <div class="text-center mt-4">
           <a-link class="!text-slate-500 hover:!text-slate-700" @click="handleForgotBack">
             <icon-left />
-            {{ forgotStep === 1 ? '返回登录' : '返回上一步' }}
+            {{ forgotStep === 1 ? t('authForm.backToLogin') : t('authForm.returnToPreviousStep') }}
           </a-link>
         </div>
       </div>

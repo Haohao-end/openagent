@@ -21,27 +21,26 @@
       </div>
 
       <div class="w-1/2 pl-8 space-y-4">
-        <div class="animate-[slideUp_0.5s_ease-out_forwards] text-3xl font-bold text-blue-500 opacity-0">OOPS!</div>
+        <div class="animate-[slideUp_0.5s_ease-out_forwards] text-3xl font-bold text-blue-500 opacity-0">{{ t('auth.errors.notFound.title') }}</div>
         <div class="animate-[slideUp_0.5s_ease-out_forwards] [animation-delay:0.1s] text-sm text-blue-400 opacity-0">
-          前往
           <a
             class="text-blue-500  cursor-pointer"
             @click="goHome"
           >
-            AI Agent首页
+            {{ t('auth.errors.notFound.aiAgentHome') }}
           </a>
         </div>
         <div class="animate-[slideUp_0.5s_ease-out_forwards] [animation-delay:0.2s] text-xl font-bold text-gray-400 opacity-0">
           {{ message }}
         </div>
         <div class="animate-[slideUp_0.5s_ease-out_forwards] [animation-delay:0.3s] text-sm text-gray-400 opacity-0">
-          请检查您的地址是否正确，或者返回主页
+          {{ t('auth.errors.notFound.description') }}
         </div>
         <button
           class="mt-4 animate-[slideUp_0.5s_ease-out_forwards] [animation-delay:0.5s] rounded-full bg-blue-500 px-6 py-2 text-white opacity-0"
           @click="goHome"
         >
-          返回首页
+          {{ t('auth.errors.notFound.goHome') }}
         </button>
       </div>
     </div>
@@ -50,9 +49,11 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const router = useRouter()
-const message = '服务器无法正常提供信息，或是服务器无法回应...'
+const message = t('auth.errors.notFound.heading')
 
 function goHome() {
   router.push('/home')

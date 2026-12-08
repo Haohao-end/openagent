@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, shallowMount } from '@vue/test-utils'
+import { createTestI18n } from '@/i18n'
 import { defineComponent } from 'vue'
 import WebAppsIndexView from '@/views/web-apps/IndexView.vue'
 
@@ -236,6 +237,7 @@ const mountView = (options: Parameters<typeof shallowMount>[1] = {}) => {
         ...defaultStubs,
         ...options.global?.stubs,
       },
+      plugins: [createTestI18n()],
     },
   })
 }

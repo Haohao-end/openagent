@@ -104,14 +104,14 @@ defineExpose({ open, handleSubmit })
 
         <!-- Actions -->
         <div class="flex justify-end gap-2 pt-2 border-t">
-          <a-button :disabled="loading" @click="close">{{ t('common.cancel') }}</a-button>
+          <a-button :disabled="loading" @click="close">{{ t('common.actions.cancel') }}</a-button>
           <a-button
             type="primary"
             :loading="loading"
             :disabled="loading"
             @click="handleSubmit"
           >
-            {{ t('common.submit') }}
+            {{ t('common.actions.submit') }}
           </a-button>
         </div>
       </div>

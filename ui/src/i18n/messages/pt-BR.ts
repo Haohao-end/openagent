@@ -1,19 +1,106 @@
 export default {
     authForm: {
-        accountEmail: 'E-mail da conta',
-        accountPassword: 'Senha da conta',
-        registerVerificationCode: 'Código de verificação de registro',
-        registerEmail: 'E-mail de registro',
-        registerPassword: 'Senha de registro',
-        loginChallengeCode: 'Código de verificação de login'
+      accountEmail: 'E-mail da conta',
+      accountPassword: 'Senha da conta',
+      registerVerificationCode: 'Código de verificação de registro',
+      registerEmail: 'E-mail de registro',
+      registerPassword: 'Senha de registro',
+      loginChallengeCode: 'Código de verificação de login',
+      registerWithCode: 'Registrar com código de verificação por e-mail',
+      welcomeLogin: 'Faça login com sua conta de e-mail para continuar seu espaço de trabalho AI',
+      welcomeRegister: 'Registre-se com seu e-mail e faça login após a verificação',
+      welcomeRegisterVerify: 'O primeiro registro requer código de verificação por e-mail',
+      welcomeChallenge: 'Novo ambiente de login detectado. Insira o código de verificação enviado para {email} para confirmar sua identidade.',
+      registerEntryDescription: 'Registre-se com seu e-mail. Enviaremos um código de verificação para {email}.',
+      registerDescription: 'Este e-mail não está registrado. Insira o código de verificação enviado para {email} para concluir o registro e o login.',
+      thirdPartyLoginBound: 'Este e-mail já está vinculado a um login de terceiros. Você pode continuar usando um dos seguintes métodos:',
+      sendRegisterCode: 'Enviar código de verificação de registro',
+      enterCodeAndNewPassword: 'Insira o código de verificação e defina uma nova senha',
+      haveAccount: 'Já tem uma conta?',
+      challengeDescription: {
+        default: 'Novo ambiente de login detectado. Insira o código de verificação enviado para {email} para confirmar sua identidade.',
+        defaultEmail: 'E-mail vinculado',
+        newIp: 'Novo ambiente de login detectado. Insira o código de verificação enviado para {email} para confirmar sua identidade.',
+      },
+      registerDefaultEmail: 'E-mail vinculado',
+      completeLoginVerification: 'Complete a verificação de login',
+      rememberPassword: 'Lembrar senha',
+      forgotPassword: 'Esqueceu a senha?',
+      validEmailRules: 'Insira um e-mail válido',
+      registerEmailPlaceholder: 'Insira o e-mail de registro',
+      registerPasswordPlaceholder: 'Defina uma senha (pelo menos uma letra e um número, 8-16 caracteres)',
+      emailPlaceholder: 'Insira seu e-mail',
+            newPasswordPlaceholder: 'Use de 8 a 16 caracteres, com pelo menos uma letra e um número',
+      verificationCodePlaceholder: 'Insira um código de verificação de 6 dígitos',
+      confirmPasswordPlaceholder: 'Reinsira a nova senha',
+      enterEmail: 'Insira seu e-mail',
+      enterValidEmail: 'Insira um e-mail válido',
+      enterVerificationCode: 'Insira o código de verificação',
+      resendCode: 'Reenviar',
+      resetCodeSent: 'Se este e-mail já estiver registrado, o código de verificação já foi enviado. Verifique sua caixa de entrada.',
+      sendCode: 'Enviar código de verificação',
+      backToLogin: 'Voltar ao login',
+      returnToPreviousStep: 'Voltar ao passo anterior',
+      passwordRequired: 'A senha não pode estar vazia',
+      login: 'Entrar',
+      noAccount: 'Não tem conta? Cadastre-se',
+    },
+    auth: {
+      errors: {
+        accountAlreadyExists: 'Conta já existe, faça login diretamente',
+        accountNotFoundOrWrongPassword: 'Conta não encontrada ou senha incorreta',
+        enterCode: 'Insira o código de verificação',
+        enterEmail: 'Insira seu e-mail',
+        enterNewPassword: 'Insira uma nova senha',
+        enterPassword: 'Insira sua senha',
+        enterValidEmail: 'Insira um e-mail válido',
+        loginFailedCheckCredentials: 'Falha no login. Verifique o e-mail e a senha e tente novamente',
+        loginSuccess: 'Login bem-sucedido',
+        loginSuccessRedirecting: 'Login bem-sucedido, redirecionando',
+        loginVerificationExpired: 'A verificação de login expirou. Faça login novamente',
+        loginVerificationFailed: 'Falha na verificação de login. Tente novamente',
+        networkErrorRetry: 'Erro de conexão com a rede, atualize e tente novamente',
+        newLoginEnvironment: 'Novo ambiente de login detectado. Conclua a verificação por e-mail',
+        passwordsDoNotMatch: 'As duas novas senhas não coincidem',
+        registerFailed: 'Falha no registro. Tente novamente mais tarde',
+        resetCodeSent: 'Se este e-mail já estiver registrado, o código de verificação já foi enviado. Verifique sua caixa de entrada.',
+        resetPasswordFailed: 'Falha ao redefinir a senha. Tente novamente mais tarde',
+        resetPasswordSuccess: 'Senha redefinida com sucesso, retornando à página de login',
+        sendCodeFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
+        strongPasswordRule: 'A senha deve conter pelo menos uma letra e um número, com comprimento entre 8 e 16 caracteres',
+        verificationCodeSendFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
+        forbidden: {
+          aiAgentHome: 'Voltar para a página principal do assistente AI',
+          description: 'Você não tem permissão para acessar esta página',
+          goHome: 'Voltar para a página inicial',
+          heading: 'Desculpe, a página não foi encontrada',
+          title: 'Você não tem permissão para acessar esta página',
+        },
+      },
     },
     passwordResetForm: {
         email: 'E-mail de redefinição de senha',
         code: 'Código de verificação de redefinição de senha',
         newPassword: 'Nova senha',
-        confirmPassword: 'Confirmar nova senha'
+        confirmPassword: 'Confirmar nova senha',
     },
     common: {
+    requestErrors: {
+      invalidResponse: 'Formato de resposta inválido',
+      notFound: 'Recurso não encontrado',
+      forbidden: 'Acesso negado',
+      requestFailed: 'Falha na solicitação',
+      timeout: 'Tempo limite da solicitação excedido',
+      cancelled: 'Solicitação cancelada',
+      networkRequestFailed: 'Falha na solicitação de rede',
+      streamUnreadable: 'Não foi possível ler a resposta em streaming',
+      streamParseFailed: 'Falha ao interpretar os dados do streaming',
+      streamReadFailed: 'Falha ao ler os dados do streaming',
+      uploadFailed: 'Falha no envio',
+      uploadInvalidResponse: 'Falha no envio: formato de resposta inválido',
+      uploadTimeout: 'Tempo limite do envio excedido',
+      networkError: 'Erro de rede',
+    },
         actions: {
             cancel: 'Cancelar',
             save: 'Salvar',
@@ -30,7 +117,7 @@ export default {
             deleteConversation: 'Excluir conversa',
             search: 'Pesquisa',
             sendCode: 'Enviar código',
-            resendInSeconds: 'Reenviar em {count}s'
+            resendInSeconds: 'Reenviar em {count}s',
         },
         status: {
             noRecord: 'Nenhum registro',
@@ -42,13 +129,13 @@ export default {
             active: 'Ativo',
             revoked: 'Revogado',
             expired: 'Expirado',
-            legacy: 'Credencial legada'
+            legacy: 'Credencial legada',
         },
         conversation: {
-            renameFailed: 'Falha ao renomear a conversa. Tente novamente.'
+            renameFailed: 'Falha ao renomear a conversa. Tente novamente.',
         },
         yes: 'Sim',
-        no: 'Não'
+        no: 'Não',
     },
     layout: {
         sidebar: {
@@ -67,7 +154,7 @@ export default {
             recentConversationsCount: 'Conversas recentes ({count})',
             searchHistory: 'Histórico de conversas',
             collapse: 'Recolher',
-            expand: 'Expandir'
+            expand: 'Expandir',
         },
         account: {
             settings: 'Configurações da conta',
@@ -83,6 +170,9 @@ export default {
             sendFailed: 'Falha ao enviar mensagem. Tente novamente mais tarde.',
             stopFailed: 'Falha ao parar a resposta. Tente novamente mais tarde.',
             loadConversationListFailed: 'Falha ao carregar a lista de conversas. Tente novamente mais tarde.',
+      sendPlaceholder: 'Enviar uma mensagem para "{name}"',
+      botFallback: 'Robô de chat',
+      aiDisclaimer: 'O conteúdo é gerado por IA, pode não ser preciso e serve apenas como referência',
         },
     },
     settings: {
@@ -92,7 +182,7 @@ export default {
             security: 'Segurança',
             bindings: 'Contas vinculadas',
             devices: 'Dispositivos',
-            language: 'Idioma'
+            language: 'Idioma',
         },
         profile: {
             title: 'Perfil',
@@ -111,7 +201,7 @@ export default {
             accountId: 'ID da conta',
             registeredAt: 'Registrado em',
             lastLoginAt: 'Último login',
-            lastLoginIp: 'IP do último login'
+            lastLoginIp: 'IP do último login',
         },
         security: {
             title: 'Segurança',
@@ -130,7 +220,7 @@ export default {
             confirmNewPasswordPlaceholder: 'Digite a nova senha novamente',
             forgotPasswordHint: 'Se você esquecer sua senha, pode redefini-la pela página de login com um código de verificação por e-mail.',
             submitSetPassword: 'Definir senha',
-            submitUpdatePassword: 'Atualizar senha'
+            submitUpdatePassword: 'Atualizar senha',
         },
         bindings: {
             title: 'Contas Vinculadas',
@@ -141,7 +231,7 @@ export default {
             bound: 'Vinculado',
             unbound: 'Não vinculado',
             goBind: 'Vincular',
-            unbind: 'Desvincular'
+            unbind: 'Desvincular',
         },
         devices: {
             title: 'Dispositivos',
@@ -162,7 +252,7 @@ export default {
             noOtherSessions: 'Não há outros dispositivos ativos',
             currentDeviceTag: 'Dispositivo atual',
             onlineSessionTag: 'Sessão online',
-            newIpTag: 'Novo IP'
+            newIpTag: 'Novo IP',
         },
         language: {
             title: 'Idioma',
@@ -177,7 +267,7 @@ export default {
                 ptBR: 'Português (Brasil)',
                 jaJP: 'Japonês',
                 deDE: 'Alemão',
-                koKR: 'Coreano'
+                koKR: 'Coreano',
             }
         },
         sessionMeta: {
@@ -187,7 +277,7 @@ export default {
             firstLoginTime: 'Primeiro horário de login',
             lastActiveTime: 'Última atividade',
             sessionExpiresAt: 'Expiração da sessão',
-            legacySessionUnsupported: 'Não disponível para credenciais legadas. Faça login novamente para visualizar.'
+            legacySessionUnsupported: 'Não disponível para credenciais legadas. Faça login novamente para visualizar.',
         },
         messages: {
             copyAccountIdSuccess: 'ID da conta copiado',
@@ -202,10 +292,10 @@ export default {
             deviceLoadError: 'Falha ao carregar dados do dispositivo. Atualize a página e tente novamente.',
             confirmUnbind: 'Desvincular {provider}? Você não poderá mais usá-lo para fazer login nesta conta.',
             confirmRevokeSession: 'Sair de {device}? Ele precisará fazer login novamente em seguida.',
-            confirmRevokeOthers: 'Sair de todos os outros dispositivos exceto o atual?'
+            confirmRevokeOthers: 'Sair de todos os outros dispositivos exceto o atual?',
         },
         history: {
-            statusAll: 'Todos os status'
+            statusAll: 'Todos os status',
         }
     },
     space: {
@@ -220,7 +310,7 @@ export default {
             tools: 'Plugins',
             workflows: 'Fluxos de trabalho',
             mcp: 'MCP',
-            datasets: 'Bases de conhecimento'
+            datasets: 'Bases de conhecimento',
         },
         searchPlaceholder: 'Pesquisar por palavra-chave',
         tools: {
@@ -255,7 +345,7 @@ export default {
                 path: 'Caminho',
                 key: 'Chave',
                 value: 'Valor',
-                action: 'Ação'
+                action: 'Ação',
             },
             headers: 'Cabeçalhos',
             addHeader: 'Adicionar parâmetro',
@@ -271,7 +361,7 @@ export default {
             noTools: 'Nenhuma ferramenta',
             recentEdited: 'Editado recentemente',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados',
+            loadedAll: 'Todos data loaded',
             empty: 'Nenhum plugin disponível',
             detailTitle: 'Detalhes do plugin',
             providerSummary: '{name} · {count} ferramentas',
@@ -281,7 +371,7 @@ export default {
             noDescription: 'Sem descrição',
             loadFailed: 'Falha ao carregar os plugins',
             edit: 'Editar Ferramenta',
-            parameters: 'Parâmetros'
+            parameters: 'Parâmetros',
         },
         mcp: {
             loadFailed: 'Falha ao carregar a lista de MCP',
@@ -349,26 +439,26 @@ export default {
             saveFailed: 'Falha ao salvar o MCP',
             aiConfigSuccess: 'Configuração de MCP gerada por IA',
             aiConfigFailed: 'Falha na geração de IA. Ajuste a descrição e tente novamente.',
-            namePlaceholderExample: 'Nome do MCP, por exemplo: 12306 MCP'
+            namePlaceholderExample: 'Nome do MCP, por exemplo: 12306 MCP',
         },
         workflows: {
             list: {
-                editWorkflow: 'Editar fluxo de trabalho',
+                editWorkflow: 'Editar Workflow',
                 deleteWorkflow: 'Excluir',
                 unknownUser: 'Usuário desconhecido',
                 recentEdited: 'Editado recentemente',
                 noAvailable: 'Nenhum fluxo de trabalho disponível',
                 loading: 'Carregando',
-                loaded: 'Todos os dados foram carregados',
+                loaded: 'Todos data loaded',
                 nodeCount: '{count} nós',
-                loadFailed: 'Falha ao carregar os fluxos de trabalho'
+                loadFailed: 'Falha ao carregar os fluxos de trabalho',
             }
         },
         datasets: {
             title: 'Bases de conhecimento',
             empty: 'Nenhuma base de conhecimento disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados',
+            loadedAll: 'Todos data loaded',
             recentEdited: 'Editado recentemente',
             unknownUser: 'Usuário desconhecido',
             settings: 'Configurações',
@@ -390,7 +480,7 @@ export default {
                 nameRequired: 'O nome da base de conhecimento é obrigatório',
                 namePlaceholder: 'Informe o nome da base de conhecimento',
                 descriptionLabel: 'Descrição da base de conhecimento',
-                descriptionPlaceholder: 'Descreva o conteúdo da base de conhecimento'
+                descriptionPlaceholder: 'Descreva o conteúdo da base de conhecimento',
             },
             documents: {
                 title: 'Documentos da base de conhecimento',
@@ -411,7 +501,7 @@ export default {
                     segmentCount: 'Segmentos',
                     source: 'Fonte',
                     text: 'Texto',
-                    time: 'Hora'
+                    time: 'Hora',
                 },
                 statuses: {
                     completed: 'Concluído',
@@ -422,19 +512,19 @@ export default {
                     available: 'Disponível',
                     disabled: 'Desativado',
                     switching: 'Alternando',
-                    enabled: 'Ativado'
+                    enabled: 'Ativado',
                 },
                 empty: {
                     matched: 'Nenhum documento correspondente',
                     none: 'Ainda não há documentos nesta base de conhecimento',
-                    segments: 'Nenhum segmento disponível'
+                    segments: 'Nenhum segmento disponível',
                 },
                 create: {
                     title: 'Adicionar arquivo',
                     steps: {
                         upload: 'Enviar',
                         segment: 'Segment Configurações',
-                        process: 'Data Processando'
+                        process: 'Data Processando',
                     },
                     uploadTip: 'Aceita PDF, TXT, DOC, DOCX e MD. Até 10 arquivos, de no máximo 10 MB cada.',
                     uploadRequired: 'Envie os arquivos que deseja adicionar à base de conhecimento',
@@ -464,7 +554,7 @@ export default {
                     processingHint: 'Clique em Confirmar para sair. O processamento continuará em segundo plano e poderá ser referenciado após a conclusão.',
                     previous: 'Anterior',
                     next: 'Próximo',
-                    confirm: 'Confirmar'
+                    confirm: 'Confirmar',
                 },
                 hitTesting: {
                     title: 'Teste de recuperação',
@@ -475,7 +565,7 @@ export default {
                     strategies: {
                         semantic: 'Busca semântica',
                         full_text: 'Pesquisa de texto completo',
-                        hybrid: 'Busca híbrida'
+                        hybrid: 'Busca híbrida',
                     },
                     queryPlaceholder: 'Digite um texto de consulta. Recomenda-se uma frase curta.',
                     recall: 'Teste de recuperação',
@@ -485,7 +575,7 @@ export default {
                     maxRecall: 'Contagem máx. de recuperação',
                     minScore: 'Pontuação mínima',
                     cancel: 'Cancelar',
-                    save: 'Salvar'
+                    save: 'Salvar',
                 },
                 renameModal: {
                     title: 'Renomear',
@@ -495,7 +585,7 @@ export default {
                     saveFailed: 'Falha ao renomear o documento. Tente novamente.',
                     namePlaceholder: 'Informe o nome do documento',
                     cancel: 'Cancelar',
-                    save: 'Salvar'
+                    save: 'Salvar',
                 },
                 segments: {
                     title: 'Segmentos do documento',
@@ -510,7 +600,7 @@ export default {
                     empty: 'Nenhum segmento disponível',
                     loading: 'Carregando',
                     loadFailed: 'Falha ao carregar os segmentos do documento',
-                    loadedAll: 'Todos os dados foram carregados'
+                    loadedAll: 'Todos data loaded',
                 },
                 segmentsModal: {
                     createTitle: 'Adicionar segmento',
@@ -523,7 +613,7 @@ export default {
                     cancel: 'Cancelar',
                     save: 'Salvar',
                     detailLoadFailed: 'Falha ao carregar o segmento',
-                    saveFailed: 'Falha ao salvar o segmento'
+                    saveFailed: 'Falha ao salvar o segmento',
                 }
             },
             tools: {
@@ -532,7 +622,7 @@ export default {
                 empty: 'Nenhum plugin de API disponível',
                 loading: 'Carregando',
                 loadFailed: 'Falha ao carregar os plugins de API',
-                loadedAll: 'Todos os dados foram carregados',
+                loadedAll: 'Todos data loaded',
                 providerSummary: 'Provedor {name} · {count} plugins',
                 recentEdited: 'Editado recentemente',
                 detailTitle: 'Detalhes da ferramenta',
@@ -571,7 +661,7 @@ export default {
                     path: 'Caminho',
                     key: 'Chave',
                     value: 'Valor',
-                    action: 'Ação'
+                    action: 'Ação',
                 },
                 headers: 'Cabeçalhos',
                 addHeader: 'Adicionar parâmetro',
@@ -584,7 +674,7 @@ export default {
                 updateTitle: 'Atualizar plugin',
                 iconPlaceholder: 'Plugin',
                 toolCount: '{count} ferramentas',
-                noTools: 'Nenhuma ferramenta'
+                noTools: 'Nenhuma ferramenta',
             }
         },
         unauth: {
@@ -593,7 +683,7 @@ export default {
             workflows: 'Faça login para ver seus fluxos de trabalho.',
             mcp: 'Faça login para ver seus recursos de MCP.',
             datasets: 'Faça login para ver seus conjuntos de dados.',
-            default: 'Faça login para ver seu espaço pessoal.'
+            default: 'Faça login para ver seu espaço pessoal.',
         }
     },
     home: {
@@ -604,7 +694,7 @@ export default {
             titleSuffix: 'criador',
             description: 'Compartilhe suas ideias e crie rapidamente aplicativos personalizados, compartilhe-os com amigos ou publique-os no OpenAgent, no WeChat e em outros canais.',
             ctaPrimary: 'Comece',
-            ctaSecondary: 'Saiba mais'
+            ctaSecondary: 'Saiba mais',
         },
         defaultIntroduction: {
             welcome: 'Olá! Boas-vindas ao **OpenAgent** 🎉',
@@ -614,20 +704,20 @@ export default {
             tryTitle: 'Experimente estas perguntas:',
             tryQuestion1: 'Quero criar um aplicativo',
             tryQuestion2: 'Ajude-me a criar um agente de clima',
-            tryQuestion3: 'O que você pode fazer?'
+            tryQuestion3: 'O que você pode fazer?',
         },
         intent: {
             title: 'Identifiquei a seguinte intenção na sua conversa recente:',
             confidence: 'Confiança: {percent}%',
             cta: 'Você pode continuar clicando nas ações recomendadas abaixo:',
-            fallback: 'Continue explorando o que você precisa'
+            fallback: 'Continue explorando o que você precisa',
         },
         conversation: {
             title: 'Conversa atual',
             loading: 'Carregando informações da conversa...',
             empty: 'Conversa sem título',
             idLabel: 'ID da conversa',
-            renameFailed: 'Falha ao renomear a conversa. Tente novamente.'
+            renameFailed: 'Falha ao renomear a conversa. Tente novamente.',
         },
         messages: {
             imageCount: 'Esta mensagem contém {count} imagens',
@@ -644,12 +734,12 @@ export default {
             pendingQueryWarning: 'A pergunta anterior ainda está sendo executada. Aguarde.',
             imageUnsupportedWarning: 'Este agente auxiliar não aceita imagens como entrada. Remova a imagem e tente novamente.',
             startRecordingSuccess: 'Gravação iniciada',
-            recordingFailed: 'Falha na gravação. Verifique as permissões do microfone e tente novamente.'
+            recordingFailed: 'Falha na gravação. Verifique as permissões do microfone e tente novamente.',
         },
         footer: {
             icpLabel: 'ICP de Guangxi',
             publicSecurityLabel: 'Segurança Pública de Guangxi',
-            github: 'GitHub'
+            github: 'GitHub',
         }
     },
     conversationSearch: {
@@ -665,7 +755,7 @@ export default {
         matchedLabels: {
             title: 'Título',
             app: 'Aplicativo',
-            agent: 'Agente · {name}'
+            agent: 'Agente · {name}',
         }
     },
     workflowEditor: {
@@ -681,23 +771,23 @@ export default {
             types: {
                 chain: 'Cadeia',
                 llm: 'LLM',
-                tool: 'Ferramenta'
+                tool: 'Ferramenta',
             },
             phases: {
                 start: 'Iniciar',
                 end: 'Fim',
-                error: 'Erro'
+                error: 'Erro',
             },
             status: {
                 running: 'Em execução',
                 succeeded: 'Com sucesso',
-                failed: 'Falha'
+                failed: 'Falha',
             },
             inputs: 'Entradas',
             outputs: 'Saídas',
             error: 'Detalhes do erro',
             errorMissing: 'Esta chamada falhou sem fornecer detalhes do erro.',
-            parent: 'Chamada pai: {id}'
+            parent: 'Chamada pai: {id}',
         },
         nodeErrorDetails: 'Detalhes do erro do nó',
         copyError: 'Detalhes do erro de cópia',
@@ -709,7 +799,7 @@ export default {
         startRun: 'Iniciar',
         input: 'Entrada',
         output: 'Saída',
-        debugTitle: 'Depurar fluxo de trabalho',
+        debugTitle: 'Workflow Depurar',
         basicInfo: 'Informações básicas',
         requestBasicInfoHelp: 'Configure o método de requisição e a URL base',
         requestMethod: 'Selecionar um método de solicitação',
@@ -753,12 +843,12 @@ export default {
         extractModes: {
             auto: 'Automático (JSON/KV)',
             json: 'Somente JSON',
-            kv: 'Somente chave-valor'
+            kv: 'Somente chave-valor',
         },
         logic: 'Lógica',
         logicOptions: {
             and: 'E',
-            or: 'OU'
+            or: 'OU',
         },
         operators: {
             equals: 'Igual a',
@@ -772,14 +862,14 @@ export default {
             greater_than: 'Maior que',
             less_than: 'Menor que',
             greater_than_or_equal: 'Maior ou igual a',
-            less_than_or_equal: 'Menor ou igual a'
+            less_than_or_equal: 'Menor ou igual a',
         },
         variableTypes: {
             ref: 'Referência',
             string: 'STRING',
             int: 'INT',
             float: 'FLOAT',
-            boolean: 'BOOLEAN'
+            boolean: 'BOOLEAN',
         },
         selectReference: 'Escolha uma variável de referência',
         selectMethod: 'Selecionar um método de solicitação',
@@ -791,7 +881,7 @@ export default {
             trim: 'Remover espaços nas extremidades',
             lower: 'Minúsculas',
             upper: 'Maiúsculas',
-            title: 'Iniciais maiúsculas'
+            title: 'Iniciais maiúsculas',
         },
         requestTitle: 'Solicitação basics',
         requestHeaders: 'HEADERS',
@@ -803,7 +893,7 @@ export default {
             conditions: 'Condições',
             addCondition: 'Adicionar condição',
             deleteCondition: 'Excluir condition',
-            noConditions: 'Nenhuma condição configurada'
+            noConditions: 'Nenhuma condição configurada',
         },
         logicRelation: 'Lógica',
         modelConfig: {
@@ -817,10 +907,10 @@ export default {
             parameterValue: 'Escolha um valor de parâmetro',
             stringValue: 'Digite um valor de parâmetro',
             booleanYes: 'Sim',
-            booleanNo: 'Não'
+            booleanNo: 'Não',
         },
         codeNode: {
-            previewTitle: 'Prévia do código',
+            previewTitle: 'Código Preview',
             editorTitle: 'Editar Código',
             editTooltip: 'Clique na área de código para editar o código',
             valid: 'Válido',
@@ -829,7 +919,7 @@ export default {
             rule1: 'O nome da função deve ser `main(params)`',
             rule2: 'Implemente a lógica a partir dos parâmetros de entrada e retorne um dicionário com `return`',
             rule3: 'Os nomes e tipos dos campos retornados devem corresponder aos parâmetros de saída abaixo',
-            python: 'Python'
+            python: 'Python',
         },
         templateTransform: {
             title: 'Transformação de Template',
@@ -859,9 +949,9 @@ export default {
             noAvailable: 'Nenhuma base de conhecimento disponível',
             loadFailed: 'Falha ao carregar as bases de conhecimento',
             loading: 'Carregando',
-            loaded: 'Todos os dados foram carregados',
+            loaded: 'Todos data loaded',
             emptyTip: 'Use dados baseados em texto para perguntas e respostas. Um fluxo de trabalho pode vincular até 5 bases de conhecimento.',
-            limitExceeded: 'Você já vinculou mais de 5 bases de conhecimento.'
+            limitExceeded: 'Você já vinculou mais de 5 bases de conhecimento.',
         },
         toolNode: {
             title: 'Vincular plugin',
@@ -877,7 +967,7 @@ export default {
             noApiTools: 'Nenhum plugin de API disponível',
             loadFailed: 'Falha ao carregar a lista de plugins',
             loading: 'Carregando',
-            loaded: 'Todos os dados foram carregados',
+            loaded: 'Todos data loaded',
             add: 'Adicionar',
             delete: 'Excluir',
             toolInputsHelp: 'Parâmetros passados para a LLM e disponíveis para referência no prompt abaixo. Todas as entradas são convertidas em valores de string.',
@@ -886,11 +976,11 @@ export default {
             inputData: 'Dados de entrada',
             outputData: 'Dados de saída',
             noInputs: 'Ainda não há dados de entrada',
-            noParams: 'Ainda não há parâmetros de consulta'
+            noParams: 'Ainda não há parâmetros de consulta',
         },
         workflowModal: {
             createTitle: 'Criar fluxo de trabalho',
-            editTitle: 'Editar fluxo de trabalho',
+            editTitle: 'Editar Workflow',
             iconName: 'Ícone do fluxo de trabalho',
             appIconName: 'Ícone do aplicativo',
             iconUploadSuccess: 'Ícone enviado com sucesso',
@@ -908,24 +998,24 @@ export default {
             toolCallNameRequired: 'O nome em inglês é obrigatório',
             toolCallNameRule: 'O nome em inglês aceita apenas letras, números e sublinhados e deve começar com uma letra ou sublinhado',
             toolCallNamePlaceholder: 'Nome em inglês usado pelo agente para identificar e chamar o fluxo',
-            descriptionLabel: 'Descrição do fluxo de trabalho',
+            descriptionLabel: 'Workflow Descrição',
             descriptionRequired: 'A descrição do fluxo de trabalho é obrigatória',
-            descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
+            descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.',
         },
         startNode: {
             help: 'Defina os parâmetros de entrada em tempo de execução. Ao chamar este nó, o modelo de linguagem extrairá as entradas com base nessas informações.',
             descriptionLabel: 'Parâmetro Descrição',
             descriptionPlaceholder: 'Descreva com precisão o significado deste parâmetro para que o modelo de linguagem entenda melhor a intenção do usuário.',
-            requiredLabel: 'Obrigatório'
+            requiredLabel: 'Obrigatório',
         },
         variableAssigner: {
             title: 'Variáveis atribuídas',
             help: 'Defina variáveis e valores para os nós seguintes. Os valores podem ser literais ou referências a variáveis de nós anteriores.',
-            outputHelp: 'A saída corresponderá automaticamente às variáveis atribuídas.'
+            outputHelp: 'A saída corresponderá automaticamente às variáveis atribuídas.',
         },
         parameterExtractor: {
             help: 'O nome do campo é usado para extrair o valor correspondente do texto e retorná-lo como resultado do nó.',
-            fieldLabel: 'Campos de extração'
+            fieldLabel: 'Campos de extração',
         },
         previewEditBlocked: 'A configuração do nó não pode ser editada no modo de visualização',
         canvas: {
@@ -933,56 +1023,56 @@ export default {
             onlyOneEndNode: 'Só é permitido um nó final por fluxo de trabalho',
             cannotConnectSelf: 'Um nó não pode ser conectado a si mesmo',
             ifElseConnectionRequired: 'Os nós condicionais devem ser conectados pela saída verde (True) ou vermelha (False)',
-            duplicateConnection: 'Esses dois nós já estão conectados'
+            duplicateConnection: 'Esses dois nós já estão conectados',
         },
         nodePalette: {
             start: {
                 title: 'Nó inicial',
-                description: 'Nó de entrada do fluxo de trabalho, usado para definir as entradas e informações relacionadas.'
+                description: 'Nó de entrada do fluxo de trabalho, usado para definir as entradas e informações relacionadas.',
             },
             llm: {
                 title: 'Modelo de linguagem de grande porte',
-                description: 'Chama um modelo de linguagem para gerar uma resposta com base nos parâmetros de entrada e no prompt.'
+                description: 'Chama um modelo de linguagem para gerar uma resposta com base nos parâmetros de entrada e no prompt.',
             },
             tool: {
                 title: 'Plugin',
-                description: 'Chama plugins da loja ou de API personalizados para ampliar e reutilizar recursos.'
+                description: 'Chama plugins da loja ou de API personalizados para ampliar e reutilizar recursos.',
             },
             datasetRetrieval: {
                 title: 'Busca na base de conhecimento',
-                description: 'Recupera segmentos relevantes da base de conhecimento selecionada com base nos parâmetros de entrada.'
+                description: 'Recupera segmentos relevantes da base de conhecimento selecionada com base nos parâmetros de entrada.',
             },
             templateTransform: {
                 title: 'Transformação de modelo',
-                description: 'Transforma o formato de várias variáveis de texto.'
+                description: 'Transforma o formato de várias variáveis de texto.',
             },
             httpRequest: {
                 title: 'Requisição HTTP',
-                description: 'Configura um serviço de API externo e envia uma requisição.'
+                description: 'Configura um serviço de API externo e envia uma requisição.',
             },
             code: {
                 title: 'Código Python',
-                description: 'Executa código para processar variáveis de entrada e saída e gerar um resultado.'
+                description: 'Executa código para processar variáveis de entrada e saída e gerar um resultado.',
             },
             textProcessor: {
                 title: 'Processamento de texto',
-                description: 'Executa operações comuns de limpeza de texto, como remover espaços e alterar maiúsculas e minúsculas.'
+                description: 'Executa operações comuns de limpeza de texto, como remover espaços e alterar maiúsculas e minúsculas.',
             },
             variableAssigner: {
                 title: 'Atribuição de variável',
-                description: 'Atribui valores a variáveis usando literais ou referências a nós anteriores.'
+                description: 'Atribui valores a variáveis usando literais ou referências a nós anteriores.',
             },
             parameterExtractor: {
                 title: 'Extração de parâmetros',
-                description: 'Extrai campos estruturados de um texto. Aceita os formatos JSON e chave=valor.'
+                description: 'Extrai campos estruturados de um texto. Aceita os formatos JSON e chave=valor.',
             },
             ifElse: {
                 title: 'Ramificação condicional',
-                description: 'Seleciona caminhos de execução diferentes conforme o resultado da condição.'
+                description: 'Seleciona caminhos de execução diferentes conforme o resultado da condição.',
             },
             end: {
                 title: 'Nó final',
-                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.'
+                description: 'O nó de saída do fluxo de trabalho, usado para definir variáveis de saída finais.',
             }
         }
     },
@@ -990,7 +1080,7 @@ export default {
         title: 'Open API',
         nav: {
             quickStart: 'Início rápido',
-            apiKeys: 'API Chaves'
+            apiKeys: 'API Chaves',
         },
         createKey: 'Criar chave de API',
         apiKeys: {
@@ -1035,7 +1125,7 @@ export default {
                 requestCount: 'Número de requisições',
                 scopes: 'Escopos',
                 remark: 'Observação',
-                actions: 'Ações'
+                actions: 'Ações',
             },
             copyHint: 'A chave completa só é exibida na criação',
             active: 'Disponível',
@@ -1049,7 +1139,7 @@ export default {
             noRemark: 'Não remark',
             loadFailed: 'Falha ao carregar as chaves de API. Tente novamente mais tarde.',
             saveFailed: 'Falha ao salvar a chave de API. Tente novamente mais tarde.',
-            toggleFailed: 'Falha ao atualizar o status da chave de API. Tente novamente mais tarde.'
+            toggleFailed: 'Falha ao atualizar o status da chave de API. Tente novamente mais tarde.',
         },
         quickStart: {
             overviewTitle: 'Visão geral',
@@ -1076,7 +1166,7 @@ export default {
                 answer: 'A resposta completa da IA',
                 agentThoughts: 'Detalhes do raciocínio do agente, incluindo chamadas de ferramentas e etapas de inferência',
                 latency: 'Latência de resposta em segundos',
-                totalTokenCount: 'Total de tokens utilizados'
+                totalTokenCount: 'Total de tokens utilizados',
             },
             table: {
                 name: 'Parâmetro',
@@ -1084,7 +1174,7 @@ export default {
                 required: 'Obrigatório',
                 optional: 'Opcional',
                 autoGenerated: 'Gerado automaticamente',
-                description: 'Descrição'
+                description: 'Descrição',
             },
             tips: 'Dica:',
             firstConversationTip: 'Para a primeira solicitação, apenas app_id e query são necessários. O backend gerará automaticamente end_user_id, conversation_id e message_id. Para rodadas subsequentes, inclua o end_user_id e o conversation_id retornados pela primeira resposta.',
@@ -1117,7 +1207,7 @@ export default {
             faq2Question: 'Qual é a diferença entre respostas com e sem streaming?',
             faq2Answer: 'Sem streaming, a resposta é enviada de uma só vez quando estiver completa. Com streaming, a resposta é enviada em tempo real no formato SSE, ideal para exibição progressiva.',
             faq3Question: 'Por que minha requisição retorna o erro 401?',
-            faq3Answer: 'Verifique se a chave na cabeçalho Authorization está correta. O formato deve ser Bearer YOUR_API_KEY.'
+            faq3Answer: 'Verifique se a chave na cabeçalho Authorization está correta. O formato deve ser Bearer YOUR_API_KEY.',
         }
     },
     chat: {
@@ -1127,23 +1217,23 @@ export default {
                 chain: 'Cadeia',
                 llm: 'LLM',
                 tool: 'Ferramenta',
-                retriever: 'Recuperador'
+                retriever: 'Recuperador',
             },
             phases: {
                 start: 'Iniciar',
                 end: 'Fim',
-                error: 'Erro'
+                error: 'Erro',
             },
             status: {
                 running: 'Em execução',
                 succeeded: 'Com sucesso',
-                failed: 'Falha'
+                failed: 'Falha',
             },
             inputs: 'Entradas',
             outputs: 'Saídas',
             error: 'Detalhes do erro',
             errorMissing: 'Esta chamada falhou sem fornecer detalhes do erro.',
-            parent: 'Chamada pai: {id}'
+            parent: 'Chamada pai: {id}',
         },
         messageTrace: {
             title: 'Rastreamento da mensagem',
@@ -1155,7 +1245,7 @@ export default {
             thought: 'Pensamento',
             observation: 'Observação',
             toolInput: 'Entrada da Ferramenta',
-            noSpans: 'Nenhum dado de execução disponível'
+            noSpans: 'Nenhum dado de execução disponível',
         },
         compareMessages: {
             title: 'Comparar mensagens',
@@ -1176,7 +1266,7 @@ export default {
             same: 'Igual',
             seconds: '{n}s',
             tokensUnit: '{n} tokens',
-            loadFailed: 'Falha ao carregar a comparação de mensagens'
+            loadFailed: 'Falha ao carregar a comparação de mensagens',
         },
         replayMessage: {
             title: 'Reexecutar mensagem e aplicar alterações à configuração',
@@ -1187,7 +1277,7 @@ export default {
             executeReplay: 'Executar Reprodução',
             snapshotReady: 'Snapshot e alterações gerados com sucesso',
             noPatches: 'Nenhuma correção de configuração aplicada',
-            executeFailed: 'Falha ao executar a reprodução'
+            executeFailed: 'Falha ao executar a reprodução',
         },
         feedback: {
             title: 'Enviar feedback',
@@ -1195,7 +1285,7 @@ export default {
             dislike: 'Não gostei',
             contentPlaceholder: 'Descreva seu feedback ou sugestões (opcional)...',
             submitSuccess: 'Obrigado pelo feedback!',
-            selectRating: 'Escolha uma classificação'
+            selectRating: 'Escolha uma classificação',
         },
         composer: {
             placeholder: 'Enviar uma mensagem',
@@ -1211,14 +1301,14 @@ export default {
             transcribing: 'Transcrevendo',
             enableDeepThinking: 'Ativar raciocínio aprofundado',
             disableDeepThinking: 'Desativar raciocínio aprofundado',
-            sendMessage: 'Enviar mensagem'
+            sendMessage: 'Enviar mensagem',
         },
         messages: {
             humanCopied: 'Mensagem do usuário copiada',
             aiCopied: 'Mensagem da IA copiada',
             codeCopied: 'Código copiado',
             copyFailed: 'Falha na cópia',
-            aiGeneratedDisclaimer: 'Conteúdo gerado por IA, sujeito a imprecisões. Use apenas como referência.'
+            aiGeneratedDisclaimer: 'Conteúdo gerado por IA, sujeito a imprecisões. Use apenas como referência.',
         },
         markdown: {
             placeholder: 'Insira conteúdo em Markdown',
@@ -1232,7 +1322,7 @@ export default {
             heading3: 'Título 3',
             modeEdit: 'Editar',
             modeSplit: 'Dividir',
-            modePreview: 'Visualizar'
+            modePreview: 'Visualizar',
         },
         promptOptimize: {
             button: 'Otimizar',
@@ -1241,13 +1331,13 @@ export default {
             placeholder: 'Como o prompt deve ser escrito ou melhorado?',
             emptyOrigin: 'O prompt original não pode estar vazio',
             emptyOptimized: 'O prompt otimizado é vazio. Gere novamente.',
-            applyToCurrentInput: 'Aplicar ao editor atual'
+            applyToCurrentInput: 'Aplicar ao editor atual',
         },
         overview: {
-            periodOverPeriod: 'Período anterior'
+            periodOverPeriod: 'Período anterior',
         },
         resource: {
-            noDescription: 'Sem descrição'
+            noDescription: 'Sem descrição',
         },
         thought: {
             showTechnicalDetails: 'Mostrar detalhes técnicos',
@@ -1265,7 +1355,7 @@ export default {
                 agentMessage: 'Mensagem do agente',
                 deepThinking: 'Pensamento profundo',
                 deepThinkingTooltip: 'Processo de planejamento de pensamento profundo',
-                fallback: 'Etapa de execução'
+                fallback: 'Etapa de execução',
             }
         },
         deepTimeline: {
@@ -1274,7 +1364,7 @@ export default {
                 tool: 'Ferramenta',
                 subagent: 'Subtarefa',
                 reflection: 'Resumo',
-                artifact: 'Artefato'
+                artifact: 'Artefato',
             },
             generatedAttachment: 'Anexo gerado',
             fallbackStepTitle: 'Etapa de execução aprofundada',
@@ -1294,23 +1384,23 @@ export default {
             noOutput: 'Sem saída',
             recoverableProtocolIssue: 'Problema recuperável de protocolo',
             autoRecoveredAttachment: 'Anexo recuperado automaticamente',
-            finalFailure: 'Falha definitiva'
+            finalFailure: 'Falha definitiva',
         },
         deepThinking: {
             collapse: 'Recolher pensamento',
             thinking: 'Pensando...',
             finished: 'Pensamento profundo concluído ({latency}s)',
-            waiting: 'Pensamento profundo em andamento. Aguarde...'
+            waiting: 'Pensamento profundo em andamento. Aguarde...',
         },
         gallery: {
             generatedImages: 'Imagens geradas',
             download: 'Baixar',
             image: 'Imagem',
             imageIndexed: 'Imagem {index}',
-            downloadAria: 'Baixar {filename}'
+            downloadAria: 'Baixar {filename}',
         },
         navigation: {
-            jumpToItem: 'Ir para o item {index}'
+            jumpToItem: 'Ir para o item {index}',
         }
     },
     store: {
@@ -1329,11 +1419,11 @@ export default {
             unknownTime: 'Horário desconhecido',
             empty: 'Nenhum fluxo de trabalho disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados',
+            loadedAll: 'Todos data loaded',
             previewMode: 'Modo de visualização',
             debuggedPassed: 'Depuração bem-sucedida',
             addToMySpace: 'Adicionar ao meu espaço',
-            loadGraphFailed: 'Falha ao carregar o gráfico do fluxo de trabalho'
+            loadGraphFailed: 'Falha ao carregar o gráfico do fluxo de trabalho',
         },
         skills: {
             title: 'Loja de skills',
@@ -1355,7 +1445,7 @@ export default {
             executorTypes: {
                 scf: 'SCF',
                 tool: 'Ferramenta',
-                prompt: 'Prompt'
+                prompt: 'Prompt',
             }
         },
         tools: {
@@ -1369,7 +1459,7 @@ export default {
             detailTitle: 'Detalhes do plugin',
             containsTools: 'Contém {count} ferramentas',
             parameters: 'Parâmetros',
-            required: 'Obrigatório'
+            required: 'Obrigatório',
         },
         mcp: {
             title: 'Loja de MCP',
@@ -1393,7 +1483,7 @@ export default {
             required: 'Obrigatório',
             noTools: 'Nenhuma ferramenta',
             loadFailed: 'Falha ao carregar os provedores MCP',
-            detailLoadFailed: 'Falha ao carregar os detalhes do MCP'
+            detailLoadFailed: 'Falha ao carregar os detalhes do MCP',
         }
     },
     appStudio: {
@@ -1407,7 +1497,7 @@ export default {
                 publishing: 'Configuração de publicação',
                 analytics: 'Análise',
                 versions: 'Versões',
-                promptCompare: 'Comparar Test'
+                promptCompare: 'Comparar Test',
             },
             publishHistory: 'Histórico de publicações',
             publishUpdate: 'Atualizar publicação',
@@ -1438,12 +1528,12 @@ export default {
             workflowIdMissing: 'O ID do fluxo de trabalho está ausente e não é possível adicioná-lo',
             addToMySpaceSuccess: 'Adicionado ao Meu Espaço: {name}',
             debuggedPassed: 'Depuração bem-sucedida',
-            notDebugged: 'Não depurado'
+            notDebugged: 'Não depurado',
         },
         detail: {
             title: 'Orquestração do aplicativo',
             configLoadFailed: 'Falha ao carregar a configuração do aplicativo. Tente novamente.',
-            autoLayout: 'Layout automático'
+            autoLayout: 'Layout automático',
         },
         debug: {
             title: 'Visualização e depuração',
@@ -1458,7 +1548,7 @@ export default {
             imageInputUnsupported: 'Este modelo não aceita imagens como entrada. Troque para um modelo de visão ou remova a imagem.',
             recordingStarted: 'Gravação iniciada',
             recordingFailed: 'Falha na gravação. Verifique as permissões do microfone e tente novamente.',
-            audioToTextSuccess: 'Áudio convertido em texto'
+            audioToTextSuccess: 'Áudio convertido em texto',
         },
         analysis: {
             loadFailed: 'Falha ao carregar as métricas do aplicativo. Tente novamente mais tarde.',
@@ -1476,57 +1566,57 @@ export default {
                 totalMessages: {
                     title: 'Total de sessões',
                     help: 'Total de interações com a IA por dia no período selecionado. Uma mensagem do usuário e uma resposta contam como uma interação. Mede a atividade dos usuários.',
-                    unit: 'sessões'
+                    unit: 'sessões',
                 },
                 activeAccounts: {
                     title: 'Usuários ativos',
                     help: 'Número de usuários que concluíram pelo menos uma interação no canal e no período selecionados. Mede a capacidade de atrair usuários.',
-                    unit: 'usuários'
+                    unit: 'usuários',
                 },
                 avgConversationMessages: {
                     title: 'Média de interações por sessão',
                     help: 'Média de interações por sessão. Se um usuário conversar com a IA por 10 rodadas, esta métrica será 10. Indica a retenção.',
-                    unit: 'vezes'
+                    unit: 'vezes',
                 },
                 averageLatency: {
                     title: 'Latência média de resposta',
                     help: 'Tempo médio, em segundos, das respostas concluídas, calculado a partir da latência registrada em cada mensagem nos últimos 7 dias.',
-                    unit: 'segundos'
+                    unit: 'segundos',
                 },
                 ragRetrievalLatency: {
                     title: 'Latência média de recuperação RAG',
                     help: 'Duração média das chamadas de recuperação da base de conhecimento nos últimos 7 dias. Exibe um traço quando não há amostras.',
-                    unit: 'segundos'
+                    unit: 'segundos',
                 },
                 ragHitRate: {
                     title: 'Taxa de acerto do RAG',
                     help: 'Proporção de consultas que recuperaram segmentos relevantes nos últimos 7 dias. Exibe um traço quando não há amostras.',
-                    unit: '%'
+                    unit: '%',
                 },
                 ragEmptyResultRate: {
                     title: 'Taxa de resultados vazios do RAG',
                     help: 'Proporção de consultas que não retornaram segmentos nos últimos 7 dias. Exibe um traço quando não há amostras.',
-                    unit: '%'
+                    unit: '%',
                 },
                 ragFailureRate: {
                     title: 'Taxa de falhas de recuperação RAG',
                     help: 'Proporção de consultas que falharam ou apresentaram erros nos últimos 7 dias. Exibe um traço quando não há amostras.',
-                    unit: '%'
+                    unit: '%',
                 },
                 toolCallSuccessRate: {
                     title: 'Taxa de sucesso das chamadas de ferramentas',
                     help: 'Percentual de chamadas de ferramentas concluídas com sucesso nos últimos 7 dias. Exibe um traço quando não há chamadas registradas.',
-                    unit: '%'
+                    unit: '%',
                 },
                 tokenOutputRate: {
                     title: 'Taxa de geração de tokens',
                     help: 'Mede o desempenho do modelo de linguagem pela velocidade de geração de tokens, do início ao fim da requisição.',
-                    unit: 'tokens/s'
+                    unit: 'tokens/s',
                 },
                 costConsumption: {
                     title: 'Custos',
                     help: 'Custo diário dos tokens utilizados pelo aplicativo ao chamar modelos de linguagem. Ajuda a controlar os gastos.',
-                    unit: 'RMB'
+                    unit: 'RMB',
                 }
             }
         },
@@ -1534,7 +1624,7 @@ export default {
             columns: {
                 channel: 'Canal',
                 status: 'Status',
-                actions: 'Ações'
+                actions: 'Ações',
             },
             statuses: {
                 unpublished: 'Não publicado',
@@ -1542,7 +1632,7 @@ export default {
                 unshared: 'Não compartilhado',
                 shared: 'Compartilhado',
                 unconfigured: 'Não configurado',
-                configured: 'Configurado'
+                configured: 'Configurado',
             },
             web: {
                 title: 'Aplicativo web',
@@ -1550,7 +1640,7 @@ export default {
                 noUrl: 'O aplicativo não foi publicado, então não há link disponível',
                 regenerate: 'Regenerar',
                 regenerateSuccess: 'O link de acesso do WebApp foi regenerado.',
-                visit: 'Acessar agora'
+                visit: 'Acessar agora',
             },
             square: {
                 title: 'Loja de aplicativos',
@@ -1571,7 +1661,7 @@ export default {
                 unshareConfirmContent: 'Após removê-lo da loja, o aplicativo não aparecerá mais lá, mas as publicações existentes do WebApp e da API não serão afetadas.',
                 confirmShare: 'Confirmar Share',
                 loadTagsFailed: 'Falha ao carregar as tags',
-                actionFailed: 'Ação falhou'
+                actionFailed: 'Ação falhou',
             },
             wechat: {
                 title: 'Conta oficial do WeChat (assinatura/serviço)',
@@ -1587,7 +1677,7 @@ export default {
                 tokenLabel: 'Token (gerado aleatoriamente)',
                 tokenPlaceholder: 'Digite o token do WeChat',
                 saveFailed: 'Falha ao salvar a configuração do WeChat. Tente novamente.',
-                loadFailed: 'Falha ao carregar a configuração do WeChat'
+                loadFailed: 'Falha ao carregar a configuração do WeChat',
             }
         },
         versions: {
@@ -1614,16 +1704,16 @@ export default {
             sectionLabels: {
                 modelConfig: 'Configuração do modelo',
                 dialogRound: 'Interações no contexto',
-                presetPrompt: 'Prompt e lógica de resposta',
+                presetPrompt: 'Prompt & Responder Logic',
                 tools: 'Plugins',
                 mcpBindings: 'MCP',
                 agentBindings: 'Agentes',
                 workflows: 'Fluxos de trabalho',
                 datasets: 'Bases de conhecimento',
-                retrievalConfig: 'Configuração de recuperação',
+                retrievalConfig: 'Recuperação Config',
                 opening: 'Abertura',
                 experience: 'Experiência',
-                reviewConfig: 'Configuração de revisão'
+                reviewConfig: 'Revisar configuração',
             },
             sectionContent: {
                 parameterLabels: {
@@ -1631,7 +1721,7 @@ export default {
                     topP: 'Top P',
                     maxTokens: 'Saída máxima',
                     frequencyPenalty: 'Penalidade de frequência',
-                    presencePenalty: 'Penalidade de presença'
+                    presencePenalty: 'Penalidade de presença',
                 },
                 unset: 'Não definida',
                 enabled: 'Ativado',
@@ -1643,7 +1733,7 @@ export default {
                 retrievalStrategies: {
                     fullText: 'Texto completo',
                     hybrid: 'Híbrida',
-                    semantic: 'Semântica'
+                    semantic: 'Semântica',
                 },
                 recallCount: 'Número de recuperações',
                 similarityThreshold: 'Similaridade Threshold',
@@ -1654,7 +1744,7 @@ export default {
                 contextRetention: 'Retenção de contexto',
                 dialogRounds: '{count} interações',
                 dialogRoundsHint: 'Controla quantas interações recentes da conversa são mantidas no contexto.',
-                presetPromptTitle: 'Prompt e lógica de resposta',
+                presetPromptTitle: 'Prompt & Responder Logic',
                 unnamedTool: 'Plugin sem nome',
                 unnamedWorkflow: 'Fluxo de trabalho sem nome',
                 unnamedDataset: 'Base de conhecimento sem nome',
@@ -1678,20 +1768,20 @@ export default {
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
                 suggestedAfterAnswerEnabled: 'Serão geradas sugestões de perguntas para continuar a conversa.',
                 suggestedAfterAnswerDisabled: 'Não serão geradas sugestões de perguntas para continuar a conversa.',
-                unknownProvider: 'Provedor desconhecido',
+                unknownProvider: 'Desconhecido provider',
                 noToolDescription: 'Não há descrição de ferramentas',
                 noDescription: 'Sem descrição',
-                reviewConfig: 'Revisão de conteúdo',
+                reviewConfig: 'Revisar configuração',
                 inputReview: 'Revisão da entrada',
                 outputReview: 'Revisão da saída',
-                sensitiveKeywords: 'Palavras-chave sensíveis',
+                sensitiveKeywords: 'Sensitive Palavras-chave',
                 noSensitiveKeywords: 'Nenhuma palavra-chave sensível configurada',
                 violationReply: 'Resposta em caso de violação: {value}',
-                unsupportedSection: 'Esta seção ainda não tem visualização gráfica'
+                unsupportedSection: 'Esta seção ainda não tem visualização gráfica',
             }
         },
         promptCompare: {
-            baselineTitle: 'Prompt padrão',
+            baselineTitle: 'Padrão Prompt',
             baselineDescription: 'Simula o aplicativo atual usando sua configuração padrão.',
             candidateTitle: 'Prompt candidato',
             candidateDescription: 'Edite o prompt ou o modelo para comparar as saídas lado a lado em tempo real.',
@@ -1719,7 +1809,7 @@ export default {
             noError: 'Nenhum',
             tokenCountDiff: 'Diferença de tokens em relação à referência: {value}',
             stopResponse: 'Parar resposta',
-            send: 'Enviar'
+            send: 'Enviar',
         },
         list: {
             analysis: 'Análise',
@@ -1730,9 +1820,9 @@ export default {
             recentEdited: 'Editado recentemente',
             empty: 'Nenhum aplicativo de IA disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados',
+            loadedAll: 'Todos data loaded',
             unknownUser: 'Usuário desconhecido',
-            loadFailed: 'Falha ao carregar os aplicativos'
+            loadFailed: 'Falha ao carregar os aplicativos',
         },
         createModal: {
             uploadIconSuccess: 'Ícone enviado',
@@ -1756,7 +1846,7 @@ export default {
             nameTooLong: 'O nome do aplicativo deve ter no máximo 40 caracteres',
             namePlaceholder: 'Informe o nome do aplicativo',
             descriptionLabel: 'App Descrição',
-            descriptionPlaceholder: 'Informe uma descrição para este aplicativo'
+            descriptionPlaceholder: 'Informe uma descrição para este aplicativo',
         },
         publishHistory: {
             title: 'Histórico de publicações',
@@ -1767,7 +1857,7 @@ export default {
             publishedAt: 'Publicado em: {time}',
             rollback: 'Restaurar versão',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados'
+            loadedAll: 'Todos data loaded',
         },
         modelConfig: {
             loadFailed: 'Falha ao carregar os parâmetros do modelo. Tente novamente.',
@@ -1789,14 +1879,14 @@ export default {
                 topP: 'Top P',
                 maxTokens: 'Saída máxima',
                 frequencyPenalty: 'Penalidade de frequência',
-                presencePenalty: 'Penalidade de presença'
+                presencePenalty: 'Penalidade de presença',
             },
             parameterHelps: {
                 temperature: 'Controla a aleatoriedade. Valores menores geram respostas mais estáveis. Próximo de 0, o modelo é mais determinístico; valores maiores geram respostas mais variadas.',
                 topP: 'Controla a massa de probabilidade dos tokens mais prováveis. Valores mais baixos tornam a saída mais conservadora; valores mais altos tornam mais aberta.',
                 maxTokens: 'Limita o número máximo de tokens gerados em uma resposta.',
                 frequencyPenalty: 'Reduz a probabilidade de repetição de tokens frequentes e ajuda a evitar repetição.',
-                presencePenalty: 'Reduz a chance de conteúdo já visto aparecer novamente e incentiva conteúdo novo.'
+                presencePenalty: 'Reduz a chance de conteúdo já visto aparecer novamente e incentiva conteúdo novo.',
             }
         },
         promptCompareModel: {
@@ -1809,15 +1899,15 @@ export default {
             parameterPlaceholder: 'Selecionar um valor',
             parameterInputPlaceholder: 'Digite um valor',
             applyModel: 'Aplicar modelo',
-            unsetModel: 'Nenhum modelo selecionado'
+            unsetModel: 'Nenhum modelo selecionado',
         },
         presetPrompt: {
             title: 'Prompt e lógica de resposta',
-            compareDebug: 'Depurar comparação de prompts',
+            compareDebug: 'Prompt Comparar Depurar',
             placeholder: 'Descreva aqui o prompt e a lógica de resposta do agente. É possível usar Markdown.\n\nExemplo:\n# Função\nVocê é um assistente de IA profissional...\n\n## Estilo\n- Cordial e profissional\n- Conciso\n- Empático\n\n## Capacidades principais\n1. Entender a intenção do usuário\n2. Fornecer informações precisas\n3. Aprender e melhorar continuamente',
             replaceFailed: 'Falha ao substituir o prompt predefinido',
             blurUpdateFailed: 'Falha ao atualizar o editor ao perder o foco',
-            readonlyEmpty: 'Nenhum prompt ou lógica de resposta configurado'
+            readonlyEmpty: 'Nenhum prompt ou lógica de resposta configurado',
         },
         abilities: {
             title: 'Recursos do aplicativo',
@@ -1850,7 +1940,7 @@ export default {
                 noBuiltinPlugins: 'Nenhum plugin integrado disponível',
                 noApiPlugins: 'Nenhum plugin de API disponível',
                 maxReached: 'Um agente pode vincular no máximo 5 plugins',
-                loadFailed: 'Falha ao carregar a lista de plugins'
+                loadFailed: 'Falha ao carregar a lista de plugins',
             },
             mcp: {
                 title: 'MCP',
@@ -1910,7 +2000,7 @@ export default {
                     media: 'Mídia',
                     dataAnalysis: 'Análise de dados',
                     observability: 'Observabilidade',
-                    other: 'Outro'
+                    other: 'Outro',
                 },
                 publicDirectory: 'Diretório público',
                 status: {
@@ -1929,7 +2019,7 @@ export default {
                     tooltipEmpty: 'O MCP remoto não retornou nenhuma ferramenta utilizável.',
                     tooltipUnsupported: 'Este transporte MCP não é compatível com o ambiente de execução atual.',
                     tooltipFailedRetryLater: 'Falha no aquecimento da ferramenta. O backend tentará novamente automaticamente.',
-                    tooltipFailedStopped: 'O MCP remoto está temporariamente inacessível e o backend não tentará novamente.'
+                    tooltipFailedStopped: 'O MCP remoto está temporariamente inacessível e o backend não tentará novamente.',
                 }
             },
             skills: {
@@ -1953,7 +2043,7 @@ export default {
                 publishedOnly: 'Somente skills publicadas são exibidas. As selecionadas são adicionadas diretamente ao aplicativo.',
                 added: 'Adicionado',
                 addToApp: 'Adicionar ao aplicativo',
-                noAvailable: 'Nenhuma skill disponível'
+                noAvailable: 'Nenhuma skill disponível',
             },
             agents: {
                 title: 'Aplicativos de agentes',
@@ -1972,7 +2062,7 @@ export default {
                 addDescription: 'Selecionar aplicativos de agente filho a partir de seus aplicativos publicados ou da loja',
                 added: 'Adicionado',
                 addToApp: 'Adicionar ao aplicativo',
-                noAvailable: 'Nenhum aplicativo de agente disponível para vincular'
+                noAvailable: 'Nenhum aplicativo de agente disponível para vincular',
             },
             workflows: {
                 title: 'Fluxos de trabalho',
@@ -1982,7 +2072,7 @@ export default {
                 noAvailable: 'Nenhum fluxo de trabalho disponível',
                 loadFailed: 'Falha ao carregar a lista de fluxos de trabalho',
                 selectedCount: '{count} fluxos de trabalho selecionados',
-                add: 'Adicionar'
+                add: 'Adicionar',
             },
             datasets: {
                 title: 'Bases de conhecimento',
@@ -1997,16 +2087,16 @@ export default {
                 retrievalStrategies: {
                     hybrid: 'Híbrida',
                     fullText: 'Texto completo',
-                    semantic: 'Semântica'
+                    semantic: 'Semântica',
                 },
                 maxRecall: 'Número máximo de resultados recuperados',
-                minScore: 'Pontuação mínima de correspondência'
+                minScore: 'Pontuação mínima de correspondência',
             },
             longTermMemory: {
                 title: 'Memória de longo prazo',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'Resume as conversas e utiliza essas informações para responder melhor ao usuário.'
+                description: 'Resume as conversas e utiliza essas informações para responder melhor ao usuário.',
             },
             opening: {
                 title: 'Abertura',
@@ -2015,19 +2105,19 @@ export default {
                 statementPlaceholder: 'Digite a mensagem de abertura para este aplicativo de IA',
                 presetQuestionsLabel: 'Perguntas sugeridas de abertura',
                 presetQuestionsTooltip: 'Estas perguntas sugeridas aparecem no início da conversa. São permitidas até 3.',
-                questionPlaceholder: 'Digite uma pergunta de abertura sugerida'
+                questionPlaceholder: 'Digite uma pergunta de abertura sugerida',
             },
             suggestedAfterAnswer: {
                 title: 'Perguntas sugeridas',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'Gera automaticamente 3 sugestões de perguntas após cada resposta.'
+                description: 'Gera automaticamente 3 sugestões de perguntas após cada resposta.',
             },
             speechToText: {
                 title: 'Conversão de voz em texto',
                 on: 'Ativado',
                 off: 'Desativado',
-                description: 'Quando ativado, permite que os usuários falem em vez de digitar.'
+                description: 'Quando ativado, permite que os usuários falem em vez de digitar.',
             },
             textToSpeech: {
                 title: 'Conversão de texto em voz',
@@ -2038,7 +2128,7 @@ export default {
                 voiceSettings: 'Voz',
                 voiceHelp: 'Diferentes vozes se adequam a cenários diferentes. Escolha a que corresponde ao seu caso de uso.',
                 autoPlay: 'Reprodução automática',
-                autoPlayHelp: 'Reproduzir o áudio automaticamente após o agente terminar de responder'
+                autoPlayHelp: 'Reproduzir o áudio automaticamente após o agente terminar de responder',
             },
             review: {
                 title: 'Revisão de conteúdo',
@@ -2053,11 +2143,11 @@ export default {
                 inputReview: 'Revisão da entrada',
                 outputReview: 'Revisão da saída',
                 presetResponse: 'Resposta predefinida',
-                presetResponsePlaceholder: 'Digite a resposta predefinida aqui'
+                presetResponsePlaceholder: 'Digite a resposta predefinida aqui',
             },
             readonly: {
                 unnamedTool: 'Ferramenta sem nome',
-                unknownProvider: 'Provedor desconhecido',
+                unknownProvider: 'Desconhecido provider',
                 noTools: 'Não há plugins configurados',
                 unnamedMcpBinding: 'Vínculo MCP sem nome',
                 noDescription: 'Sem descrição',
@@ -2078,8 +2168,8 @@ export default {
                 noOpening: 'Nenhuma mensagem de abertura configurada',
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
                 speechToText: 'Conversão de fala em texto',
-                textToSpeech: 'Conversão de texto para fala',
-                reviewConfig: 'Revisão de conteúdo'
+                textToSpeech: 'Conversão de texto para Fala',
+                reviewConfig: 'Revisar configuração',
             }
         }
     },
@@ -2097,7 +2187,7 @@ export default {
             addToSpace: 'Adicionar ao meu espaço',
             empty: 'Nenhum aplicativo disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos os dados foram carregados'
+            loadedAll: 'Todos data loaded',
         },
         preview: {
             loadFailed: 'Falha ao carregar o aplicativo',
@@ -2107,8 +2197,8 @@ export default {
             publishedAt: 'Publicado {time}',
             addToMySpace: 'Adicionar ao meu espaço',
             appConfig: 'Configuração do aplicativo',
-            previewAndDebug: 'Prévia e depuração',
-            longTermMemory: 'Memória de longo prazo'
+            previewAndDebug: 'Preview & Depurar',
+            longTermMemory: 'Memória de longo prazo',
         },
         debug: {
             emptyQuery: 'Digite uma pergunta',
@@ -2117,7 +2207,7 @@ export default {
             uploadDisabled: 'A visualização do aplicativo público não aceita imagens como entrada',
             clearSession: 'Limpar sessão de depuração',
             placeholder: 'Enviar uma mensagem de depuração',
-            emptyCompare: 'Envie uma mensagem para iniciar a conversa'
+            emptyCompare: 'Envie uma mensagem para iniciar a conversa',
         }
     },
     workspace: {

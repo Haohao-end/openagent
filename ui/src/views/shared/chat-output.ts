@@ -272,7 +272,10 @@ export const mergeChatArtifacts = (existing: unknown, additions: unknown) => {
   return dedupeArtifacts(normalized)
 }
 
-export const groupChatImageArtifacts = (artifacts: unknown[] = []): ChatImageGalleryGroup[] => {
+export function groupChatImageArtifacts(
+  artifacts: unknown[] = [],
+  fallbackTitle: string = '生成图片',
+): ChatImageGalleryGroup[] {
   const normalized = (Array.isArray(artifacts) ? artifacts : [])
     .map(item => normalizeChatArtifact(item))
     .filter(Boolean) as ChatArtifact[]
