@@ -1225,7 +1225,7 @@ export default {
       continueStep3: '다음 요청에서 이 두 값을 전송하여 대화 계속',
       continueKeyPointTitle: '핵심 포인트:',
       continueKeyPointDescription:
-        'AI 는 이전 대화 내용("안녕하세요") 을 기억하고 답변에서 역사적 컨텍스트를 참조할 수 있습니다. 이것이 멀티턴 채팅의 핵심 가치입니다.',
+        'AI 는 이전 대화 내용("안녕하세요") 을 기억하고 답변에서 이전 대화 컨텍스트를 참조할 수 있습니다. 이것이 멀티턴 채팅의 핵심 가치입니다.',
       continueStreamKeyPointDescription:
         '스트리밍 출력은 대화 컨텍스트를 유지하면서 토큰별 응답을 푸시합니다. 실시간 채팅 UI 에 이상적입니다.',
       responseFieldLabel: '필드',
