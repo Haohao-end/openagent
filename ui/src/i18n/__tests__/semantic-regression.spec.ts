@@ -191,6 +191,13 @@ describe('i18n semantic regression (v1.2.0)', () => {
       expect(bad).toHaveLength(0)
     })
 
+    it('ko-KR uses "이전 대화 컨텍스트" not "역사적 컨텍스트"', () => {
+      const bad = [...entries.entries()].filter(([, v]) =>
+        v.includes('역사적 컨텍스트'),
+      )
+      expect(bad).toHaveLength(0)
+    })
+
     it('ko-KR heading1 is not "-heading 1" or "헤드라인 1"', () => {
       const v = entries.get('chat.markdown.heading1')
       expect(v).toBe('1단계 제목')
