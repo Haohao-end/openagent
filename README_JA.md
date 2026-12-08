@@ -87,7 +87,10 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 - インフラストラクチャと配信：Docker Compose、Nginx、OpenAPI、SSE
 - モデル統合：OpenAI、Atlas Cloud、DeepSeek、Grok、Google、Moonshot、Tongyi、Wenxin、Ollama、Zhipu
 
-サンドボックスはデフォルトで Baidu CFC で実行されます。代わりに [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 上の VM で実行する場合は `SANDBOX_PROVIDER=boxd` を設定します。[サンドボックスガイド](docs/sandbox.md) を参照してください。
+
+### スポンサー
+
+#### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
@@ -95,7 +98,8 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
   </a>
 </p>
 
-### スポンサー
+- Boxd は OpenAgent 向けのクラウド VM サンドボックスを提供します。利用するには `SANDBOX_PROVIDER=boxd` を設定してください。[連携ガイド](https://docs.boxd.sh/use-cases/oss-integrations/openagent)と[サンドボックスのドキュメント](docs/sandbox.md)を参照してください。
+
 
 #### Atlas Cloud
 
