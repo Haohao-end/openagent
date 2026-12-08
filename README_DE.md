@@ -87,6 +87,14 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 - Infrastruktur und Bereitstellung: Docker Compose, Nginx, OpenAPI, SSE
 - Modell-Integrationen: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
 
+Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="560" />
+  </a>
+</p>
+
 ### Gesponsert von
 
 #### Atlas Cloud
@@ -244,7 +252,6 @@ Wichtige Fähigkeiten:
 
 Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
-Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
 
 ### 3. Visueller Workflow-Editor
 
