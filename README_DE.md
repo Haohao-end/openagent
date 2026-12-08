@@ -244,7 +244,7 @@ Wichtige Fähigkeiten:
 
 Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
-Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://boxd.sh)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
+Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
 
 ### 3. Visueller Workflow-Editor
 
