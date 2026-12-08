@@ -74,7 +74,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
 點擊圖片可查看原始大圖。
 
-更多原始碼級文件請查看[文件索引](docs/README.zh-CN.md)、[可編輯架構圖](docs/architecture.drawio)，也可閱讀 [English documentation index](docs/README.md)。
+更多原始碼級文件請查看[文件索引](docs/README.zh-CN.md)，也可閱讀 [English documentation index](docs/README.md)。
 
 詳細原始碼架構說明：[架構文件](docs/architecture.zh-CN.md)。
 
@@ -108,6 +108,16 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 </p>
 
 - Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。官方網站：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 為 OpenAgent 提供雲端虛擬機器沙箱。設定 `SANDBOX_PROVIDER=boxd` 即可使用，詳見[整合指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)與[沙箱文件](docs/sandbox.md)。
 
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 
@@ -244,7 +254,6 @@ npm run test:unit -- --run
 
 Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](docs/trace.md)。
 
-沙箱預設運行於百度雲 CFC。若想改用 [boxd](https://boxd.sh) 虛擬機器，請設定 `SANDBOX_PROVIDER=boxd`。詳情請參閱 [沙箱指南](docs/sandbox.md)。
 
 ### 3. 視覺化工作流編輯器
 

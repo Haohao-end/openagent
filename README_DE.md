@@ -74,7 +74,7 @@ Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, tradi
 
 Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung anzusehen.
 
-Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
+Sehen Sie sich den [Dokumentationsindex](docs/README.md) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
 Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
 
@@ -108,6 +108,16 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 </p>
 
 - Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Offizielle Webseite: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) stellt Cloud-VM-Sandboxes für OpenAgent bereit. Mit `SANDBOX_PROVIDER=boxd` können Sie diese verwenden. Siehe [Integrationsanleitung](https://docs.boxd.sh/use-cases/oss-integrations/openagent) und [Sandbox-Dokumentation](docs/sandbox.md).
 
 <p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
@@ -244,7 +254,6 @@ Wichtige Fähigkeiten:
 
 Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
-Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://boxd.sh)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
 
 ### 3. Visueller Workflow-Editor
 

@@ -74,7 +74,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 図をクリックすると、アーキテクチャのフル解像度の画像が表示されます。
 
-[ドキュメントインデックス](docs/README.md)、[編集可能なアーキテクチャ図](docs/architecture.drawio)、[中国語版ドキュメントインデックス](docs/README.zh-CN.md) を参照してください。
+[ドキュメントインデックス](docs/README.md)と[中国語版ドキュメントインデックス](docs/README.zh-CN.md)を参照してください。
 
 詳細なソースコードレベルのガイド：[アーキテクチャドキュメント](docs/architecture.md)。
 
@@ -108,6 +108,16 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 </p>
 
 - Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。公式ウェブサイト：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) は OpenAgent 向けのクラウド VM サンドボックスを提供します。利用するには `SANDBOX_PROVIDER=boxd` を設定してください。[連携ガイド](https://docs.boxd.sh/use-cases/oss-integrations/openagent)と[サンドボックスのドキュメント](docs/sandbox.md)を参照してください。
 
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
@@ -244,7 +254,6 @@ npm run test:unit -- --run
 
 呼び出し可能な実行トレースはライブ実行時に提供され、メッセージ履歴からは復元されません。イベントのライフサイクルと永続化動作については [Trace ガイド](docs/trace.md) を参照してください。
 
-サンドボックスはデフォルトで Baidu CFC で実行されます。代わりに [boxd](https://boxd.sh) 上の VM で実行する場合は `SANDBOX_PROVIDER=boxd` を設定します。[サンドボックスガイド](docs/sandbox.md) を参照してください。
 
 ### 3. ビジュアルワークフローエディタ
 

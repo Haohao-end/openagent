@@ -1,17 +1,88 @@
 export default {
     authForm: {
-        accountEmail: '登入信箱地址',
-        accountPassword: '帳號密碼',
-        registerVerificationCode: '註冊信箱驗證碼',
-        registerEmail: '註冊信箱',
-        registerPassword: '註冊密碼',
-        loginChallengeCode: '登入安全驗證碼'
+      accountEmail: '帳號邮箱',
+      accountPassword: '帳號密碼',
+      registerVerificationCode: '註冊郵箱驗證碼',
+      registerEmail: '註冊郵箱',
+      registerPassword: '註冊密碼',
+      loginChallengeCode: '登入安全驗證碼',
+      registerWithCode: '郵件驗證碼註冊',
+      welcomeLogin: '使用信箱帳號登入，繼續你的 AI 工作台',
+      welcomeRegister: '使用信箱完成註冊，驗證後即可登入',
+      welcomeRegisterVerify: '首次註冊需要完成信箱驗證碼驗證',
+      welcomeChallenge: '偵測到本次登入來自新的 IP 環境。請輸入發送到{email}的驗證碼，確認是你本人操作。',
+      registerEntryDescription: '使用信箱完成註冊，我們會向{email}發送驗證碼。',
+      registerDescription: '該信箱尚未註冊。請輸入發送到{email}的驗證碼，完成註冊並登入。',
+      thirdPartyLoginBound: '該信箱已綁定第三方登入，可直接使用以下方式繼續：',
+      sendRegisterCode: '發送註冊驗證碼',
+      enterCodeAndNewPassword: '輸入驗證碼並設置新密碼',
+      haveAccount: '已有帳號？',
+      challengeDescription: {
+        default: '偵測到本次登入來自新的 IP 環境。請輸入發送到{email}的驗證碼，確認是你本人操作。',
+        defaultEmail: '綁定信箱',
+        newIp: '偵測到本次登入來自新的 IP 環境。請輸入發送到{email}的驗證碼，確認是你本人操作。',
+      },
+      registerDefaultEmail: '綁定信箱',
+      completeLoginVerification: '完成登入驗證',
+      rememberPassword: '記住密碼',
+      forgotPassword: '忘記密碼？',
+      validEmailRules: '請輸入有效的信箱地址',
+      registerEmailPlaceholder: '請輸入註冊信箱',
+      registerPasswordPlaceholder: '請設置密碼（至少一個字母，一個數字，長度 8-16 位）',
+      emailPlaceholder: '請輸入信箱',
+            newPasswordPlaceholder: '至少包含一個字母和一個數字，長度 8 到 16 位',
+      verificationCodePlaceholder: '請輸入6位驗證碼',
+      confirmPasswordPlaceholder: '請再次輸入新密碼',
+      enterEmail: '請輸入信箱',
+      enterValidEmail: '請輸入有效的信箱地址',
+      enterVerificationCode: '請輸入驗證碼',
+      resendCode: '重新發送',
+      resetCodeSent: '如果該信箱已註冊，驗證碼已發送，請查收',
+      sendCode: '發送驗證碼',
+      backToLogin: '返回登入',
+      returnToPreviousStep: '返回上一步',
+      passwordRequired: '密碼不能為空',
+      login: '登入',
+      noAccount: '沒有帳號？',
+    },
+    auth: {
+      errors: {
+        accountAlreadyExists: '帳號已存在，請直接登入',
+        accountNotFoundOrWrongPassword: '帳號不存在或者密碼錯誤',
+        enterCode: '請輸入驗證碼',
+        enterEmail: '請輸入信箱',
+        enterNewPassword: '請輸入新密碼',
+        enterPassword: '請輸入密碼',
+        enterValidEmail: '請輸入有效的信箱地址',
+        loginFailedCheckCredentials: '登入失敗，請檢查信箱和密碼後重試',
+        loginSuccess: '登入成功',
+        loginSuccessRedirecting: '登入成功，正在跳轉',
+        loginVerificationExpired: '登入驗證已失效，請重新登入',
+        loginVerificationFailed: '登入驗證失敗，請重試',
+        networkErrorRetry: '網絡連接異常，請刷新後重試',
+        newLoginEnvironment: '偵測到新的登入環境，請完成信箱驗證碼驗證',
+        passwordsDoNotMatch: '兩次輸入的新密碼不一致',
+        registerFailed: '註冊失敗，請稍後重試',
+        resetCodeSent: '如果該信箱已註冊，驗證碼已發送，請查收',
+        resetPasswordFailed: '密碼重設失敗，請稍後重試',
+        resetPasswordSuccess: '密碼重設成功，正在返回登入頁',
+        sendCodeFailed: '發送驗證碼失敗，請稍後重試',
+        strongPasswordRule: '密碼最少包含一個字母、一個數字，並且長度在8~16',
+        verificationCodeSendFailed: '驗證碼發送失敗，請稍後重試',
+        forbidden: {
+          aiAgentHome: '返回AI助手主页',
+          description: '您沒有權限訪問此頁面',
+          goHome: '返回首頁',
+          heading: '對不起 您暫時沒有找到該頁面',
+          title: '您沒有權限訪問此頁面',
+        },
+      },
     },
     passwordResetForm: {
         email: '找回密碼信箱',
         code: '找回密碼驗證碼',
         newPassword: '新密碼',
-        confirmPassword: '確認新密碼'
+        confirmPassword: '確認新密碼',
     },
     common: {
     requestErrors: {
@@ -46,7 +117,7 @@ export default {
             deleteConversation: '刪除會話',
             search: '搜尋',
             sendCode: '傳送驗證碼',
-            resendInSeconds: '{count}秒後重新發送'
+            resendInSeconds: '{count}秒後重新發送',
         },
         status: {
             noRecord: '目前沒有記錄',
@@ -58,13 +129,13 @@ export default {
             active: '有效',
             revoked: '已離線',
             expired: '已過期',
-            legacy: '舊憑證'
+            legacy: '舊憑證',
         },
         conversation: {
-            renameFailed: '重新命名會話失敗，請重試。'
+            renameFailed: '重新命名會話失敗，請重試。',
         },
         yes: '是',
-        no: '否'
+        no: '否',
     },
     layout: {
         sidebar: {
@@ -83,7 +154,7 @@ export default {
             recentConversationsCount: '最近對話 ({count})',
             searchHistory: '歷史對話',
             collapse: '收合',
-            expand: '展開'
+            expand: '展開',
         },
         account: {
             settings: '帳號設定',
@@ -99,6 +170,9 @@ export default {
             sendFailed: '發送訊息失敗，請稍後重試',
             stopFailed: '停止回應失敗，請稍後重試',
             loadConversationListFailed: '載入會話列表失敗，請稍後重試',
+      sendPlaceholder: '傳送訊息給 "{name}"',
+      botFallback: '聊天機器人',
+      aiDisclaimer: '內容由AI生成，無法確保真實準確，僅供參考',
         },
     },
     settings: {
@@ -108,7 +182,7 @@ export default {
             security: '安全中心',
             bindings: '帳號繫結',
             devices: '登入裝置',
-            language: '語言設定'
+            language: '語言設定',
         },
         profile: {
             title: '基本資料',
@@ -127,7 +201,7 @@ export default {
             accountId: '帳號 ID',
             registeredAt: '註冊時間',
             lastLoginAt: '最近登入時間',
-            lastLoginIp: '最近登入 IP'
+            lastLoginIp: '最近登入 IP',
         },
         security: {
             title: '安全中心',
@@ -146,7 +220,7 @@ export default {
             confirmNewPasswordPlaceholder: '請再次輸入新密碼',
             forgotPasswordHint: '忘記密碼時，可在登入頁使用信箱驗證碼完成重設。',
             submitSetPassword: '設定密碼',
-            submitUpdatePassword: '更新密碼'
+            submitUpdatePassword: '更新密碼',
         },
         bindings: {
             title: '帳號繫結',
@@ -157,7 +231,7 @@ export default {
             bound: '已繫結',
             unbound: '未繫結',
             goBind: '去繫結',
-            unbind: '解綁'
+            unbind: '解綁',
         },
         devices: {
             title: '登入裝置',
@@ -178,7 +252,7 @@ export default {
             noOtherSessions: '目前沒有其他線上裝置',
             currentDeviceTag: '目前裝置',
             onlineSessionTag: '線上會話',
-            newIpTag: '新 IP'
+            newIpTag: '新 IP',
         },
         language: {
             title: '語言設定',
@@ -193,7 +267,7 @@ export default {
                 ptBR: 'Português (Brasil)',
                 jaJP: '日文',
                 deDE: '德文',
-                koKR: '韓文'
+                koKR: '韓文',
             }
         },
         sessionMeta: {
@@ -203,7 +277,7 @@ export default {
             firstLoginTime: '首次登入時間',
             lastActiveTime: '最近活躍時間',
             sessionExpiresAt: '會話到期時間',
-            legacySessionUnsupported: '舊憑證暫不支援，請重新登入後檢視'
+            legacySessionUnsupported: '舊憑證暫不支援，請重新登入後檢視',
         },
         messages: {
             copyAccountIdSuccess: '帳號 ID 已複製',
@@ -218,10 +292,10 @@ export default {
             deviceLoadError: '登入裝置資料載入失敗，請重新整理後重試',
             confirmUnbind: '確認解綁 {provider} 嗎？解綁後將無法繼續使用該方式登入目前帳號。',
             confirmRevokeSession: '確認下線 {device} 嗎？下線後該裝置需要重新登入。',
-            confirmRevokeOthers: '確認下線除目前裝置外的其他所有登入裝置嗎？'
+            confirmRevokeOthers: '確認下線除目前裝置外的其他所有登入裝置嗎？',
         },
         history: {
-            statusAll: '全部狀態'
+            statusAll: '全部狀態',
         }
     },
     space: {
@@ -236,7 +310,7 @@ export default {
             tools: '外掛',
             workflows: '工作流',
             mcp: 'MCP',
-            datasets: '知識庫'
+            datasets: '知識庫',
         },
         searchPlaceholder: '輸入關鍵字進行搜尋',
         tools: {
@@ -271,7 +345,7 @@ export default {
                 path: '路徑',
                 key: 'Key',
                 value: 'Value',
-                action: '操作'
+                action: '操作',
             },
             headers: 'Headers',
             addHeader: '新增參數',
@@ -297,7 +371,7 @@ export default {
             noDescription: '目前沒有說明',
             loadFailed: '載入外掛失敗',
             edit: '編輯工具',
-            parameters: '參數'
+            parameters: '參數',
         },
         mcp: {
             loadFailed: '載入 MCP 清單失敗',
@@ -365,7 +439,7 @@ export default {
             saveFailed: '儲存 MCP 失敗',
             aiConfigSuccess: 'AI 已生成 MCP 設定',
             aiConfigFailed: 'AI 生成 MCP 失敗，請調整描述後重試',
-            namePlaceholderExample: 'MCP 名稱，例如 12306 MCP'
+            namePlaceholderExample: 'MCP 名稱，例如 12306 MCP',
         },
         workflows: {
             list: {
@@ -377,7 +451,7 @@ export default {
                 loading: '載入中',
                 loaded: '資料已載入完成',
                 nodeCount: '{count} 節點數',
-                loadFailed: '載入工作流清單失敗'
+                loadFailed: '載入工作流清單失敗',
             }
         },
         datasets: {
@@ -406,7 +480,7 @@ export default {
                 nameRequired: '知識庫名稱不能為空',
                 namePlaceholder: '請輸入知識庫名稱',
                 descriptionLabel: '知識庫描述',
-                descriptionPlaceholder: '請輸入知識庫內容的描述'
+                descriptionPlaceholder: '請輸入知識庫內容的描述',
             },
             documents: {
                 title: '知識庫檔案',
@@ -427,7 +501,7 @@ export default {
                     segmentCount: '檔案片段',
                     source: '資料來源',
                     text: '文字',
-                    time: '時間'
+                    time: '時間',
                 },
                 statuses: {
                     completed: '已完成',
@@ -438,19 +512,19 @@ export default {
                     available: '可用',
                     disabled: '已停用',
                     switching: '切換中',
-                    enabled: '已啟用'
+                    enabled: '已啟用',
                 },
                 empty: {
                     matched: '沒有符合的檔案結果',
                     none: '目前知識庫還沒有檔案',
-                    segments: '沒有可用的檔案片段'
+                    segments: '沒有可用的檔案片段',
                 },
                 create: {
                     title: '新增檔案',
                     steps: {
                         upload: '上傳',
                         segment: '分段設定',
-                        process: '資料處理'
+                        process: '資料處理',
                     },
                     uploadTip: '支援 PDF、TXT、DOC、DOCX、MD，最多可上傳 10 個檔案，每個檔案大小不超過 10MB',
                     uploadRequired: '請上傳需要新增到知識庫的檔案',
@@ -480,7 +554,7 @@ export default {
                     processingHint: '點擊確認不影響資料處理，處理完畢後可進行引用',
                     previous: '上一步',
                     next: '下一步',
-                    confirm: '確定'
+                    confirm: '確定',
                 },
                 hitTesting: {
                     title: '召回測試',
@@ -491,7 +565,7 @@ export default {
                     strategies: {
                         semantic: '相似性搜尋',
                         full_text: '全文搜尋',
-                        hybrid: '混合搜尋'
+                        hybrid: '混合搜尋',
                     },
                     queryPlaceholder: '請輸入文字，建議使用簡短的陳述句',
                     recall: '召回測試',
@@ -501,7 +575,7 @@ export default {
                     maxRecall: '最大召回數量',
                     minScore: '最小匹配度',
                     cancel: '取消',
-                    save: '儲存'
+                    save: '儲存',
                 },
                 renameModal: {
                     title: '重新命名',
@@ -511,7 +585,7 @@ export default {
                     saveFailed: '重新命名檔案失敗，請重試',
                     namePlaceholder: '請輸入檔案名稱',
                     cancel: '取消',
-                    save: '儲存'
+                    save: '儲存',
                 },
                 segments: {
                     title: '檔案片段',
@@ -526,7 +600,7 @@ export default {
                     empty: '沒有可用的檔案片段',
                     loading: '載入中',
                     loadFailed: '載入檔案片段失敗',
-                    loadedAll: '資料已載入完成'
+                    loadedAll: '資料已載入完成',
                 },
                 segmentsModal: {
                     createTitle: '新增片段',
@@ -539,7 +613,7 @@ export default {
                     cancel: '取消',
                     save: '儲存',
                     detailLoadFailed: '載入檔案片段詳細資訊失敗',
-                    saveFailed: '儲存檔案片段失敗'
+                    saveFailed: '儲存檔案片段失敗',
                 }
             },
             tools: {
@@ -587,7 +661,7 @@ export default {
                     path: '路徑',
                     key: 'Key',
                     value: 'Value',
-                    action: '操作'
+                    action: '操作',
                 },
                 headers: 'Headers',
                 addHeader: '新增參數',
@@ -600,7 +674,7 @@ export default {
                 updateTitle: '更新外掛',
                 iconPlaceholder: '外掛',
                 toolCount: '{count} 個工具',
-                noTools: '目前沒有工具'
+                noTools: '目前沒有工具',
             }
         },
         unauth: {
@@ -609,7 +683,7 @@ export default {
             workflows: '請你登入檢視你的工作流！',
             mcp: '請你登入檢視你的MCP！',
             datasets: '請你登入檢視你的知識庫！',
-            default: '請你登入檢視你的個人空間內容！'
+            default: '請你登入檢視你的個人空間內容！',
         }
     },
     home: {
@@ -620,7 +694,7 @@ export default {
             titleSuffix: '開發平台',
             description: '說出你的創意，我可以快速幫你建立專屬應用程式，一鍵輕鬆分享給朋友，也可以一鍵發布到 OpenAgent 平台、微信等多個渠道。',
             ctaPrimary: '開始建立',
-            ctaSecondary: '瞭解更多'
+            ctaSecondary: '瞭解更多',
         },
         defaultIntroduction: {
             welcome: '你好，歡迎來到 **OpenAgent** 🎉',
@@ -630,20 +704,20 @@ export default {
             tryTitle: '試試這些問題：',
             tryQuestion1: '我想做一個應用程式',
             tryQuestion2: '幫我建立一個天氣智慧體',
-            tryQuestion3: '你能做什麼？'
+            tryQuestion3: '你能做什麼？',
         },
         intent: {
             title: '我已經基於你最近的對話識別了一個目前意圖：',
             confidence: '置信度：{percent}%',
             cta: '你可以直接點擊下方推薦操作繼續：',
-            fallback: '繼續探索你的需求'
+            fallback: '繼續探索你的需求',
         },
         conversation: {
             title: '目前會話',
             loading: '正在載入會話資訊...',
             empty: '未命名會話',
             idLabel: '會話 ID',
-            renameFailed: '重新命名會話失敗，請重試。'
+            renameFailed: '重新命名會話失敗，請重試。',
         },
         messages: {
             imageCount: '該訊息包含{count}張圖片',
@@ -660,12 +734,12 @@ export default {
             pendingQueryWarning: '上一次提問還未結束，請稍等',
             imageUnsupportedWarning: '目前輔助 Agent 不支援圖片輸入，請移除圖片後重試',
             startRecordingSuccess: '開始錄音',
-            recordingFailed: '錄音失敗，請檢查麥克風權限後重試'
+            recordingFailed: '錄音失敗，請檢查麥克風權限後重試',
         },
         footer: {
             icpLabel: '桂ICP備',
             publicSecurityLabel: '桂公網安備',
-            github: 'GitHub'
+            github: 'GitHub',
         }
     },
     conversationSearch: {
@@ -681,7 +755,7 @@ export default {
         matchedLabels: {
             title: '標題',
             app: '應用程式',
-            agent: 'Agent · {name}'
+            agent: 'Agent · {name}',
         }
     },
     workflowEditor: {
@@ -697,23 +771,23 @@ export default {
             types: {
                 chain: 'Chain',
                 llm: 'LLM',
-                tool: 'Tool'
+                tool: 'Tool',
             },
             phases: {
                 start: '開始',
                 end: '結束',
-                error: '異常'
+                error: '異常',
             },
             status: {
                 running: '執行中',
                 succeeded: '成功',
-                failed: '失敗'
+                failed: '失敗',
             },
             inputs: '輸入參數',
             outputs: '輸出結果',
             error: '錯誤詳細資訊',
             errorMissing: '呼叫失敗，暫無錯誤詳細資訊。',
-            parent: '父級呼叫：{id}'
+            parent: '父級呼叫：{id}',
         },
         nodeErrorDetails: '節點錯誤詳細資訊',
         copyError: '複製錯誤詳細資訊',
@@ -769,12 +843,12 @@ export default {
         extractModes: {
             auto: '自動 (JSON/KV)',
             json: '僅 JSON',
-            kv: '僅 Key-Value'
+            kv: '僅 Key-Value',
         },
         logic: '邏輯運算',
         logicOptions: {
             and: '且 (AND)',
-            or: '或 (OR)'
+            or: '或 (OR)',
         },
         operators: {
             equals: '等於',
@@ -788,14 +862,14 @@ export default {
             greater_than: '大於',
             less_than: '小於',
             greater_than_or_equal: '大於等於',
-            less_than_or_equal: '小於等於'
+            less_than_or_equal: '小於等於',
         },
         variableTypes: {
             ref: '引用',
             string: 'STRING',
             int: 'INT',
             float: 'FLOAT',
-            boolean: 'BOOLEAN'
+            boolean: 'BOOLEAN',
         },
         selectReference: '請選擇引用變數',
         selectMethod: '請選擇請求方法',
@@ -807,7 +881,7 @@ export default {
             trim: '去首尾空白',
             lower: '轉小寫',
             upper: '轉大寫',
-            title: '標題格式'
+            title: '標題格式',
         },
         requestTitle: '請求基礎資訊',
         requestHeaders: 'HEADERS 參數',
@@ -819,7 +893,7 @@ export default {
             conditions: '條件',
             addCondition: '新增條件',
             deleteCondition: '刪除條件',
-            noConditions: '未設定條件'
+            noConditions: '未設定條件',
         },
         modelConfig: {
             loadFailed: '載入模型參數失敗，請重試',
@@ -832,7 +906,7 @@ export default {
             parameterValue: '請選擇參數值',
             stringValue: '請輸入參數值',
             booleanYes: '是',
-            booleanNo: '否'
+            booleanNo: '否',
         },
         codeNode: {
             previewTitle: '程式碼預覽',
@@ -844,17 +918,17 @@ export default {
             rule1: '函數名必須為 `main(params)`',
             rule2: '使用輸入參數中的變數建構邏輯，透過 `return` 返回字典物件',
             rule3: '返回的參數名和類型需與下方“輸出參數”保持一致',
-            python: 'Python'
+            python: 'Python',
         },
         templateTransform: {
             title: '轉換模板',
             help: '需要處理並轉換字串的模板，格式必須符合 jinja2 的模板要求，可以使用 {\'{{parameter_name}}\'} 引用變數。',
-            placeholder: '支援使用連線符拼接輸入框中輸入的參數，組合成字串輸出。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。'
+            placeholder: '支援使用連線符拼接輸入框中輸入的參數，組合成字串輸出。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。',
         },
         prompt: {
             title: '提示詞',
             help: '作為人類訊息傳遞給大語言模型，可以使用 {\'{{parameter_name}}\'} 插入引用/建立的變數。',
-            placeholder: '編寫大模型的提示詞，使大模型實現對應的功能。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。'
+            placeholder: '編寫大模型的提示詞，使大模型實現對應的功能。透過插入 {\'{{parameter_name}}\'} 可以引用對應的參數值。',
         },
         datasetRetrieval: {
             title: '搜尋設定',
@@ -876,7 +950,7 @@ export default {
             loading: '載入中',
             loaded: '資料已載入完成',
             emptyTip: '引用文字類型的資料，實現知識問答，工作流最多支援關聯 5 個知識庫。',
-            limitExceeded: '關聯知識庫已超過 5 個，無法繼續關聯'
+            limitExceeded: '關聯知識庫已超過 5 個，無法繼續關聯',
         },
         toolNode: {
             title: '繫結外掛',
@@ -901,7 +975,7 @@ export default {
             inputData: '輸入資料',
             outputData: '輸出資料',
             noInputs: '該節點目前沒有輸入資料',
-            noParams: '該工具目前沒有 PARAMS 資料'
+            noParams: '該工具目前沒有 PARAMS 資料',
         },
         workflowModal: {
             createTitle: '建立工作流',
@@ -925,22 +999,22 @@ export default {
             toolCallNamePlaceholder: '英文名稱將用於被大模型識別及呼叫',
             descriptionLabel: '工作流描述',
             descriptionRequired: '工作流描述不能為空',
-            descriptionPlaceholder: '請輸入關於該工作流的描述資訊，以便 LLM 能準確識別工作流的用途。'
+            descriptionPlaceholder: '請輸入關於該工作流的描述資訊，以便 LLM 能準確識別工作流的用途。',
         },
         startNode: {
             help: '定義組件執行時的輸入參數，大模型呼叫該組件時，將根據此資訊抽取輸入參數。',
             descriptionLabel: '參數描述',
             descriptionPlaceholder: '請準確描述該參數所代表的含義，這將幫助大模型更好理解使用者意圖。',
-            requiredLabel: '是否必填'
+            requiredLabel: '是否必填',
         },
         variableAssigner: {
             title: '賦值變數',
             help: '定義變數和值，供後續節點引用。值支援字面量或引用上游變數。',
-            outputHelp: '輸出會自動與賦值變數保持一致。'
+            outputHelp: '輸出會自動與賦值變數保持一致。',
         },
         parameterExtractor: {
             help: '欄位名用於從文字中提取對應值，並作為節點輸出。',
-            fieldLabel: '提取欄位'
+            fieldLabel: '提取欄位',
         },
         previewEditBlocked: '預覽模式下無法編輯節點設定',
         canvas: {
@@ -948,57 +1022,57 @@ export default {
             onlyOneEndNode: '工作流中只允許有一個結束節點',
             cannotConnectSelf: '不能將節點連線到本身',
             ifElseConnectionRequired: '條件分支節點必須從綠叉（True）或紅叉（False）連線',
-            duplicateConnection: '這兩個節點已有連線，無需重複新增'
+            duplicateConnection: '這兩個節點已有連線，無需重複新增',
         },
         logicRelation: '邏輯關係',
         nodePalette: {
             start: {
                 title: '開始節點',
-                description: '工作流的起始節點，支援定義工作流的起點輸入等資訊。'
+                description: '工作流的起始節點，支援定義工作流的起點輸入等資訊。',
             },
             llm: {
                 title: '大語言模型',
-                description: '呼叫大語言模型，根據輸入參數和提示詞生成回覆。'
+                description: '呼叫大語言模型，根據輸入參數和提示詞生成回覆。',
             },
             tool: {
                 title: '擴展外掛',
-                description: '呼叫外掛市集或自訂 API 外掛，支援能力擴展和重複使用。'
+                description: '呼叫外掛市集或自訂 API 外掛，支援能力擴展和重複使用。',
             },
             datasetRetrieval: {
                 title: '知識庫搜尋',
-                description: '根據輸入的參數，在選定的知識庫中搜尋相關片段並召回，返回切片清單。'
+                description: '根據輸入的參數，在選定的知識庫中搜尋相關片段並召回，返回切片清單。',
             },
             templateTransform: {
                 title: '模板轉換',
-                description: '對多個字串變數的格式進行處理。'
+                description: '對多個字串變數的格式進行處理。',
             },
             httpRequest: {
                 title: 'HTTP 請求',
-                description: '設定外部 API 服務，併發起請求。'
+                description: '設定外部 API 服務，併發起請求。',
             },
             code: {
                 title: 'Python 程式碼',
-                description: '編寫程式碼，處理輸入輸出變數來生成返回值。'
+                description: '編寫程式碼，處理輸入輸出變數來生成返回值。',
             },
             textProcessor: {
                 title: '文字處理',
-                description: '對輸入文字執行去首尾空白、大小寫轉換等格式處理。'
+                description: '對輸入文字執行去首尾空白、大小寫轉換等格式處理。',
             },
             variableAssigner: {
                 title: '變數賦值',
-                description: '設定變數值，支援直接輸入或引用上游節點變數。'
+                description: '設定變數值，支援直接輸入或引用上游節點變數。',
             },
             parameterExtractor: {
                 title: '參數提取',
-                description: '從文字中提取結構化欄位，支援 JSON 或 key=value 格式。'
+                description: '從文字中提取結構化欄位，支援 JSON 或 key=value 格式。',
             },
             ifElse: {
                 title: '條件分支',
-                description: '根據條件判斷結果選擇不同的執行路徑。'
+                description: '根據條件判斷結果選擇不同的執行路徑。',
             },
             end: {
                 title: '結束節點',
-                description: '工作流的結束節點，支援定義工作流最終輸出的變數等資訊。'
+                description: '工作流的結束節點，支援定義工作流最終輸出的變數等資訊。',
             }
         }
     },
@@ -1006,7 +1080,7 @@ export default {
         title: '開放 API',
         nav: {
             quickStart: '快速開始',
-            apiKeys: '金鑰'
+            apiKeys: '金鑰',
         },
         createKey: '新增金鑰',
         apiKeys: {
@@ -1051,7 +1125,7 @@ export default {
                 requestCount: '請求次數',
                 scopes: '權限範圍',
                 remark: '備註',
-                actions: '操作'
+                actions: '操作',
             },
             copyHint: '僅建立時展示完整金鑰',
             active: '可用',
@@ -1065,7 +1139,7 @@ export default {
             noRemark: '目前沒有備註',
             loadFailed: '載入 API 金鑰失敗，請稍後重試',
             saveFailed: '儲存 API 金鑰失敗，請稍後重試',
-            toggleFailed: '更新 API 金鑰狀態失敗，請稍後重試'
+            toggleFailed: '更新 API 金鑰狀態失敗，請稍後重試',
         },
         quickStart: {
             overviewTitle: '概覽',
@@ -1092,7 +1166,7 @@ export default {
                 answer: 'AI 的完整回答內容',
                 agentThoughts: 'Agent 的思考過程，包含工具呼叫、推理等詳細資訊',
                 latency: '回應延遲（秒）',
-                totalTokenCount: '總 Token 消耗數'
+                totalTokenCount: '總 Token 消耗數',
             },
             table: {
                 name: '參數名',
@@ -1100,7 +1174,7 @@ export default {
                 required: '必填',
                 optional: '可選',
                 autoGenerated: '自動生成',
-                description: '說明'
+                description: '說明',
             },
             tips: '提示：',
             firstConversationTip: '首次對話時，只需傳入 app_id 和 query。後端會自動生成 end_user_id、conversation_id 和 message_id。如需連續對話，請在後續請求中傳入首次回應返回的 end_user_id 和 conversation_id。',
@@ -1133,7 +1207,7 @@ export default {
             faq2Question: '流式和非流式有什麼區別？',
             faq2Answer: '非流式會等待完整回應後一次性返回；流式會即時推送回應內容（SSE 格式），適合需要即時展示的場景，使用者體驗更好。',
             faq3Question: '為什麼我的請求返回 401 錯誤？',
-            faq3Answer: '請檢查 Authorization header 中的 API Key 是否正確，格式為 Bearer YOUR_API_KEY。'
+            faq3Answer: '請檢查 Authorization header 中的 API Key 是否正確，格式為 Bearer YOUR_API_KEY。',
         }
     },
     chat: {
@@ -1143,23 +1217,23 @@ export default {
                 chain: 'Chain',
                 llm: 'LLM',
                 tool: 'Tool',
-                retriever: '搜尋器'
+                retriever: '搜尋器',
             },
             phases: {
                 start: '開始',
                 end: '結束',
-                error: '異常'
+                error: '異常',
             },
             status: {
                 running: '執行中',
                 succeeded: '成功',
-                failed: '失敗'
+                failed: '失敗',
             },
             inputs: '輸入參數',
             outputs: '輸出結果',
             error: '錯誤詳細資訊',
             errorMissing: '呼叫失敗，暫無錯誤詳細資訊。',
-            parent: '父級呼叫：{id}'
+            parent: '父級呼叫：{id}',
         },
         messageTrace: {
             title: '訊息執行追蹤',
@@ -1171,7 +1245,7 @@ export default {
             thought: '思考過程',
             observation: '觀測結果',
             toolInput: '工具參數',
-            noSpans: '目前沒有軌跡跨度資訊'
+            noSpans: '目前沒有軌跡跨度資訊',
         },
         compareMessages: {
             title: '訊息對比',
@@ -1192,7 +1266,7 @@ export default {
             same: '無變化',
             seconds: '{n} 秒',
             tokensUnit: '{n} tokens',
-            loadFailed: '載入訊息對比失敗'
+            loadFailed: '載入訊息對比失敗',
         },
         replayMessage: {
             title: '重放執行與設定 Patch',
@@ -1203,7 +1277,7 @@ export default {
             executeReplay: '執行重放',
             snapshotReady: '快照與補丁建構成功',
             noPatches: '未套用任何設定 Patch',
-            executeFailed: '執行重放失敗'
+            executeFailed: '執行重放失敗',
         },
         feedback: {
             title: '提交回饋',
@@ -1211,7 +1285,7 @@ export default {
             dislike: '不滿意',
             contentPlaceholder: '請詳細描述您遇到的問題或建議（可選）...',
             submitSuccess: '感謝您的回饋！',
-            selectRating: '請選擇評價'
+            selectRating: '請選擇評價',
         },
         composer: {
             placeholder: '傳送訊息',
@@ -1227,14 +1301,14 @@ export default {
             transcribing: '正在轉寫',
             enableDeepThinking: '開啟深度思考',
             disableDeepThinking: '關閉深度思考',
-            sendMessage: '傳送訊息'
+            sendMessage: '傳送訊息',
         },
         messages: {
             humanCopied: '使用者訊息已複製',
             aiCopied: 'AI 訊息已複製',
             codeCopied: '程式碼已複製',
             copyFailed: '複製失敗',
-            aiGeneratedDisclaimer: '內容由 AI 生成，無法確保真實準確，僅供參考'
+            aiGeneratedDisclaimer: '內容由 AI 生成，無法確保真實準確，僅供參考',
         },
         markdown: {
             placeholder: '請輸入內容，支援 Markdown 格式',
@@ -1248,7 +1322,7 @@ export default {
             heading3: '三級標題',
             modeEdit: '編輯',
             modeSplit: '對比',
-            modePreview: '預覽'
+            modePreview: '預覽',
         },
         promptOptimize: {
             button: '最佳化',
@@ -1257,13 +1331,13 @@ export default {
             placeholder: '你希望如何編寫或最佳化提示詞',
             emptyOrigin: '原始 prompt 不能為空',
             emptyOptimized: '最佳化 prompt 為空，請重新生成',
-            applyToCurrentInput: '套用到目前輸入框'
+            applyToCurrentInput: '套用到目前輸入框',
         },
         overview: {
-            periodOverPeriod: '環比'
+            periodOverPeriod: '環比',
         },
         resource: {
-            noDescription: '目前沒有描述'
+            noDescription: '目前沒有描述',
         },
         thought: {
             showTechnicalDetails: '檢視技術細節',
@@ -1281,7 +1355,7 @@ export default {
                 agentMessage: '智慧體訊息',
                 deepThinking: '深度思考',
                 deepThinkingTooltip: '深度思考規劃過程',
-                fallback: '執行步驟'
+                fallback: '執行步驟',
             }
         },
         deepTimeline: {
@@ -1290,7 +1364,7 @@ export default {
                 tool: '工具',
                 subagent: '子任務',
                 reflection: '彙總',
-                artifact: '產物'
+                artifact: '產物',
             },
             generatedAttachment: '已生成附件',
             fallbackStepTitle: '深度執行步驟',
@@ -1310,23 +1384,23 @@ export default {
             noOutput: '無輸出',
             recoverableProtocolIssue: '可復原協議錯誤',
             autoRecoveredAttachment: '已自動修復並復原附件',
-            finalFailure: '最終失敗'
+            finalFailure: '最終失敗',
         },
         deepThinking: {
             collapse: '收起思考過程',
             thinking: '思考中...',
             finished: '已深度思考 ({latency}s)',
-            waiting: '正在深度思考，請稍候...'
+            waiting: '正在深度思考，請稍候...',
         },
         gallery: {
             generatedImages: '生成圖片',
             download: '下載',
             image: '圖片',
             imageIndexed: '圖片 {index}',
-            downloadAria: '下載 {filename}'
+            downloadAria: '下載 {filename}',
         },
         navigation: {
-            jumpToItem: '跳轉到第 {index} 項'
+            jumpToItem: '跳轉到第 {index} 項',
         }
     },
     store: {
@@ -1349,7 +1423,7 @@ export default {
             previewMode: '預覽模式',
             debuggedPassed: '已除錯通過',
             addToMySpace: '新增到我的個人空間',
-            loadGraphFailed: '載入工作流圖失敗'
+            loadGraphFailed: '載入工作流圖失敗',
         },
         skills: {
             title: 'Skills 市集',
@@ -1371,7 +1445,7 @@ export default {
             executorTypes: {
                 scf: 'SCF',
                 tool: '工具',
-                prompt: 'Prompt'
+                prompt: 'Prompt',
             }
         },
         tools: {
@@ -1385,7 +1459,7 @@ export default {
             detailTitle: '外掛詳細資訊',
             containsTools: '包含 {count} 個工具',
             parameters: '參數',
-            required: '必填'
+            required: '必填',
         },
         mcp: {
             title: 'MCP 市集',
@@ -1409,7 +1483,7 @@ export default {
             required: '必填',
             noTools: '目前沒有工具',
             loadFailed: '載入 MCP 失敗',
-            detailLoadFailed: '載入 MCP 詳細資訊失敗'
+            detailLoadFailed: '載入 MCP 詳細資訊失敗',
         }
     },
     appStudio: {
@@ -1423,7 +1497,7 @@ export default {
                 publishing: '發布設定',
                 analytics: '統計分析',
                 versions: '版本對比',
-                promptCompare: '對比測試'
+                promptCompare: '對比測試',
             },
             publishHistory: '發布歷史',
             publishUpdate: '更新發布',
@@ -1454,12 +1528,12 @@ export default {
             workflowIdMissing: '工作流ID不存在，無法新增',
             addToMySpaceSuccess: '已新增到個人空間: {name}',
             debuggedPassed: '已除錯通過',
-            notDebugged: '未除錯'
+            notDebugged: '未除錯',
         },
         detail: {
             title: '應用程式編排',
             configLoadFailed: '載入應用程式設定失敗，請重試',
-            autoLayout: '自適應版面'
+            autoLayout: '自適應版面',
         },
         debug: {
             title: '預覽與除錯',
@@ -1474,7 +1548,7 @@ export default {
             imageInputUnsupported: '目前模型不支援圖片輸入，請切換到視覺模型或移除圖片後重試',
             recordingStarted: '開始錄音',
             recordingFailed: '錄音失敗',
-            audioToTextSuccess: '語音轉文字成功'
+            audioToTextSuccess: '語音轉文字成功',
         },
         analysis: {
             loadFailed: '載入應用程式分析失敗，請稍後重試',
@@ -1492,57 +1566,57 @@ export default {
                 totalMessages: {
                     title: '全部會話數',
                     help: '反映 AI 每天的會話訊息總數，在指定的時間範圍內，使用者對應用程式發起的請求總次數，一問一答記一次，用於衡量使用者活躍度。',
-                    unit: '次'
+                    unit: '次',
                 },
                 activeAccounts: {
                     title: '活躍使用者數',
                     help: '指定的發布渠道和時間範圍內，至少完成一輪對話的活躍使用者數量，用於衡量應用程式吸引力。',
-                    unit: '人'
+                    unit: '人',
                 },
                 avgConversationMessages: {
                     title: '平均會話互動數',
                     help: '反映每個會話使用者的持續溝通次數，如果使用者與 AI 進行了 10 輪對話，即為 10，該指標反映了使用者黏著度。',
-                    unit: '次'
+                    unit: '次',
                 },
                 averageLatency: {
                     title: '平均回應耗時',
                     help: '近 7 天已完成回應的平均耗時（秒），根據每則訊息實際記錄的 latency 計算。',
-                    unit: '秒'
+                    unit: '秒',
                 },
                 ragRetrievalLatency: {
                     title: '平均 RAG 搜尋耗時',
                     help: '根據近 7 天記錄的知識庫搜尋呼叫耗時計算；無搜尋樣本時顯示橫線。',
-                    unit: '秒'
+                    unit: '秒',
                 },
                 ragHitRate: {
                     title: 'RAG 命中率',
                     help: '統計近 7 天內知識庫搜尋命中相關內容的請求比例，用於衡量知識庫召回效果；無搜尋樣本時顯示橫線。',
-                    unit: '%'
+                    unit: '%',
                 },
                 ragEmptyResultRate: {
                     title: 'RAG 空結果率',
                     help: '統計近 7 天內知識庫搜尋返回空分段的請求比例；無搜尋樣本時顯示橫線。',
-                    unit: '%'
+                    unit: '%',
                 },
                 ragFailureRate: {
                     title: 'RAG 搜尋失敗率',
                     help: '統計近 7 天內知識庫搜尋請求異常或失敗的比例；無搜尋樣本時顯示橫線。',
-                    unit: '%'
+                    unit: '%',
                 },
                 toolCallSuccessRate: {
                     title: '工具呼叫成功率',
                     help: '統計近 7 天內智慧體動作工具呼叫的成功執行比例，用於衡量工具執行穩定性；無呼叫記錄時顯示橫線。',
-                    unit: '%'
+                    unit: '%',
                 },
                 tokenOutputRate: {
                     title: 'Token 輸出速度',
                     help: '衡量 LLM 的性能，統計 LLM 從請求到輸出完畢這段期間內的 Tokens 輸出速度。',
-                    unit: 'Ts/秒'
+                    unit: 'Ts/秒',
                 },
                 costConsumption: {
                     title: '費用消耗',
                     help: '反映每日該應用程式請求語言模型的 Tokens 花費，用於成本控制。',
-                    unit: 'RMB'
+                    unit: 'RMB',
                 }
             }
         },
@@ -1550,7 +1624,7 @@ export default {
             columns: {
                 channel: '發布渠道',
                 status: '狀態',
-                actions: '操作'
+                actions: '操作',
             },
             statuses: {
                 unpublished: '未發布',
@@ -1558,7 +1632,7 @@ export default {
                 unshared: '未共享',
                 shared: '已共享',
                 unconfigured: '未設定',
-                configured: '已設定'
+                configured: '已設定',
             },
             web: {
                 title: '網頁版',
@@ -1566,7 +1640,7 @@ export default {
                 noUrl: '應用程式未發布，無可造訪連結',
                 regenerate: '重新生成',
                 regenerateSuccess: '重新生成 WebApp 造訪連結成功',
-                visit: '立即造訪'
+                visit: '立即造訪',
             },
             square: {
                 title: '應用程式市集',
@@ -1587,7 +1661,7 @@ export default {
                 unshareConfirmContent: '取消分享後，應用程式將從應用程式市集移除，但不會影響已發布的 WebApp 和 API。',
                 confirmShare: '確認共享',
                 loadTagsFailed: '載入標籤失敗',
-                actionFailed: '操作失敗'
+                actionFailed: '操作失敗',
             },
             wechat: {
                 title: '微信公眾號（訂閱號、服務號）',
@@ -1603,7 +1677,7 @@ export default {
                 tokenLabel: '權杖（Token）隨機生成',
                 tokenPlaceholder: '請填寫微信公眾號權杖',
                 saveFailed: '儲存微信公眾號設定失敗，請重試',
-                loadFailed: '載入微信公眾號設定失敗'
+                loadFailed: '載入微信公眾號設定失敗',
             }
         },
         versions: {
@@ -1639,7 +1713,7 @@ export default {
                 retrievalConfig: '搜尋設定',
                 opening: '對話開場白',
                 experience: '互動體驗',
-                reviewConfig: '審核設定'
+                reviewConfig: '審核設定',
             },
             sectionContent: {
                 parameterLabels: {
@@ -1647,7 +1721,7 @@ export default {
                     topP: 'Top P',
                     maxTokens: '最大輸出',
                     frequencyPenalty: '頻率懲罰',
-                    presencePenalty: '存在懲罰'
+                    presencePenalty: '存在懲罰',
                 },
                 unset: '未設定',
                 enabled: '已啟用',
@@ -1659,7 +1733,7 @@ export default {
                 retrievalStrategies: {
                     fullText: '全文搜尋',
                     hybrid: '混合搜尋',
-                    semantic: '相似性搜尋'
+                    semantic: '相似性搜尋',
                 },
                 recallCount: '召回數量',
                 similarityThreshold: '相似度閾值',
@@ -1703,7 +1777,7 @@ export default {
                 sensitiveKeywords: '敏感關鍵字',
                 noSensitiveKeywords: '未設定敏感關鍵字',
                 violationReply: '違規回覆：{value}',
-                unsupportedSection: '目前區塊暫不支援可視化展示'
+                unsupportedSection: '目前區塊暫不支援可視化展示',
             }
         },
         promptCompare: {
@@ -1735,7 +1809,7 @@ export default {
             noError: '無',
             tokenCountDiff: '較預設提示詞 Token 數差異：{value}',
             stopResponse: '停止回應',
-            send: '傳送'
+            send: '傳送',
         },
         list: {
             analysis: '分析',
@@ -1748,7 +1822,7 @@ export default {
             loading: '載入中',
             loadedAll: '資料已載入完成',
             unknownUser: '未知使用者',
-            loadFailed: '載入應用程式清單失敗'
+            loadFailed: '載入應用程式清單失敗',
         },
         createModal: {
             uploadIconSuccess: '圖示上傳成功',
@@ -1772,7 +1846,7 @@ export default {
             nameTooLong: '應用程式名稱最多40個字元',
             namePlaceholder: '請輸入應用程式名稱',
             descriptionLabel: '應用程式描述',
-            descriptionPlaceholder: '請輸入關於該應用程式的描述資訊'
+            descriptionPlaceholder: '請輸入關於該應用程式的描述資訊',
         },
         publishHistory: {
             title: '發布歷史',
@@ -1783,7 +1857,7 @@ export default {
             publishedAt: '發布時間：{time}',
             rollback: '回退',
             loading: '載入中',
-            loadedAll: '資料已載入完成'
+            loadedAll: '資料已載入完成',
         },
         modelConfig: {
             loadFailed: '載入模型參數失敗，請重試',
@@ -1805,14 +1879,14 @@ export default {
                 topP: 'Top P',
                 maxTokens: '最大輸出',
                 frequencyPenalty: '頻率懲罰',
-                presencePenalty: '存在懲罰'
+                presencePenalty: '存在懲罰',
             },
             parameterHelps: {
                 temperature: '控制隨機性，較低的溫度會產生更穩定的輸出；溫度越接近 0，模型越確定，溫度越高則越隨機。',
                 topP: '控制核心候選詞的機率範圍，值越低，輸出越保守；值越高，輸出越開放。',
                 maxTokens: '限制單次輸出的最大輸出 token 數，值越高可生成的內容越長。',
                 frequencyPenalty: '降低高頻重複詞出現的機率，幫助減少重複表達。',
-                presencePenalty: '降低已經出現過的內容再次出現的機率，鼓勵引入新內容。'
+                presencePenalty: '降低已經出現過的內容再次出現的機率，鼓勵引入新內容。',
             }
         },
         promptCompareModel: {
@@ -1825,7 +1899,7 @@ export default {
             parameterPlaceholder: '請選擇參數值',
             parameterInputPlaceholder: '請輸入參數值',
             applyModel: '套用模型',
-            unsetModel: '未設定模型'
+            unsetModel: '未設定模型',
         },
         presetPrompt: {
             title: '人設與回覆邏輯',
@@ -1833,7 +1907,7 @@ export default {
             placeholder: '請在此處輸入 Agent 的人設與回覆邏輯，支援 Markdown 格式\n\n範例：\n# 角色定位\n你是一個專業的 AI 助手...\n\n## 回覆風格\n- 友善且專業\n- 簡潔明瞭\n- 富有同理心\n\n## 核心能力\n1. 理解使用者意圖\n2. 提供準確資訊\n3. 持續學習最佳化',
             replaceFailed: '取代預設 prompt 失敗',
             blurUpdateFailed: '編輯器失焦時更新失敗',
-            readonlyEmpty: '目前沒有人設與回覆邏輯'
+            readonlyEmpty: '目前沒有人設與回覆邏輯',
         },
         abilities: {
             title: '應用程式能力',
@@ -1866,7 +1940,7 @@ export default {
                 noBuiltinPlugins: '沒有可用的內建外掛',
                 noApiPlugins: '沒有可用的 API 外掛',
                 maxReached: '一個 Agent 應用程式最多關聯 5 個擴展外掛',
-                loadFailed: '載入外掛清單失敗'
+                loadFailed: '載入外掛清單失敗',
             },
             mcp: {
                 title: 'MCP',
@@ -1926,7 +2000,7 @@ export default {
                     media: '影音媒體',
                     dataAnalysis: '資料分析',
                     observability: '可觀測性與維運',
-                    other: '其他'
+                    other: '其他',
                 },
                 publicDirectory: '公開目錄',
                 status: {
@@ -1945,7 +2019,7 @@ export default {
                     tooltipEmpty: '遠端 MCP 暫未返回可用工具。',
                     tooltipUnsupported: '目前執行環境不支援該 MCP 傳輸方式。',
                     tooltipFailedRetryLater: '工具清單預熱失敗，後台會自動重試。',
-                    tooltipFailedStopped: '遠端 MCP 暫時不可達，後台不會繼續重試。'
+                    tooltipFailedStopped: '遠端 MCP 暫時不可達，後台不會繼續重試。',
                 }
             },
             skills: {
@@ -1969,7 +2043,7 @@ export default {
                 publishedOnly: '僅展示已發布的 Skills。選擇後會直接納入目前應用程式的 Skills 繫結。',
                 added: '已新增',
                 addToApp: '新增到應用程式',
-                noAvailable: '目前沒有可繫結的 Skills'
+                noAvailable: '目前沒有可繫結的 Skills',
             },
             agents: {
                 title: 'Agent 子應用程式',
@@ -1988,7 +2062,7 @@ export default {
                 addDescription: '從我的已發布應用程式或應用程式市集中選擇要繫結的子 Agent',
                 added: '已新增',
                 addToApp: '新增到應用程式',
-                noAvailable: '目前沒有可繫結的 Agent 應用程式'
+                noAvailable: '目前沒有可繫結的 Agent 應用程式',
             },
             workflows: {
                 title: '工作流',
@@ -1998,7 +2072,7 @@ export default {
                 noAvailable: '沒有可用的工作流',
                 loadFailed: '載入工作流清單失敗',
                 selectedCount: '{count} 個工作流被選中',
-                add: '新增'
+                add: '新增',
             },
             datasets: {
                 title: '知識庫',
@@ -2013,16 +2087,16 @@ export default {
                 retrievalStrategies: {
                     hybrid: '混合策略',
                     fullText: '全文搜尋',
-                    semantic: '相似性搜尋'
+                    semantic: '相似性搜尋',
                 },
                 maxRecall: '最大召回數量',
-                minScore: '最小匹配度'
+                minScore: '最小匹配度',
             },
             longTermMemory: {
                 title: '長期記憶',
                 on: '開啟',
                 off: '關閉',
-                description: '總結聊天對話內容，並據此更有效地回應使用者。'
+                description: '總結聊天對話內容，並據此更有效地回應使用者。',
             },
             opening: {
                 title: '對話開場白',
@@ -2031,19 +2105,19 @@ export default {
                 statementPlaceholder: '在此處填寫 AI 應用程式的開場白',
                 presetQuestionsLabel: '開場白預設問題',
                 presetQuestionsTooltip: '開場白預設問題是與 Agent 對話時，初始化提供的建議問題，最多不超過 3 個',
-                questionPlaceholder: '輸入開場白引導問題'
+                questionPlaceholder: '輸入開場白引導問題',
             },
             suggestedAfterAnswer: {
                 title: '使用者問題建議',
                 on: '開啟',
                 off: '關閉',
-                description: '在應用程式回覆後，自動根據對話內容提供 3 個使用者提問建議。'
+                description: '在應用程式回覆後，自動根據對話內容提供 3 個使用者提問建議。',
             },
             speechToText: {
                 title: '語音輸入',
                 on: '開啟',
                 off: '關閉',
-                description: '啟用後，您可以使用語音輸入。'
+                description: '啟用後，您可以使用語音輸入。',
             },
             textToSpeech: {
                 title: '語音輸出',
@@ -2054,7 +2128,7 @@ export default {
                 voiceSettings: '音色設定',
                 voiceHelp: '不同的音色適用於不同的場景，請結合業務進行選擇。',
                 autoPlay: '自動播放',
-                autoPlayHelp: 'Agent 回覆結束後，自動播放音訊內容'
+                autoPlayHelp: 'Agent 回覆結束後，自動播放音訊內容',
             },
             review: {
                 title: '內容審查',
@@ -2069,7 +2143,7 @@ export default {
                 inputReview: '輸入審查內容',
                 outputReview: '輸出審查內容',
                 presetResponse: '預設回覆',
-                presetResponsePlaceholder: '這裡是預設回覆內容'
+                presetResponsePlaceholder: '這裡是預設回覆內容',
             },
             readonly: {
                 unnamedTool: '未命名工具',
@@ -2095,7 +2169,7 @@ export default {
                 suggestedAfterAnswer: '回答後生成建議問題',
                 speechToText: '語音輸入',
                 textToSpeech: '語音輸出',
-                reviewConfig: '內容審核'
+                reviewConfig: '內容審核',
             }
         }
     },
@@ -2113,7 +2187,7 @@ export default {
             addToSpace: '新增到個人空間',
             empty: '目前沒有應用程式',
             loading: '載入中',
-            loadedAll: '資料已載入完成'
+            loadedAll: '資料已載入完成',
         },
         preview: {
             loadFailed: '載入應用程式失敗',
@@ -2124,7 +2198,7 @@ export default {
             addToMySpace: '新增到我的個人空間',
             appConfig: '應用程式設定',
             previewAndDebug: '預覽與除錯',
-            longTermMemory: '長期記憶'
+            longTermMemory: '長期記憶',
         },
         debug: {
             emptyQuery: '使用者提問不能為空',
@@ -2133,7 +2207,7 @@ export default {
             uploadDisabled: '目前公共應用程式預覽鏈路暫不支援圖片輸入',
             clearSession: '清空除錯會話',
             placeholder: '傳送除錯訊息',
-            emptyCompare: '傳送一則訊息開始對話'
+            emptyCompare: '傳送一則訊息開始對話',
         }
     },
     workspace: {

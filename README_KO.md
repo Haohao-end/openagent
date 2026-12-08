@@ -74,7 +74,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 전체 해상도의 아키텍처 이미지를 보려면 다이어그램을 클릭하세요.
 
-[문서 인덱스](docs/README.md), [편집 가능한 아키텍처 다이어그램](docs/architecture.drawio), [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
+[문서 인덱스](docs/README.md)와 [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
 
 상세한 소스 수준 가이드: [아키텍처 문서](docs/architecture.md).
 
@@ -108,6 +108,16 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 </p>
 
 - Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 공식 웹사이트: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)는 OpenAgent용 클라우드 VM 샌드박스를 제공합니다. 사용하려면 `SANDBOX_PROVIDER=boxd`로 설정하세요. [연동 가이드](https://docs.boxd.sh/use-cases/oss-integrations/openagent)와 [샌드박스 문서](docs/sandbox.md)를 참고하세요.
 
 <p align="right">(<a href="#readme-top">맨 위로 이동</a>)</p>
 
@@ -244,7 +254,6 @@ npm run test:unit -- --run
 
 호출 가능한 실행 추적은 라이브 런과 함께 도착하며 메시지 기록에서 복원되지 않습니다. 이벤트 수명주기와 지속 동작에 대해 [추적 가이드](docs/trace.md)를 참조하세요.
 
-샌드박스는 기본적으로 Baidu CFC에서 실행됩니다. `SANDBOX_PROVIDER=boxd`로 설정하면 [boxd](https://boxd.sh) VM에서 실행됩니다. [샌드박스 가이드](docs/sandbox.md)를 참조하세요.
 
 ### 3. 시각적 워크플로우 편집기
 
