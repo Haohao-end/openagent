@@ -87,7 +87,9 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 - Infrastruktur und Bereitstellung: Docker Compose, Nginx, OpenAPI, SSE
 - Modell-Integrationen: OpenAI, Atlas Cloud, DeepSeek, Grok, Google, Moonshot, Tongyi, Wenxin, Ollama, Zhipu
 
-Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=boxd`, um sie stattdessen auf [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)-VMs laufen zu lassen. Siehe den [Sandbox-Leitfaden](docs/sandbox.md).
+### Gesponsert von
+
+#### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
@@ -95,7 +97,7 @@ Die Sandbox läuft standardmäßig auf Baidu CFC. Setzen Sie `SANDBOX_PROVIDER=b
   </a>
 </p>
 
-### Gesponsert von
+- Boxd stellt Cloud-VM-Sandboxes für OpenAgent bereit. Mit `SANDBOX_PROVIDER=boxd` können Sie diese verwenden. Siehe [Integrationsanleitung](https://docs.boxd.sh/use-cases/oss-integrations/openagent) und [Sandbox-Dokumentation](docs/sandbox.md).
 
 #### Atlas Cloud
 
