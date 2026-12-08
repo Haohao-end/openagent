@@ -244,7 +244,7 @@ npm run test:unit -- --run
 
 호출 가능한 실행 추적은 라이브 런과 함께 도착하며 메시지 기록에서 복원되지 않습니다. 이벤트 수명주기와 지속 동작에 대해 [추적 가이드](docs/trace.md)를 참조하세요.
 
-샌드박스는 기본적으로 Baidu CFC에서 실행됩니다. `SANDBOX_PROVIDER=boxd`로 설정하면 [boxd](https://boxd.sh) VM에서 실행됩니다. [샌드박스 가이드](docs/sandbox.md)를 참조하세요.
+샌드박스는 기본적으로 Baidu CFC에서 실행됩니다. `SANDBOX_PROVIDER=boxd`로 설정하면 [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) VM에서 실행됩니다. [샌드박스 가이드](docs/sandbox.md)를 참조하세요.
 
 ### 3. 시각적 워크플로우 편집기
 
