@@ -20,7 +20,7 @@ describe('Python Validator', () => {
 
       const result = validatePythonSyntax(code)
       expect(result.isValid).toBe(false)
-      expect(result.errors.some(e => e.message.includes('main(params)'))).toBe(true)
+      expect(result.errors.some(e => e.message.includes('main(params) 函数定义'))).toBe(true)
     })
 
     it('should detect incorrect main function signature', () => {
@@ -29,7 +29,7 @@ describe('Python Validator', () => {
 
       const result = validatePythonSyntax(code)
       expect(result.isValid).toBe(false)
-      expect(result.errors.some(e => e.message.includes('main 函数必须接受 params 参数'))).toBe(true)
+      expect(result.errors.some(e => e.message.includes('main 函数必须接受 params 参数: def main(params):'))).toBe(true)
     })
 
     it('should detect indentation errors', () => {
@@ -38,7 +38,7 @@ return {}`
 
       const result = validatePythonSyntax(code)
       expect(result.isValid).toBe(false)
-      expect(result.errors.some(e => e.message.includes('IndentationError'))).toBe(true)
+      expect(result.errors.some(e => e.message.includes('IndentationError: 预期缩进块'))).toBe(true)
     })
 
     it('should detect unmatched brackets', () => {
@@ -48,7 +48,7 @@ return {}`
 
       const result = validatePythonSyntax(code)
       expect(result.isValid).toBe(false)
-      expect(result.errors.some(e => e.message.includes('未闭合'))).toBe(true)
+      expect(result.errors.some(e => e.message.includes('SyntaxError: 未闭合的'))).toBe(true)
     })
 
     it('should warn about missing return statement', () => {
@@ -57,7 +57,7 @@ return {}`
     y = 2`
 
       const result = validatePythonSyntax(code)
-      expect(result.warnings.some(w => w.message.includes('返回'))).toBe(true)
+      expect(result.warnings.some(w => w.message.includes('main 函数应该返回一个字典对象'))).toBe(true)
     })
 
     it('should warn about incorrect indentation spacing', () => {
@@ -65,7 +65,7 @@ return {}`
   return {}`
 
       const result = validatePythonSyntax(code)
-      expect(result.warnings.some(w => w.message.includes('PEP 8'))).toBe(true)
+      expect(result.warnings.some(w => w.message.includes('PEP 8: 缩进应该是 4 个空格'))).toBe(true)
     })
   })
 
@@ -76,7 +76,7 @@ return {}`
     return {'result': x}`
 
       const suggestions = checkCodeQuality(code)
-      expect(suggestions.some(s => s.message.includes('params.get'))).toBe(true)
+      expect(suggestions.some(s => s.message.includes("params.get('key', default)"))).toBe(true)
     })
 
     it('should suggest type conversion', () => {
@@ -85,7 +85,7 @@ return {}`
     return {'result': x}`
 
       const suggestions = checkCodeQuality(code)
-      expect(suggestions.some(s => s.message.includes('类型转换'))).toBe(true)
+      expect(suggestions.some(s => s.message.includes('建议对输入参数进行类型转换（如 int(), float() 等）'))).toBe(true)
     })
 
     it('should suggest exception handling', () => {
@@ -94,7 +94,7 @@ return {}`
     return {'result': x}`
 
       const suggestions = checkCodeQuality(code)
-      expect(suggestions.some(s => s.message.includes('异常处理'))).toBe(true)
+      expect(suggestions.some(s => s.message.includes('建议添加异常处理（try-except）以处理类型转换错误'))).toBe(true)
     })
   })
 })

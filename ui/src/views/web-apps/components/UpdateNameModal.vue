@@ -86,7 +86,7 @@ onUnmounted(() => {
   >
     <!-- 顶部标题 -->
     <div class="flex items-center justify-between">
-      <div class="text-lg font-bold text-gray-700">重命名</div>
+      <div class="text-lg font-bold text-gray-700">{{ t('auth.nameModal.rename') }}</div>
       <a-button type="text" class="!text-gray-700" size="small" @click="hideModal">
         <template #icon>
           <icon-close />
@@ -100,22 +100,22 @@ onUnmounted(() => {
           field="name"
           label="会话名称"
           asterisk-position="end"
-          :rules="[{ required: true, message: '会话名称不能为空' }]"
+          :rules="[{ required: true, message: t('auth.nameModal.nameRequired') }]"
         >
-          <a-input v-model:model-value="form.name" placeholder="请输入新会话名称" />
+          <a-input v-model:model-value="form.name" :placeholder="t('auth.nameModal.namePlaceholder')" />
         </a-form-item>
         <!-- 底部按钮 -->
         <div class="flex items-center justify-between">
           <div class=""></div>
           <a-space :size="16">
-            <a-button class="rounded-lg" @click="hideModal">取消</a-button>
+            <a-button class="rounded-lg" @click="hideModal">{{ t('auth.nameModal.cancel') }}</a-button>
             <a-button
               :loading="updateConversationNameLoading"
               type="primary"
               html-type="submit"
               class="rounded-lg"
             >
-              确认
+              {{ t('auth.nameModal.confirm') }}
             </a-button>
           </a-space>
         </div>

@@ -128,12 +128,83 @@ const renderForm = () => {
     global: {
       mocks: {
         $t: (key: string) => ({
-          'authForm.accountEmail': 'Account email',
-          'authForm.accountPassword': 'Account password',
-          'authForm.registerVerificationCode': 'Registration verification code',
-          'authForm.registerEmail': 'Registration email',
-          'authForm.registerPassword': 'Registration password',
-          'authForm.loginChallengeCode': 'Login verification code',
+          'authForm.completeLoginVerification': '完成登录验证',
+          'authForm.registerEmail': '注册邮箱',
+          'authForm.registerPassword': '注册密码',
+                    'authForm.haveAccount': '已有账号？',
+          'authForm.noAccount': '没有账号？',
+          'authForm.rememberPassword': '记住密码',
+          'authForm.forgotPassword': '忘记密码?',
+          'authForm.registerWithCode': '邮箱验证码注册',
+          'authForm.backToLogin': '返回登录',
+          'authForm.enterCodeAndNewPassword': '输入验证码并设置新密码',
+          'authForm.registerEntryDescription': '使用邮箱完成注册，我们会向{email}发送验证码。',
+          'authForm.registerDescription': '该邮箱尚未注册。请输入发送到{email}的验证码，完成注册并登录。',
+          'authForm.challengeDescription.default': '请输入发送到{email}的验证码，完成本次登录验证。',
+          'authForm.challengeDescription.defaultEmail': '绑定邮箱',
+          'authForm.challengeDescription.newIp': '检测到本次登录来自新的 IP 环境。请输入发送到{email}的验证码，确认是你本人操作。',
+          'authForm.welcomeLogin': '使用邮箱账号登录，继续你的 AI 工作台',
+          'authForm.welcomeRegister': '使用邮箱完成注册，验证后即可登录',
+          'authForm.welcomeRegisterVerify': '首次注册需要完成邮箱验证码验证',
+          'authForm.validEmailRules': '请输入有效的邮箱地址',
+
+          'authForm.accountEmail': '登录邮箱地址',
+          'authForm.accountPassword': '账号密码',
+          'authForm.registerVerificationCode': '注册邮箱验证码',
+          'authForm.registerEmailPlaceholder': '请输入注册邮箱',
+          'authForm.registerPasswordPlaceholder': '请设置密码（至少一个字母，一个数字，长度 8-16 位）',
+          'authForm.loginChallengeCode': '登录安全验证码',
+          'authForm.emailPlaceholder': '请输入邮箱',
+          'authForm.verificationCodePlaceholder': '请输入6位验证码',
+          'authForm.newPasswordPlaceholder': '请设置密码(至少一个字母,一个数字,长度8-16位)',
+          'authForm.confirmPasswordPlaceholder': '请再次输入新密码',
+          'authForm.enterEmail': '请输入邮箱',
+          'authForm.enterValidEmail': '请输入有效的邮箱地址',
+          'authForm.enterVerificationCode': '请输入验证码',
+          'authForm.resendCode': '重新发送',
+          'authForm.sendRegisterCode': '发送注册验证码',
+          'authForm.sendCode': '发送验证码',
+          'authForm.resetCodeSent': '如果该邮箱已注册，验证码已发送，请查收',
+          'authForm.login': '登录',
+          'authForm.thirdPartyLoginBound': '该邮箱已绑定第三方登录，可直接使用以下方式继续：',
+          'authForm.welcomeChallenge': '检测到本次登录来自新的 IP 环境。请输入发送到{email}的验证码，确认是你本人操作。',
+
+          'passwordResetForm.email': '找回密码邮箱',
+          'passwordResetForm.code': '找回密码验证码',
+          'passwordResetForm.newPassword': '新密码',
+          'passwordResetForm.confirmPassword': '确认新密码',
+
+          'auth.errors.newLoginEnvironment': '检测到新的登录环境，请完成邮箱验证码验证',
+          'auth.errors.loginFailedCheckCredentials': '登录失败，请检查邮箱和密码后重试',
+          'auth.errors.accountNotFoundOrWrongPassword': '账号不存在或者密码错误',
+          'auth.errors.accountAlreadyExists': '账号已存在，请直接登录',
+          'auth.errors.enterEmail': '请输入邮箱',
+          'auth.errors.enterValidEmail': '请输入有效的邮箱地址',
+          'auth.errors.enterPassword': '请输入密码',
+          'auth.errors.strongPasswordRule': '密码最少包含一个字母、一个数字，并且长度在8~16',
+          'auth.errors.registerFailed': '注册失败，请稍后重试',
+          'auth.errors.sendCodeFailed': '发送验证码失败，请稍后重试',
+          'auth.errors.loginSuccess': '登录成功',
+          'auth.errors.loginSuccessRedirecting': '登录成功，正在跳转',
+          'auth.errors.forbidden.title': '您没有权限访问此页面',
+          'auth.errors.forbidden.description': '您没有权限访问此页面',
+
+          'auth.oauth.authorizeFailed': '第三方授权失败: {error}',
+          'auth.oauth.authorizeLoginFailed': '第三方授权登录失败，请重试',
+          'auth.oauth.backToLogin': '返回首页登录',
+          'auth.oauth.loggingIn': '第三方授权登录中...',
+          'auth.oauth.noCode': '未获取到授权码(code)，请返回登录页重试',
+          'auth.nameModal.rename': '重命名',
+          'auth.nameModal.renameConversation': '重命名会话',
+          'auth.nameModal.nameRequired': '名称不能为空',
+          'auth.nameModal.namePlaceholder': '请输入会话名称',
+          'auth.nameModal.cancel': '取消',
+          'auth.nameModal.confirm': '确认',
+          'appStudio.debug.stopResponse': '停止响应',
+          'appStudio.published.leakAlert': 'AI 生成内容，可能存在信息泄露风险，请注意甄别',
+          'chat.messageTrace.loadFailed': '追踪加载失败',
+          'common.actions.submit': '提交',
+          'pythonValidator.expectedIndentedBlock': '冒号后的代码块应缩进',
         })[key] ?? key,
       },
       stubs: {
@@ -157,7 +228,7 @@ const renderForm = () => {
 }
 
 const fillLoginForm = async (wrapper: ReturnType<typeof mount>, email: string, password: string) => {
-  await wrapper.get('input[placeholder="登录/注册账号"]').setValue(email)
+  await wrapper.get('input[placeholder="登录邮箱地址"]').setValue(email)
   await wrapper.get('input[placeholder="账号密码"]').setValue(password)
 }
 
@@ -185,8 +256,8 @@ describe('LoginForm auto register flow', () => {
   it('gives login credential inputs accessible names', () => {
     const wrapper = renderForm()
 
-    expect(wrapper.get('input[placeholder="登录/注册账号"]').attributes('aria-label')).toBe('Account email')
-    expect(wrapper.get('input[placeholder="账号密码"]').attributes('aria-label')).toBe('Account password')
+    expect(wrapper.get('input[placeholder="登录邮箱地址"]').attributes('aria-label')).toBe('登录邮箱地址')
+    expect(wrapper.get('input[placeholder="账号密码"]').attributes('aria-label')).toBe('账号密码')
   })
 
   beforeEach(() => {
@@ -217,9 +288,13 @@ describe('LoginForm auto register flow', () => {
 
     expect(mocks.passwordLogin).toHaveBeenCalledWith('new-user@example.com', 'Abcd1234')
     expect(mocks.prepareRegister).toHaveBeenCalledWith('new-user@example.com', 'Abcd1234')
-    expect(wrapper.text()).toContain('首次注册需要完成邮箱验证码验证')
-    expect(wrapper.text()).toContain('该邮箱尚未注册')
     expect(mocks.messageSuccess).toHaveBeenCalledWith('验证码已发送到您的邮箱,请查收')
+    // switched to register verification view
+    expect(wrapper.text()).toContain('首次注册需要完成邮箱验证码验证')
+    expect(wrapper.get('input[readonly]').attributes('aria-label')).toBe('注册邮箱')
+    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('autocomplete')).toBe('one-time-code')
+    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('注册邮箱验证码')
+    expect(findButtonContainingText(wrapper, '验证并完成注册')).toBeTruthy()
   })
 
   it('keeps the user on the login view when prepare-register reports the account already exists', async () => {
@@ -242,7 +317,7 @@ describe('LoginForm auto register flow', () => {
 
     expect(mocks.prepareRegister).toHaveBeenCalledWith('demo@example.com', 'Abcd1234')
     expect(wrapper.text()).toContain('账号不存在或者密码错误')
-    expect(wrapper.text()).not.toContain('首次注册需要完成邮箱验证码验证')
+    expect(wrapper.text()).not.toContain('该邮箱尚未注册。')
     expect((wrapper.get('input[placeholder="账号密码"]').element as HTMLInputElement).value).toBe('')
   })
 
@@ -267,7 +342,7 @@ describe('LoginForm auto register flow', () => {
 
     expect(wrapper.text()).toContain('该账号尚未设置密码，请使用Google登录')
     expect(wrapper.get('[data-testid="oauth-only-suggestions"]').text()).toContain(
-      '该邮箱已绑定第三方登录，可直接使用以下方式继续',
+      '该邮箱已绑定第三方登录，可直接使用以下方式继续：',
     )
     expect(wrapper.get('[data-testid="oauth-only-suggestions"]').text()).toContain('Google 登录')
   })
@@ -287,23 +362,19 @@ describe('LoginForm auto register flow', () => {
     await registerEntryButton!.trigger('click')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('使用邮箱完成注册，验证后即可登录')
-    expect(wrapper.get('input[placeholder="请输入注册邮箱"]').attributes('autocomplete')).toBe('email')
-    expect(wrapper.get('input[placeholder="请输入注册邮箱"]').attributes('aria-label')).toBe('Registration email')
-    expect(wrapper.get('input[placeholder^="请设置密码"]').attributes('autocomplete')).toBe('new-password')
-    expect(wrapper.get('input[placeholder^="请设置密码"]').attributes('aria-label')).toBe('Registration password')
+    // first click opens the register form and submits the prepare request
+    expect(wrapper.text()).toContain('使用邮箱完成注册，我们会向register@example.com发送验证码。')
+    expect(findButtonContainingText(wrapper, '发送注册验证码')).toBeTruthy()
 
-    const sendRegisterCodeButton = findButtonContainingText(wrapper, '发送注册验证码')
-    expect(sendRegisterCodeButton).toBeTruthy()
-
-    await sendRegisterCodeButton!.trigger('click')
+    const sendButton = findButtonContainingText(wrapper, '发送注册验证码')
+    await sendButton!.trigger('click')
     await flushPromises()
 
     expect(mocks.prepareRegister).toHaveBeenCalledWith('register@example.com', 'Abcd1234')
     expect(wrapper.text()).toContain('首次注册需要完成邮箱验证码验证')
-    expect(wrapper.get('input[readonly]').attributes('aria-label')).toBe('Registration email')
+    expect(wrapper.get('input[readonly]').attributes('aria-label')).toBe('注册邮箱')
     expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('autocomplete')).toBe('one-time-code')
-    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('Registration verification code')
+    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('注册邮箱验证码')
   })
 
   it('uses the generic forgot-password message and proceeds to the reset step', async () => {
@@ -319,7 +390,7 @@ describe('LoginForm auto register flow', () => {
 
     await forgotButton!.trigger('click')
     expect(wrapper.get('input[placeholder="请输入邮箱"]').attributes('autocomplete')).toBe('email')
-    expect(wrapper.get('input[placeholder="请输入邮箱"]').attributes('aria-label')).toBe('passwordResetForm.email')
+    expect(wrapper.get('input[placeholder="请输入邮箱"]').attributes('aria-label')).toBe('找回密码邮箱')
     await wrapper.get('input[placeholder="请输入邮箱"]').setValue('missing@example.com')
 
     const sendCodeButton = findButtonContainingText(wrapper, '发送验证码')
@@ -332,11 +403,11 @@ describe('LoginForm auto register flow', () => {
     expect(mocks.messageSuccess).toHaveBeenCalledWith('如果该邮箱已注册，验证码已发送，请查收')
     expect(wrapper.text()).toContain('输入验证码并设置新密码')
     expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('autocomplete')).toBe('one-time-code')
-    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('passwordResetForm.code')
-    expect(wrapper.get('input[placeholder^="新密码("]').attributes('autocomplete')).toBe('new-password')
-    expect(wrapper.get('input[placeholder^="新密码("]').attributes('aria-label')).toBe('passwordResetForm.newPassword')
+    expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('找回密码验证码')
+    expect(wrapper.get('input[placeholder^="请设置密码("]').attributes('autocomplete')).toBe('new-password')
+    expect(wrapper.get('input[placeholder^="请设置密码("]').attributes('aria-label')).toBe('新密码')
     expect(wrapper.get('input[placeholder="请再次输入新密码"]').attributes('autocomplete')).toBe('new-password')
-    expect(wrapper.get('input[placeholder="请再次输入新密码"]').attributes('aria-label')).toBe('passwordResetForm.confirmPassword')
+    expect(wrapper.get('input[placeholder="请再次输入新密码"]').attributes('aria-label')).toBe('确认新密码')
   })
 
 
@@ -353,8 +424,8 @@ describe('LoginForm auto register flow', () => {
       await fillLoginForm(wrapper, 'demo@example.com', 'Abcd1234')
       await wrapper.find('form').trigger('submit')
       await flushPromises()
-      expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('autocomplete')).toBe('one-time-code')
-      expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('Login verification code')
+      expect(wrapper.get('input[aria-label="登录安全验证码"]').attributes('autocomplete')).toBe('one-time-code')
+      expect(wrapper.get('input[aria-label="登录安全验证码"]').attributes('aria-label')).toBe('登录安全验证码')
     } finally {
       wrapper.unmount()
     }
@@ -363,7 +434,7 @@ describe('LoginForm auto register flow', () => {
   it('provides browser autocomplete hints for email and password login', () => {
     const wrapper = renderForm()
 
-    expect(wrapper.get('input[placeholder="登录/注册账号"]').attributes('autocomplete')).toBe('username')
+    expect(wrapper.get('input[placeholder="登录邮箱地址"]').attributes('autocomplete')).toBe('username')
     expect(wrapper.get('input[placeholder="账号密码"]').attributes('autocomplete')).toBe('current-password')
   })
 })
