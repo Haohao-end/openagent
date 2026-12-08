@@ -244,7 +244,7 @@ Capacidades principais:
 
 Os rastros de execução callable chegam com execuções em tempo real e não são restaurados a partir do histórico de mensagens. Veja o [Guia de Trace](docs/trace.md) para o ciclo de vida dos eventos e comportamento de persistência.
 
-A sandbox é executada no Baidu CFC por padrão. Defina `SANDBOX_PROVIDER=boxd` para executá-la em VMs do [boxd](https://boxd.sh) em vez do Baidu CFC. Veja o [Guia da Sandbox](docs/sandbox.md).
+A sandbox é executada no Baidu CFC por padrão. Defina `SANDBOX_PROVIDER=boxd` para executá-la em VMs do [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) em vez do Baidu CFC. Veja o [Guia da Sandbox](docs/sandbox.md).
 
 ### 3. Editor Visual de Fluxos de Trabalho
 
