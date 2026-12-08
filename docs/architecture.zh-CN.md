@@ -6,21 +6,9 @@
 
 [可编辑 draw.io 文件](architecture.drawio)包含六个页面：系统概览、API 架构、前端架构、Agent 执行、工作流执行、数据库与基础设施。前五页展示源码组件；基础设施页依据仓库中的 Docker Compose 配置，不代表所有部署都采用该拓扑。可使用 [diagrams.net](https://app.diagrams.net/) 打开编辑。
 
-```mermaid
-flowchart LR
-    Browser["浏览器 / Vue 3 前端"] --> HTTP["Flask HTTP API"]
-    Clients["外部 OpenAPI 客户端"] --> HTTP
-    HTTP --> Services["Handler 与 Service"]
-    Services --> Runtime["Agent / LangGraph 工作流"]
-    Services --> Postgres[("PostgreSQL")]
-    Services --> Redis[("Redis")]
-    Services --> Weaviate[("Weaviate")]
-    Services --> Tasks["Celery 异步任务"]
-    Tasks --> Postgres
-    Tasks --> Weaviate
-    Runtime --> Models["大语言模型提供商"]
-    Runtime --> Tools["工具 / MCP / 检索"]
-```
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
+</a>
 
 图中按职责分组；**不表示每次请求必然访问全部依赖**，也不表示每个工具都会调用外部服务。
 
