@@ -68,11 +68,11 @@ Choose from Simplified Chinese, English, Traditional Chinese, Brazilian Portugue
 
 ## Architecture
 
-<a href="docs/architecture-overview.svg">
-  <img src="docs/architecture-overview.svg" alt="OpenAgent source architecture overview" width="100%" />
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
 </a>
 
-Click to zoom the scalable SVG. It summarizes source components; the editable draw.io file contains six detailed diagrams.
+Click the diagram to view the full-resolution architecture image.
 
 See the [Documentation index](docs/README.md), the [editable architecture diagrams](docs/architecture.drawio), and the [Chinese documentation index](docs/README.zh-CN.md).
 

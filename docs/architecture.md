@@ -4,8 +4,6 @@ This guide maps the **current repository structure**, not an assertion about a s
 
 ## Component overview
 
-A concise, [zoomable SVG overview](architecture-overview.svg) shows the main source components with shared technical labels; the diagram below and the six-page [editable draw.io file](architecture.drawio) provide additional detail. The overview is a conceptual source map, not a deployment topology.
-
 The [editable draw.io file](architecture.drawio) contains six pages: the system overview, API architecture, frontend architecture, Agent execution, workflow execution, and database/infrastructure. The first five map source components; the infrastructure page reflects this repository's Docker Compose configuration and is not a claim that every deployment uses that topology. Open it in [diagrams.net](https://app.diagrams.net/).
 
 ```mermaid

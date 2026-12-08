@@ -68,11 +68,11 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 ## アーキテクチャ
 
-<a href="docs/architecture-overview.svg">
-  <img src="docs/architecture-overview.svg" alt="OpenAgent のソースコード構成図" width="100%" />
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="チャットボットの基本アーキテクチャ" width="100%" />
 </a>
 
-クリックすると SVG を拡大表示できます。ソースコードの主要構成を示し、詳細は編集可能な draw.io の 6 ページにまとめています。
+図をクリックすると、アーキテクチャのフル解像度の画像が表示されます。
 
 [ドキュメントインデックス](docs/README.md)、[編集可能なアーキテクチャ図](docs/architecture.drawio)、[中国語版ドキュメントインデックス](docs/README.zh-CN.md) を参照してください。
 
