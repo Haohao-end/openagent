@@ -74,7 +74,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 図をクリックすると、アーキテクチャのフル解像度の画像が表示されます。
 
-[ドキュメントインデックス](docs/README.md)、[編集可能なアーキテクチャ図](docs/architecture.drawio)、[中国語版ドキュメントインデックス](docs/README.zh-CN.md) を参照してください。
+[ドキュメントインデックス](docs/README.md)と[中国語版ドキュメントインデックス](docs/README.zh-CN.md)を参照してください。
 
 詳細なソースコードレベルのガイド：[アーキテクチャドキュメント](docs/architecture.md)。
 
@@ -109,7 +109,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 - Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。公式ウェブサイト：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-#### Boxd
+#### [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
