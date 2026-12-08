@@ -244,7 +244,7 @@ npm run test:unit -- --run
 
 Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](docs/trace.md)。
 
-沙箱預設運行於百度雲 CFC。若想改用 [boxd](https://boxd.sh) 虛擬機器，請設定 `SANDBOX_PROVIDER=boxd`。詳情請參閱 [沙箱指南](docs/sandbox.md)。
+沙箱預設運行於百度雲 CFC。若想改用 [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 虛擬機器，請設定 `SANDBOX_PROVIDER=boxd`。詳情請參閱 [沙箱指南](docs/sandbox.md)。
 
 ### 3. 視覺化工作流編輯器
 
