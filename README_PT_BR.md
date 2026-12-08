@@ -68,11 +68,11 @@ Em Configurações → Idioma, escolha entre chinês simplificado, inglês, chin
 
 ## Arquitetura
 
-<a href="docs/architecture-overview.svg">
-  <img src="docs/architecture-overview.svg" alt="Visão geral da arquitetura do OpenAgent" width="100%" />
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Arquitetura básica do chatbot" width="100%" />
 </a>
 
-Clique para ampliar o SVG vetorial. Ele resume os módulos do código-fonte; o arquivo draw.io editável contém seis diagramas detalhados.
+Clique no diagrama para visualizar a imagem de arquitetura em resolução completa.
 
 Veja o [Índice de documentação](docs/README.md), os [diagramas de arquitetura editáveis](docs/architecture.drawio) e o [Índice de documentação em chinês](docs/README.zh-CN.md).
 

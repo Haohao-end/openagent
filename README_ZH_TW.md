@@ -68,11 +68,11 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
 ## 架構圖
 
-<a href="docs/architecture-overview.svg">
-  <img src="docs/architecture-overview.svg" alt="OpenAgent 原始碼架構總覽" width="100%" />
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
 </a>
 
-點擊可放大檢視清晰的 SVG 總覽；圖中呈現原始碼模組，六頁可編輯 draw.io 保留詳細架構。
+點擊圖片可查看原始大圖。
 
 更多原始碼級文件請查看[文件索引](docs/README.zh-CN.md)、[可編輯架構圖](docs/architecture.drawio)，也可閱讀 [English documentation index](docs/README.md)。
 
