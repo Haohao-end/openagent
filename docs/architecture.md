@@ -6,21 +6,9 @@ This guide maps the **current repository structure**, not an assertion about a s
 
 The [editable draw.io file](architecture.drawio) contains six pages: the system overview, API architecture, frontend architecture, Agent execution, workflow execution, and database/infrastructure. The first five map source components; the infrastructure page reflects this repository's Docker Compose configuration and is not a claim that every deployment uses that topology. Open it in [diagrams.net](https://app.diagrams.net/).
 
-```mermaid
-flowchart LR
-    Browser["Browser / Vue 3 UI"] --> HTTP["Flask HTTP API"]
-    Clients["External OpenAPI clients"] --> HTTP
-    HTTP --> Services["Handlers and services"]
-    Services --> Runtime["Agents / LangGraph workflows"]
-    Services --> Postgres[("PostgreSQL")]
-    Services --> Redis[("Redis")]
-    Services --> Weaviate[("Weaviate")]
-    Services --> Tasks["Celery tasks"]
-    Tasks --> Postgres
-    Tasks --> Weaviate
-    Runtime --> Models["LLM providers"]
-    Runtime --> Tools["Tools / MCP / retrieval"]
-```
+<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
+  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basic chatbot architecture" width="100%" />
+</a>
 
 The diagram groups modules by responsibility. It does **not** imply that every request uses every dependency or that every tool must call an external service.
 
