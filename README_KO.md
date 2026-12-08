@@ -74,7 +74,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 전체 해상도의 아키텍처 이미지를 보려면 다이어그램을 클릭하세요.
 
-[문서 인덱스](docs/README.md), [편집 가능한 아키텍처 다이어그램](docs/architecture.drawio), [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
+[문서 인덱스](docs/README.md)와 [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
 
 상세한 소스 수준 가이드: [아키텍처 문서](docs/architecture.md).
 
@@ -109,7 +109,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 - Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 공식 웹사이트: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-#### Boxd
+#### [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
