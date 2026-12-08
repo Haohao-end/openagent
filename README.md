@@ -74,7 +74,7 @@ Choose from Simplified Chinese, English, Traditional Chinese, Brazilian Portugue
 
 Click the diagram to view the full-resolution architecture image.
 
-See the [Documentation index](docs/README.md), the [editable architecture diagrams](docs/architecture.drawio), and the [Chinese documentation index](docs/README.zh-CN.md).
+See the [Documentation index](docs/README.md) and the [Chinese documentation index](docs/README.zh-CN.md).
 
 Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 
@@ -109,7 +109,7 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 
 - Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. Official website: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-#### Boxd
+#### [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
