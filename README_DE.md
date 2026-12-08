@@ -74,7 +74,7 @@ Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, tradi
 
 Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung anzusehen.
 
-Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
+Sehen Sie sich den [Dokumentationsindex](docs/README.md) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
 Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
 
@@ -109,7 +109,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 
 - Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Offizielle Webseite: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-#### Boxd
+#### [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
