@@ -271,7 +271,7 @@ export default {
             noTools: 'Nenhuma ferramenta',
             recentEdited: 'Editado recentemente',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded',
+            loadedAll: 'Todos os dados foram carregados',
             empty: 'Nenhum plugin disponível',
             detailTitle: 'Detalhes do plugin',
             providerSummary: '{name} · {count} ferramentas',
@@ -353,13 +353,13 @@ export default {
         },
         workflows: {
             list: {
-                editWorkflow: 'Editar Workflow',
+                editWorkflow: 'Editar fluxo de trabalho',
                 deleteWorkflow: 'Excluir',
                 unknownUser: 'Usuário desconhecido',
                 recentEdited: 'Editado recentemente',
                 noAvailable: 'Nenhum fluxo de trabalho disponível',
                 loading: 'Carregando',
-                loaded: 'Todos data loaded',
+                loaded: 'Todos os dados foram carregados',
                 nodeCount: '{count} nós',
                 loadFailed: 'Falha ao carregar os fluxos de trabalho'
             }
@@ -368,7 +368,7 @@ export default {
             title: 'Bases de conhecimento',
             empty: 'Nenhuma base de conhecimento disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded',
+            loadedAll: 'Todos os dados foram carregados',
             recentEdited: 'Editado recentemente',
             unknownUser: 'Usuário desconhecido',
             settings: 'Configurações',
@@ -510,7 +510,7 @@ export default {
                     empty: 'Nenhum segmento disponível',
                     loading: 'Carregando',
                     loadFailed: 'Falha ao carregar os segmentos do documento',
-                    loadedAll: 'Todos data loaded'
+                    loadedAll: 'Todos os dados foram carregados'
                 },
                 segmentsModal: {
                     createTitle: 'Adicionar segmento',
@@ -532,7 +532,7 @@ export default {
                 empty: 'Nenhum plugin de API disponível',
                 loading: 'Carregando',
                 loadFailed: 'Falha ao carregar os plugins de API',
-                loadedAll: 'Todos data loaded',
+                loadedAll: 'Todos os dados foram carregados',
                 providerSummary: 'Provedor {name} · {count} plugins',
                 recentEdited: 'Editado recentemente',
                 detailTitle: 'Detalhes da ferramenta',
@@ -709,7 +709,7 @@ export default {
         startRun: 'Iniciar',
         input: 'Entrada',
         output: 'Saída',
-        debugTitle: 'Workflow Depurar',
+        debugTitle: 'Depurar fluxo de trabalho',
         basicInfo: 'Informações básicas',
         requestBasicInfoHelp: 'Configure o método de requisição e a URL base',
         requestMethod: 'Selecionar um método de solicitação',
@@ -820,7 +820,7 @@ export default {
             booleanNo: 'Não'
         },
         codeNode: {
-            previewTitle: 'Código Preview',
+            previewTitle: 'Prévia do código',
             editorTitle: 'Editar Código',
             editTooltip: 'Clique na área de código para editar o código',
             valid: 'Válido',
@@ -859,7 +859,7 @@ export default {
             noAvailable: 'Nenhuma base de conhecimento disponível',
             loadFailed: 'Falha ao carregar as bases de conhecimento',
             loading: 'Carregando',
-            loaded: 'Todos data loaded',
+            loaded: 'Todos os dados foram carregados',
             emptyTip: 'Use dados baseados em texto para perguntas e respostas. Um fluxo de trabalho pode vincular até 5 bases de conhecimento.',
             limitExceeded: 'Você já vinculou mais de 5 bases de conhecimento.'
         },
@@ -877,7 +877,7 @@ export default {
             noApiTools: 'Nenhum plugin de API disponível',
             loadFailed: 'Falha ao carregar a lista de plugins',
             loading: 'Carregando',
-            loaded: 'Todos data loaded',
+            loaded: 'Todos os dados foram carregados',
             add: 'Adicionar',
             delete: 'Excluir',
             toolInputsHelp: 'Parâmetros passados para a LLM e disponíveis para referência no prompt abaixo. Todas as entradas são convertidas em valores de string.',
@@ -890,7 +890,7 @@ export default {
         },
         workflowModal: {
             createTitle: 'Criar fluxo de trabalho',
-            editTitle: 'Editar Workflow',
+            editTitle: 'Editar fluxo de trabalho',
             iconName: 'Ícone do fluxo de trabalho',
             appIconName: 'Ícone do aplicativo',
             iconUploadSuccess: 'Ícone enviado com sucesso',
@@ -908,7 +908,7 @@ export default {
             toolCallNameRequired: 'O nome em inglês é obrigatório',
             toolCallNameRule: 'O nome em inglês aceita apenas letras, números e sublinhados e deve começar com uma letra ou sublinhado',
             toolCallNamePlaceholder: 'Nome em inglês usado pelo agente para identificar e chamar o fluxo',
-            descriptionLabel: 'Workflow Descrição',
+            descriptionLabel: 'Descrição do fluxo de trabalho',
             descriptionRequired: 'A descrição do fluxo de trabalho é obrigatória',
             descriptionPlaceholder: 'Digite uma descrição deste fluxo de trabalho para que a LLM identifique com precisão seu propósito.'
         },
@@ -1329,7 +1329,7 @@ export default {
             unknownTime: 'Horário desconhecido',
             empty: 'Nenhum fluxo de trabalho disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded',
+            loadedAll: 'Todos os dados foram carregados',
             previewMode: 'Modo de visualização',
             debuggedPassed: 'Depuração bem-sucedida',
             addToMySpace: 'Adicionar ao meu espaço',
@@ -1614,16 +1614,16 @@ export default {
             sectionLabels: {
                 modelConfig: 'Configuração do modelo',
                 dialogRound: 'Interações no contexto',
-                presetPrompt: 'Prompt & Responder Logic',
+                presetPrompt: 'Prompt e lógica de resposta',
                 tools: 'Plugins',
                 mcpBindings: 'MCP',
                 agentBindings: 'Agentes',
                 workflows: 'Fluxos de trabalho',
                 datasets: 'Bases de conhecimento',
-                retrievalConfig: 'Recuperação Config',
+                retrievalConfig: 'Configuração de recuperação',
                 opening: 'Abertura',
                 experience: 'Experiência',
-                reviewConfig: 'Revisar configuração'
+                reviewConfig: 'Configuração de revisão'
             },
             sectionContent: {
                 parameterLabels: {
@@ -1654,7 +1654,7 @@ export default {
                 contextRetention: 'Retenção de contexto',
                 dialogRounds: '{count} interações',
                 dialogRoundsHint: 'Controla quantas interações recentes da conversa são mantidas no contexto.',
-                presetPromptTitle: 'Prompt & Responder Logic',
+                presetPromptTitle: 'Prompt e lógica de resposta',
                 unnamedTool: 'Plugin sem nome',
                 unnamedWorkflow: 'Fluxo de trabalho sem nome',
                 unnamedDataset: 'Base de conhecimento sem nome',
@@ -1678,20 +1678,20 @@ export default {
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
                 suggestedAfterAnswerEnabled: 'Serão geradas sugestões de perguntas para continuar a conversa.',
                 suggestedAfterAnswerDisabled: 'Não serão geradas sugestões de perguntas para continuar a conversa.',
-                unknownProvider: 'Desconhecido provider',
+                unknownProvider: 'Provedor desconhecido',
                 noToolDescription: 'Não há descrição de ferramentas',
                 noDescription: 'Sem descrição',
-                reviewConfig: 'Revisar configuração',
+                reviewConfig: 'Revisão de conteúdo',
                 inputReview: 'Revisão da entrada',
                 outputReview: 'Revisão da saída',
-                sensitiveKeywords: 'Sensitive Palavras-chave',
+                sensitiveKeywords: 'Palavras-chave sensíveis',
                 noSensitiveKeywords: 'Nenhuma palavra-chave sensível configurada',
                 violationReply: 'Resposta em caso de violação: {value}',
                 unsupportedSection: 'Esta seção ainda não tem visualização gráfica'
             }
         },
         promptCompare: {
-            baselineTitle: 'Padrão Prompt',
+            baselineTitle: 'Prompt padrão',
             baselineDescription: 'Simula o aplicativo atual usando sua configuração padrão.',
             candidateTitle: 'Prompt candidato',
             candidateDescription: 'Edite o prompt ou o modelo para comparar as saídas lado a lado em tempo real.',
@@ -1730,7 +1730,7 @@ export default {
             recentEdited: 'Editado recentemente',
             empty: 'Nenhum aplicativo de IA disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded',
+            loadedAll: 'Todos os dados foram carregados',
             unknownUser: 'Usuário desconhecido',
             loadFailed: 'Falha ao carregar os aplicativos'
         },
@@ -1767,7 +1767,7 @@ export default {
             publishedAt: 'Publicado em: {time}',
             rollback: 'Restaurar versão',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded'
+            loadedAll: 'Todos os dados foram carregados'
         },
         modelConfig: {
             loadFailed: 'Falha ao carregar os parâmetros do modelo. Tente novamente.',
@@ -1813,7 +1813,7 @@ export default {
         },
         presetPrompt: {
             title: 'Prompt e lógica de resposta',
-            compareDebug: 'Prompt Comparar Depurar',
+            compareDebug: 'Depurar comparação de prompts',
             placeholder: 'Descreva aqui o prompt e a lógica de resposta do agente. É possível usar Markdown.\n\nExemplo:\n# Função\nVocê é um assistente de IA profissional...\n\n## Estilo\n- Cordial e profissional\n- Conciso\n- Empático\n\n## Capacidades principais\n1. Entender a intenção do usuário\n2. Fornecer informações precisas\n3. Aprender e melhorar continuamente',
             replaceFailed: 'Falha ao substituir o prompt predefinido',
             blurUpdateFailed: 'Falha ao atualizar o editor ao perder o foco',
@@ -2057,7 +2057,7 @@ export default {
             },
             readonly: {
                 unnamedTool: 'Ferramenta sem nome',
-                unknownProvider: 'Desconhecido provider',
+                unknownProvider: 'Provedor desconhecido',
                 noTools: 'Não há plugins configurados',
                 unnamedMcpBinding: 'Vínculo MCP sem nome',
                 noDescription: 'Sem descrição',
@@ -2078,8 +2078,8 @@ export default {
                 noOpening: 'Nenhuma mensagem de abertura configurada',
                 suggestedAfterAnswer: 'Perguntas sugeridas após a resposta',
                 speechToText: 'Conversão de fala em texto',
-                textToSpeech: 'Conversão de texto para Fala',
-                reviewConfig: 'Revisar configuração'
+                textToSpeech: 'Conversão de texto para fala',
+                reviewConfig: 'Revisão de conteúdo'
             }
         }
     },
@@ -2097,7 +2097,7 @@ export default {
             addToSpace: 'Adicionar ao meu espaço',
             empty: 'Nenhum aplicativo disponível',
             loading: 'Carregando',
-            loadedAll: 'Todos data loaded'
+            loadedAll: 'Todos os dados foram carregados'
         },
         preview: {
             loadFailed: 'Falha ao carregar o aplicativo',
@@ -2107,7 +2107,7 @@ export default {
             publishedAt: 'Publicado {time}',
             addToMySpace: 'Adicionar ao meu espaço',
             appConfig: 'Configuração do aplicativo',
-            previewAndDebug: 'Preview & Depurar',
+            previewAndDebug: 'Prévia e depuração',
             longTermMemory: 'Memória de longo prazo'
         },
         debug: {
