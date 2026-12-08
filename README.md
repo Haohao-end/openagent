@@ -89,16 +89,6 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 
 ### Sponsored By
 
-#### Boxd
-
-<p align="center">
-  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="560" />
-  </a>
-</p>
-
-- Boxd provides cloud VM sandboxes for OpenAgent. Set `SANDBOX_PROVIDER=boxd` to use them. See the [integration guide](https://docs.boxd.sh/use-cases/oss-integrations/openagent) and [sandbox documentation](docs/sandbox.md).
-
 #### Atlas Cloud
 
 <p align="center">
@@ -118,6 +108,16 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 </p>
 
 - Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. Official website: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- Boxd provides cloud VM sandboxes for OpenAgent. Set `SANDBOX_PROVIDER=boxd` to use them. See the [integration guide](https://docs.boxd.sh/use-cases/oss-integrations/openagent) and [sandbox documentation](docs/sandbox.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
