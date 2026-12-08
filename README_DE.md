@@ -68,11 +68,11 @@ Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, tradi
 
 ## Architektur
 
-<a href="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e">
-  <img src="https://github.com/user-attachments/assets/f6bdccf2-a6ff-4924-b68b-ec4d3581796e" alt="Basis-Chatbot-Architektur" width="100%" />
+<a href="docs/architecture-overview.svg">
+  <img src="docs/architecture-overview.svg" alt="Übersicht der OpenAgent-Quellcodearchitektur" width="100%" />
 </a>
 
-Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung anzusehen.
+Zum Vergrößern die skalierbare SVG anklicken. Sie zeigt die wichtigsten Quellcodemodule; sechs Detaildiagramme stehen in der editierbaren draw.io-Datei.
 
 Sehen Sie sich den [Dokumentationsindex](docs/README.md), die [bearbeitbaren Architekturdiagramme](docs/architecture.drawio) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
 
