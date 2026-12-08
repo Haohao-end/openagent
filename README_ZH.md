@@ -74,7 +74,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
 点击图片可查看原始大图。
 
-更多源码级文档请查看[文档索引](docs/README.zh-CN.md)、[可编辑架构图](docs/architecture.drawio)，也可阅读[English documentation index](docs/README.md)。
+更多源码级文档请查看[文档索引](docs/README.zh-CN.md)，也可阅读[English documentation index](docs/README.md)。
 
 详细源码架构说明：[架构文档](docs/architecture.zh-CN.md)。
 
@@ -109,7 +109,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
 - Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。官方网站：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
-#### Boxd
+#### [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
