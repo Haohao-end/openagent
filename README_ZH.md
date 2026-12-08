@@ -87,6 +87,14 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 - 基础设施与交付：Docker Compose、Nginx、OpenAPI、SSE
 - 模型接入：OpenAI、Atlas Cloud、DeepSeek、Grok、Google、Moonshot、Tongyi、Wenxin、Ollama、Zhipu
 
+沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 虚拟机，详见[沙箱文档](docs/sandbox.zh-CN.md)。
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="560" />
+  </a>
+</p>
+
 ### 赞助商
 
 #### Atlas Cloud
@@ -244,7 +252,6 @@ npm run test:unit -- --run
 
 Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢复。事件生命周期和持久化行为请参阅[Trace 文档](docs/trace.zh-CN.md)。
 
-沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 虚拟机，详见[沙箱文档](docs/sandbox.zh-CN.md)。
 
 ### 3. 可视化工作流编辑器
 

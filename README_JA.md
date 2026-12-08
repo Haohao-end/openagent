@@ -87,6 +87,14 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 - インフラストラクチャと配信：Docker Compose、Nginx、OpenAPI、SSE
 - モデル統合：OpenAI、Atlas Cloud、DeepSeek、Grok、Google、Moonshot、Tongyi、Wenxin、Ollama、Zhipu
 
+サンドボックスはデフォルトで Baidu CFC で実行されます。代わりに [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 上の VM で実行する場合は `SANDBOX_PROVIDER=boxd` を設定します。[サンドボックスガイド](docs/sandbox.md) を参照してください。
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="560" />
+  </a>
+</p>
+
 ### スポンサー
 
 #### Atlas Cloud
@@ -244,7 +252,6 @@ npm run test:unit -- --run
 
 呼び出し可能な実行トレースはライブ実行時に提供され、メッセージ履歴からは復元されません。イベントのライフサイクルと永続化動作については [Trace ガイド](docs/trace.md) を参照してください。
 
-サンドボックスはデフォルトで Baidu CFC で実行されます。代わりに [boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 上の VM で実行する場合は `SANDBOX_PROVIDER=boxd` を設定します。[サンドボックスガイド](docs/sandbox.md) を参照してください。
 
 ### 3. ビジュアルワークフローエディタ
 
