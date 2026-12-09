@@ -45,7 +45,40 @@ export default {
       login: '登入',
       noAccount: '沒有帳號？',
     },
+
+    webApp: {
+      loadAppFailed: '載入應用程式失敗，請稍後重試',
+      sendFailed: '發送訊息失敗，請稍後重試',
+      stopFailed: '停止回應失敗，請稍後重試',
+      loadConversationListFailed: '載入會話列表失敗，請稍後重試',
+      sendPlaceholder: '傳送訊息給 "{name}"',
+      botFallback: '聊天機器人',
+      aiDisclaimer: '內容由AI生成，無法確保真實準確，僅供參考',
+      emptyQuery: '使用者提問不能為空',
+      pendingQuery: '上一次提問還未結束，請稍等',
+      imageUnsupported: '目前輔助 Agent 不支援圖片輸入，請移除圖片後重試',
+      recordingStarted: '開始錄音',
+      recordingFailed: '錄音失敗，請檢查麥克風權限後重試',
+      newConversation: '新增會話',
+      pin: '置頂會話',
+      unpin: '取消置頂',
+      rename: '重新命名',
+      delete: '刪除',
+      pinnedConversations: '置頂會話',
+      emptyPinned: '暫無置頂會話',
+      conversationList: '對話列表',
+      emptyList: '暫無對話列表'
+    },
+
     auth: {
+
+      oauth: {
+        authorizeFailed: '第三方授權失敗: {error}',
+        noCode: '未獲取到授權碼(code)，請返回登入頁重試',
+        authorizeLoginFailed: '第三方授權登入失敗，請重試',
+        loggingIn: '第三方授權登入中...',
+        backToLogin: '返回登入'
+      },
       errors: {
         accountAlreadyExists: '帳號已存在，請直接登入',
         accountNotFoundOrWrongPassword: '帳號不存在或者密碼錯誤',
@@ -69,11 +102,6 @@ export default {
         sendCodeFailed: '發送驗證碼失敗，請稍後重試',
         strongPasswordRule: '密碼最少包含一個字母、一個數字，並且長度在8~16',
         verificationCodeSendFailed: '驗證碼發送失敗，請稍後重試',
-        authorizeFailed: '{error}',
-        noCode: 'noCode',
-        authorizeLoginFailed: 'authorizeLoginFailed',
-        loggingIn: 'loggingIn',
-        backToLogin: 'backToLogin',
         forbidden: {
           aiAgentHome: '返回AI助手主页',
           description: '您沒有權限訪問此頁面',

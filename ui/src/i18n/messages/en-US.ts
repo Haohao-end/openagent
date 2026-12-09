@@ -45,7 +45,40 @@ export default {
     login: 'Log In',
     noAccount: 'No account? Sign up',
   },
+
+  webApp: {
+    loadAppFailed: 'Failed to load the app. Please try again later.',
+    sendFailed: 'Failed to send message. Please try again later.',
+    stopFailed: 'Failed to stop the response. Please try again later.',
+    loadConversationListFailed: 'Failed to load the conversation list. Please try again later.',
+    sendPlaceholder: 'Send a message to "{name}"',
+    botFallback: 'Chatbot',
+    aiDisclaimer: 'Content is AI-generated, may not be accurate, for reference only',
+    emptyQuery: 'User question cannot be empty',
+    pendingQuery: 'The previous question has not ended yet. Please wait.',
+    imageUnsupported: 'The current assistant Agent does not support image input. Please remove the image and try again.',
+    recordingStarted: 'Recording started',
+    recordingFailed: 'Recording failed. Please check microphone permissions and try again.',
+    newConversation: 'New conversation',
+    pin: 'Pin conversation',
+    unpin: 'Unpin conversation',
+    rename: 'Rename',
+    delete: 'Delete',
+    pinnedConversations: 'Pinned conversations',
+    emptyPinned: 'No pinned conversations',
+    conversationList: 'Conversation list',
+    emptyList: 'No conversation list yet'
+  },
+
   auth: {
+
+    oauth: {
+      authorizeFailed: 'Third-party authorization failed: {error}',
+      noCode: 'Authorization code (code) not obtained. Please return to the login page to retry.',
+      authorizeLoginFailed: 'Third-party login failed. Please try again.',
+      loggingIn: 'Logging in via third party...',
+      backToLogin: 'Return to login'
+    },
     errors: {
       accountAlreadyExists: 'Account already exists, please log in directly',
       accountNotFoundOrWrongPassword: 'Account not found or password is incorrect',
@@ -69,11 +102,6 @@ export default {
       sendCodeFailed: 'Failed to send verification code, please try again later',
       strongPasswordRule: 'Password must contain at least one letter and one digit, with a length of 8-16',
       verificationCodeSendFailed: 'Failed to send verification code, please try again later',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'Return to AI assistant home',
         description: 'You do not have permission to access this page',

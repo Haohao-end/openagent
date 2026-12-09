@@ -45,7 +45,40 @@ export default {
     login: '登录',
     noAccount: '没有账号？',
   },
+
+  webApp: {
+    loadAppFailed: '加载应用失败，请稍后重试',
+    sendFailed: '发送消息失败，请稍后重试',
+    stopFailed: '停止响应失败，请稍后重试',
+    loadConversationListFailed: '加载会话列表失败，请稍后重试',
+    sendPlaceholder: '给 "{name}" 发送消息',
+    botFallback: '聊天机器人',
+    aiDisclaimer: '内容由AI生成，无法确保真实准确，仅供参考',
+    emptyQuery: '用户提问不能为空',
+    pendingQuery: '上一次提问还未结束，请稍等',
+    imageUnsupported: '当前辅助 Agent 不支持图片输入，请移除图片后重试',
+    recordingStarted: '开始录音',
+    recordingFailed: '录音失败，请检查麦克风权限后重试',
+    newConversation: '新增会话',
+    pin: '置顶会话',
+    unpin: '取消置顶',
+    rename: '重命名',
+    delete: '删除',
+    pinnedConversations: '置顶会话',
+    emptyPinned: '暂无置顶会话',
+    conversationList: '对话列表',
+    emptyList: '暂无会话列表'
+  },
+
   auth: {
+
+    oauth: {
+      authorizeFailed: '第三方授权失败: {error}',
+      noCode: '未获取到授权码(code)，请返回登录页重试',
+      authorizeLoginFailed: '第三方授权登录失败，请重试',
+      loggingIn: '第三方授权登录中...',
+      backToLogin: '返回首页登录'
+    },
     errors: {
       accountAlreadyExists: '账号已存在，请直接登录',
       accountNotFoundOrWrongPassword: '账号不存在或者密码错误',
@@ -83,11 +116,6 @@ export default {
       sendCodeFailed: '发送验证码失败，请稍后重试',
       strongPasswordRule: '密码最少包含一个字母、一个数字，并且长度在8~16',
       verificationCodeSendFailed: '验证码发送失败，请稍后重试',
-      authorizeFailed: '第三方授权失败: {error}',
-      noCode: '未获取到授权码(code)，请返回登录页重试',
-      authorizeLoginFailed: '第三方授权登录失败，请重试',
-      loggingIn: '第三方授权登录中...',
-      backToLogin: '返回首页登录',
     },
   },
   passwordResetForm: {

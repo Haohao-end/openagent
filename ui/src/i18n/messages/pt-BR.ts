@@ -45,7 +45,40 @@ export default {
       login: 'Entrar',
       noAccount: 'Não tem conta? Cadastre-se',
     },
+
+    webApp: {
+      loadAppFailed: 'Falha ao carregar o aplicativo. Tente novamente mais tarde.',
+      sendFailed: 'Falha ao enviar mensagem. Tente novamente mais tarde.',
+      stopFailed: 'Falha ao parar a resposta. Tente novamente mais tarde.',
+      loadConversationListFailed: 'Falha ao carregar a lista de conversas. Tente novamente mais tarde.',
+      sendPlaceholder: 'Enviar uma mensagem para "{name}"',
+      botFallback: 'Robô de chat',
+      aiDisclaimer: 'O conteúdo é gerado por IA, pode não ser preciso e serve apenas como referência',
+      emptyQuery: 'A pergunta do usuário não pode estar vazia',
+      pendingQuery: 'A pergunta anterior ainda não terminou. Aguarde um momento.',
+      imageUnsupported: 'O assistente Agent atual não suporta entrada de imagem. Remova a imagem e tente novamente.',
+      recordingStarted: 'Gravação iniciada',
+      recordingFailed: 'Falha na gravação. Verifique as permissões do microfone e tente novamente.',
+      newConversation: 'Nova conversa',
+      pin: 'Fixar conversa',
+      unpin: 'Desfixar',
+      rename: 'Renomear',
+      delete: 'Excluir',
+      pinnedConversations: 'Conversas fixadas',
+      emptyPinned: 'Nenhuma conversa fixada ainda',
+      conversationList: 'Lista de conversas',
+      emptyList: 'Nenhuma lista de conversas ainda'
+    },
+
     auth: {
+
+      oauth: {
+        authorizeFailed: 'Falha na autorização de terceiros: {error}',
+        noCode: 'Código de autorização (code) não obtido. Retorne à página de login para tentar novamente.',
+        authorizeLoginFailed: 'Falha no login de terceiros. Tente novamente.',
+        loggingIn: 'Fazendo login via terceiro...',
+        backToLogin: 'Voltar ao login'
+      },
       errors: {
         accountAlreadyExists: 'Conta já existe, faça login diretamente',
         accountNotFoundOrWrongPassword: 'Conta não encontrada ou senha incorreta',
@@ -69,11 +102,6 @@ export default {
         sendCodeFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
         strongPasswordRule: 'A senha deve conter pelo menos uma letra e um número, com comprimento entre 8 e 16 caracteres',
         verificationCodeSendFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
-        authorizeFailed: '{error}',
-        noCode: 'noCode',
-        authorizeLoginFailed: 'authorizeLoginFailed',
-        loggingIn: 'loggingIn',
-        backToLogin: 'backToLogin',
         forbidden: {
           aiAgentHome: 'Voltar para a página principal do assistente AI',
           description: 'Você não tem permissão para acessar esta página',
