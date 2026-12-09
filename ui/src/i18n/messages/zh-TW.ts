@@ -81,6 +81,13 @@ export default {
           heading: '對不起 您暫時沒有找到該頁面',
           title: '您沒有權限訪問此頁面',
         },
+        notFound: {
+          aiAgentHome: 'AI 應用程式首頁',
+          description: '抱歉，您訪問的資源不存在或已被移除。',
+          goHome: '返回首頁',
+          heading: '404',
+          title: '404',
+        },
       },
     },
     passwordResetForm: {

@@ -81,6 +81,13 @@ export default {
           heading: 'Desculpe, a página não foi encontrada',
           title: 'Você não tem permissão para acessar esta página',
         },
+        notFound: {
+          aiAgentHome: 'Página inicial do Agente IA',
+          description: 'Lamentamos, mas o recurso que você procura não existe ou foi removido.',
+          goHome: 'Voltar à página inicial',
+          heading: '404',
+          title: '404',
+        },
       },
     },
     passwordResetForm: {

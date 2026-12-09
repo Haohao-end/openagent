@@ -81,6 +81,13 @@ export default {
         heading: 'Entschuldigung, die Seite wurde nicht gefunden',
         title: 'Sie haben keine Berechtigung, diese Seite aufzurufen',
       },
+      notFound: {
+        aiAgentHome: 'AI-Agent-Startseite',
+        description: 'Entschuldigung, die gesuchte Ressource existiert nicht oder wurde entfernt.',
+        goHome: 'Zurück zur Startseite',
+        heading: '404',
+        title: '404',
+      },
     },
   },
   passwordResetForm: {

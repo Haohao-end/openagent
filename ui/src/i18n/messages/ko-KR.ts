@@ -81,6 +81,13 @@ export default {
         heading: '죄송합니다. 해당 페이지를 찾을 수 없습니다',
         title: '이 페이지에 접근할 권한이 없습니다',
       },
+      notFound: {
+        aiAgentHome: 'AI 에이전트 홈',
+        description: '죄송합니다. 찾으려는 리소스가 존재하지 않거나 제거되었습니다.',
+        goHome: '홈으로 돌아가기',
+        heading: '404',
+        title: '404',
+      },
     },
   },
   passwordResetForm: {
