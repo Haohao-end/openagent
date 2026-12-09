@@ -295,8 +295,10 @@ class TestBaiduCfcSandboxBackend:
         assert create_mock.call_args.kwargs == {"timeout": 42}
         assert backend._active_template_alias is None
 
-    def test_create_sandbox_bypasses_upstream_validation_for_baidu_cfc(self):
+    def test_create_sandbox_bypasses_upstream_validation_for_baidu_cfc(self, monkeypatch):
         """百度 CFC 的 bce-v3 凭证应绕过 upstream E2B 的本地 key 校验。"""
+        monkeypatch.delenv("SANDBOX_TEMPLATE_ALIAS", raising=False)
+        monkeypatch.delenv("SANDBOX_FALLBACK_TEMPLATE_ALIAS", raising=False)
         backend = BaiduCfcSandboxBackend(
             api_key="bce-v3/ALTAK-test-key",
             domain="sandbox-execute.bj.baidubce.com",
@@ -337,8 +339,10 @@ class TestBaiduCfcSandboxBackend:
         assert observed_validate_api_keys and observed_validate_api_keys[0] is not original_validate_api_key
         assert fake_e2b_api.validate_api_key is original_validate_api_key
 
-    def test_create_sandbox_keeps_upstream_validation_for_e2b_keys(self):
+    def test_create_sandbox_keeps_upstream_validation_for_e2b_keys(self, monkeypatch):
         """真正的 e2b_ 凭证不应被绕过本地校验逻辑污染。"""
+        monkeypatch.delenv("SANDBOX_TEMPLATE_ALIAS", raising=False)
+        monkeypatch.delenv("SANDBOX_FALLBACK_TEMPLATE_ALIAS", raising=False)
         backend = BaiduCfcSandboxBackend(
             api_key="e2b_0000000000000000000000000000000000000000",
             domain="sandbox.example.com",
