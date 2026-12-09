@@ -81,6 +81,13 @@ export default {
         heading: 'Sorry, the page was not found',
         title: 'You do not have permission to access this page',
       },
+      notFound: {
+        aiAgentHome: 'AI Agent Home',
+        description: 'We\'re sorry, but the resource you\'re looking for doesn\'t exist or has been removed.',
+        goHome: 'Return to Home',
+        heading: '404',
+        title: '404',
+      },
     },
   },
   passwordResetForm: {

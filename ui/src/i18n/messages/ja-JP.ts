@@ -81,6 +81,13 @@ export default {
         heading: '申し訳ございません。該当ページが見つかりませんでした',
         title: 'このページにアクセスする権限がありません',
       },
+      notFound: {
+        aiAgentHome: 'AI エージェント ホーム',
+        description: 'お探しのリソースは存在しないか、削除されました。',
+        goHome: 'ホームに戻る',
+        heading: '404',
+        title: '404',
+      },
     },
   },
   passwordResetForm: {

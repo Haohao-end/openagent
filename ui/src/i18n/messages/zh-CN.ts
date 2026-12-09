@@ -61,6 +61,13 @@ export default {
         title: '您没有权限访问此页面',
         heading: '对不起 您暂时没有找到该页面',
       },
+      notFound: {
+        aiAgentHome: 'AI 应用首页',
+        description: '抱歉，您访问的资源不存在或已被移除。',
+        goHome: '返回首页',
+        heading: '404',
+        title: '404',
+      },
       loginFailedCheckCredentials: '登录失败，请检查邮箱和密码后重试',
       loginSuccess: '登录成功',
       loginSuccessRedirecting: '登录成功，正在跳转',
