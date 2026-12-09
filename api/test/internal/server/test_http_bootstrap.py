@@ -321,6 +321,7 @@ def test_app_module_main_should_invoke_http_run(monkeypatch):
     monkeypatch.setitem(__import__("sys").modules, "flask_mail", fake_flask_mail)
     monkeypatch.setitem(__import__("sys").modules, "internal.middleware", fake_internal_middleware)
     monkeypatch.setitem(__import__("sys").modules, "app.http.module", fake_app_http_module)
+    monkeypatch.setenv("FLASK_DEBUG", "1")
 
     app_file = Path(__file__).resolve().parents[3] / "app" / "http" / "app.py"
     globals_dict = {
