@@ -278,8 +278,10 @@ class TestBaiduCfcSandboxBackend:
         assert create_mock.call_args_list[1].kwargs["timeout"] == 90
         assert backend._active_template_alias == "fallback-template"
 
-    def test_create_sandbox_without_template_keeps_legacy_behavior(self):
+    def test_create_sandbox_without_template_keeps_legacy_behavior(self, monkeypatch):
         """未配置模板时，应保持旧的 Sandbox.create(timeout=...) 行为。"""
+        monkeypatch.delenv("SANDBOX_TEMPLATE_ALIAS", raising=False)
+        monkeypatch.delenv("SANDBOX_FALLBACK_TEMPLATE_ALIAS", raising=False)
         backend = BaiduCfcSandboxBackend(api_key="k", domain="d", sandbox_timeout=42)
 
         mock_sbx = MagicMock()
