@@ -77,6 +77,13 @@ export default {
       strongPasswordRule: '密码最少包含一个字母、一个数字，并且长度在8~16',
       verificationCodeSendFailed: '验证码发送失败，请稍后重试',
     },
+      oauth: {
+        authorizeFailed: '授权失败，请重新登录',
+        noCode: '授权成功但未获取到授权码',
+        authorizeLoginFailed: '授权登录失败，请重试',
+        loggingIn: '正在通过第三方账号登录...',
+        backToLogin: '返回登录'
+      },
   },
   passwordResetForm: {
     email: '找回密码邮箱',
@@ -170,9 +177,6 @@ export default {
       sendFailed: '发送消息失败，请稍后重试',
       stopFailed: '停止响应失败，请稍后重试',
       loadConversationListFailed: '加载会话列表失败，请稍后重试',
-      sendPlaceholder: '给 "{name}" 发送消息',
-      botFallback: '聊天机器人',
-      aiDisclaimer: '内容由AI生成，无法确保真实准确，仅供参考',
     },
   },
   settings: {
@@ -2316,4 +2320,11 @@ export default {
     saveFailed: '保存失败，请稍后重试',
     deleteFailed: '删除失败，请稍后重试',
   },
+
+    webApp: {
+      loadAppFailed: '加载应用失败，请稍后重试',
+      sendFailed: '发送消息失败，请稍后重试',
+      stopFailed: '停止响应失败，请稍后重试',
+      loadConversationListFailed: '加载会话列表失败，请稍后重试',
+    },
 }

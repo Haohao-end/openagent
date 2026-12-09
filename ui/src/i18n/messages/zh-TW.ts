@@ -77,6 +77,13 @@ export default {
           title: '您沒有權限訪問此頁面',
         },
       },
+      oauth: {
+          authorizeFailed: '授權失敗，請重新登入',
+          noCode: '授權成功但未取得授權碼',
+          authorizeLoginFailed: '授權登入失敗，請重試',
+          loggingIn: '正在透過第三方帳號登入...',
+          backToLogin: '返回登入'
+      },
     },
     passwordResetForm: {
         email: '找回密碼信箱',
@@ -170,12 +177,9 @@ export default {
             sendFailed: '發送訊息失敗，請稍後重試',
             stopFailed: '停止回應失敗，請稍後重試',
             loadConversationListFailed: '載入會話列表失敗，請稍後重試',
-      sendPlaceholder: '傳送訊息給 "{name}"',
-      botFallback: '聊天機器人',
-      aiDisclaimer: '內容由AI生成，無法確保真實準確，僅供參考',
         },
     },
-    settings: {
+  settings: {
         title: '設定中心',
         tabs: {
             profile: '基本資料',
@@ -296,7 +300,7 @@ export default {
         },
         history: {
             statusAll: '全部狀態',
-        }
+        },
     },
     space: {
         title: '個人空間',
@@ -741,6 +745,22 @@ export default {
             publicSecurityLabel: '桂公網安備',
             github: 'GitHub',
         }
+    },
+    webApp: {
+        emptyQuery: '請輸入問題',
+        pendingQuery: '上一次請求仍在進行中，請稍候',
+        imageUnsupported: '當前助手不支持圖片輸入，請移除圖片後重試',
+        recordingStarted: '開始錄音',
+        recordingFailed: '錄音失敗，請檢查麥克風權限',
+        newConversation: '新建對話',
+        pin: '置頂',
+        unpin: '取消置頂',
+        rename: '重命名',
+        delete: '刪除',
+        pinnedConversations: '已置頂對話',
+        emptyPinned: '沒有已置頂對話',
+        conversationList: '對話列表',
+        emptyList: '空列表'
     },
     conversationSearch: {
         title: '會話搜尋',
@@ -2314,5 +2334,22 @@ export default {
       functionRule: '• 函式名稱必須為 {code}',
       parameterRule: '• 使用 {code} 取得參數',
       returnRule: '• 回傳字典物件，欄位名稱須與輸出參數一致',
+    },
+
+    webApp: {
+        emptyQuery: '請輸入問題',
+        pendingQuery: '上一次請求仍在進行中，請稍候',
+        imageUnsupported: '當前助手不支持圖片輸入，請移除圖片後重試',
+        recordingStarted: '開始錄音',
+        recordingFailed: '錄音失敗，請檢查麥克風權限',
+        newConversation: '新建對話',
+        pin: '置頂',
+        unpin: '取消置頂',
+        rename: '重命名',
+        delete: '刪除',
+        pinnedConversations: '已置頂對話',
+        emptyPinned: '沒有已置頂對話',
+        conversationList: '對話列表',
+        emptyList: '空列表'
     },
 }

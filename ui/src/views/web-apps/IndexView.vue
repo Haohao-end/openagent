@@ -805,7 +805,7 @@ onUnmounted(() => {
             <template #icon>
               <icon-poweroff />
             </template>
-            {{ t('webApp.stopResponse') }}
+            {{ t('home.messages.stopResponse') }}
           </a-button>
         </div>
       </div>

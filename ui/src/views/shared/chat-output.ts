@@ -274,7 +274,6 @@ export const mergeChatArtifacts = (existing: unknown, additions: unknown) => {
 
 export function groupChatImageArtifacts(
   artifacts: unknown[] = [],
-  fallbackTitle: string = '生成图片',
 ): ChatImageGalleryGroup[] {
   const normalized = (Array.isArray(artifacts) ? artifacts : [])
     .map(item => normalizeChatArtifact(item))

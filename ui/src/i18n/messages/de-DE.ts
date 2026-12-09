@@ -77,6 +77,13 @@ export default {
         title: 'Sie haben keine Berechtigung, diese Seite aufzurufen',
       },
     },
+      oauth: {
+        authorizeFailed: 'Autorisierung fehlgeschlagen. Bitte melden Sie sich erneut an.',
+        noCode: 'Autorisierung erfolgreich, aber kein Autorisierungscode erhalten.',
+        authorizeLoginFailed: 'Autorisierungs-Login fehlgeschlagen. Bitte versuchen Sie es erneut.',
+        loggingIn: 'Anmeldung über Drittanbieter-Konto läuft...',
+        backToLogin: 'Zurück zur Anmeldung'
+      },
   },
   passwordResetForm: {
     email: 'E-Mail zum Zurücksetzen des Passworts',
@@ -170,9 +177,6 @@ export default {
       sendFailed: 'Nachricht konnte nicht gesendet werden. Bitte später erneut versuchen.',
       stopFailed: 'Antwort konnte nicht gestoppt werden. Bitte später erneut versuchen.',
       loadConversationListFailed: 'Konversationsliste konnte nicht geladen werden. Bitte später erneut versuchen.',
-      sendPlaceholder: 'Nachricht an "{name}" senden',
-      botFallback: 'Chatbot',
-      aiDisclaimer: 'Inhalte werden von KI generiert und sind möglicherweise nicht genau; nur als Referenz',
     },
   },
   settings: {
@@ -2336,4 +2340,11 @@ export default {
     parameterRule: '• Verwenden Sie {code} zum Abrufen von Parametern',
     returnRule: '• Geben Sie ein Wörterbuch zurück, dessen Feldnamen den Ausgabeparametern entsprechen',
   },
+
+    webApp: {
+      loadAppFailed: 'App konnte nicht geladen werden. Bitte später erneut versuchen.',
+      sendFailed: 'Nachricht konnte nicht gesendet werden. Bitte später erneut versuchen.',
+      stopFailed: 'Antwort konnte nicht gestoppt werden. Bitte später erneut versuchen.',
+      loadConversationListFailed: 'Konversationsliste konnte nicht geladen werden. Bitte später erneut versuchen.',
+    },
 }

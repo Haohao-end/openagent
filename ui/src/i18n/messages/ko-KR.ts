@@ -77,6 +77,13 @@ export default {
         title: '이 페이지에 접근할 권한이 없습니다',
       },
     },
+      oauth: {
+        authorizeFailed: '인가에 실패했습니다. 다시 로그인하세요.',
+        noCode: '인가는 성공했으나 인가 코드를 받지 못했습니다.',
+        authorizeLoginFailed: '인가 로그인에 실패했습니다. 다시 시도하세요.',
+        loggingIn: '타사 계정으로 로그인 중...',
+        backToLogin: '로그인으로 돌아가기'
+      },
   },
   passwordResetForm: {
     email: '비밀번호 재설정 이메일',
@@ -170,9 +177,6 @@ export default {
       sendFailed: '메시지를 보내는 데 실패했습니다. 나중에 다시 시도해 주세요.',
       stopFailed: '응답을 중지하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
       loadConversationListFailed: '대화 목록을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
-      sendPlaceholder: '메시지를 "{name}"에게 보내기',
-      botFallback: '채팅 봇',
-      aiDisclaimer: '내용은 AI가 생성한 것으로 정확성을 보장할 수 없으며, 참고용입니다',
     },
   },
   settings: {
@@ -2378,4 +2382,11 @@ export default {
     parameterRule: '• {code}를 사용해 매개변수를 가져옵니다',
     returnRule: '• 딕셔너리를 반환하고 필드 이름을 출력 매개변수와 일치시키세요',
   },
+
+    webApp: {
+      loadAppFailed: '앱을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      sendFailed: '메시지를 보내는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      stopFailed: '응답을 중지하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+      loadConversationListFailed: '대화 목록을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+    },
 }

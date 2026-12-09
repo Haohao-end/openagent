@@ -77,6 +77,13 @@ export default {
           title: 'Você não tem permissão para acessar esta página',
         },
       },
+        oauth: {
+          authorizeFailed: 'Falha na autorização. Faça login novamente.',
+          noCode: 'Autorização bem-sucedida, mas nenhum código de autorização foi recebido.',
+          authorizeLoginFailed: 'Falha no login por autorização. Tente novamente.',
+          loggingIn: 'Fazendo login via conta de terceiros...',
+          backToLogin: 'Voltar ao login'
+        },
     },
     passwordResetForm: {
         email: 'E-mail de redefinição de senha',
@@ -170,9 +177,6 @@ export default {
             sendFailed: 'Falha ao enviar mensagem. Tente novamente mais tarde.',
             stopFailed: 'Falha ao parar a resposta. Tente novamente mais tarde.',
             loadConversationListFailed: 'Falha ao carregar a lista de conversas. Tente novamente mais tarde.',
-      sendPlaceholder: 'Enviar uma mensagem para "{name}"',
-      botFallback: 'Robô de chat',
-      aiDisclaimer: 'O conteúdo é gerado por IA, pode não ser preciso e serve apenas como referência',
         },
     },
     settings: {
@@ -741,6 +745,22 @@ export default {
             publicSecurityLabel: 'Segurança Pública de Guangxi',
             github: 'GitHub',
         }
+    },
+    webApp: {
+        emptyQuery: 'Por favor, insira uma pergunta',
+        pendingQuery: 'A solicitação anterior ainda está pendente, por favor aguarde',
+        imageUnsupported: 'O assistente atual não suporta entrada de imagem. Remova a imagem e tente novamente',
+        recordingStarted: 'Gravação iniciada',
+        recordingFailed: 'Gravação falhou. Verifique as permissões do microfone',
+        newConversation: 'Nova conversa',
+        pin: 'Fixar',
+        unpin: 'Desafixar',
+        rename: 'Renomear',
+        delete: 'Excluir',
+        pinnedConversations: 'Conversas fixadas',
+        emptyPinned: 'Nenhuma conversa fixada',
+        conversationList: 'Lista de conversas',
+        emptyList: 'Lista vazia'
     },
     conversationSearch: {
         title: 'Pesquisar conversas',
@@ -2314,5 +2334,22 @@ export default {
       functionRule: '• O nome da função deve ser {code}',
       parameterRule: '• Use {code} para obter os parâmetros',
       returnRule: '• Retorne um dicionário com nomes de campos iguais aos parâmetros de saída',
+    },
+
+    webApp: {
+        emptyQuery: 'Por favor, insira uma pergunta',
+        pendingQuery: 'A solicitação anterior ainda está pendente, por favor aguarde',
+        imageUnsupported: 'O assistente atual não suporta entrada de imagem. Remova a imagem e tente novamente',
+        recordingStarted: 'Gravação iniciada',
+        recordingFailed: 'Gravação falhou. Verifique as permissões do microfone',
+        newConversation: 'Nova conversa',
+        pin: 'Fixar',
+        unpin: 'Desafixar',
+        rename: 'Renomear',
+        delete: 'Excluir',
+        pinnedConversations: 'Conversas fixadas',
+        emptyPinned: 'Nenhuma conversa fixada',
+        conversationList: 'Lista de conversas',
+        emptyList: 'Lista vazia'
     },
 }

@@ -77,6 +77,13 @@ export default {
         title: 'You do not have permission to access this page',
       },
     },
+      oauth: {
+        authorizeFailed: 'Authorization failed. Please log in again.',
+        noCode: 'Authorization succeeded but no authorization code was received.',
+        authorizeLoginFailed: 'Authorization login failed. Please try again.',
+        loggingIn: 'Logging in via third-party account...',
+        backToLogin: 'Back to login'
+      },
   },
   passwordResetForm: {
     email: 'Password reset email',
@@ -170,9 +177,6 @@ export default {
       sendFailed: 'Failed to send message. Please try again later.',
       stopFailed: 'Failed to stop the response. Please try again later.',
       loadConversationListFailed: 'Failed to load the conversation list. Please try again later.',
-      sendPlaceholder: 'Send a message to "{name}"',
-      botFallback: 'Chatbot',
-      aiDisclaimer: 'Content is AI-generated, may not be accurate, for reference only',
     },
   },
   settings: {
@@ -2336,4 +2340,11 @@ export default {
     saveFailed: 'Failed to save. Please try again.',
     deleteFailed: 'Failed to delete. Please try again.',
   },
+
+    webApp: {
+      loadAppFailed: 'Failed to load the app. Please try again later.',
+      sendFailed: 'Failed to send message. Please try again later.',
+      stopFailed: 'Failed to stop the response. Please try again later.',
+      loadConversationListFailed: 'Failed to load the conversation list. Please try again later.',
+    },
 }

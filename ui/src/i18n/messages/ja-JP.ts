@@ -77,6 +77,13 @@ export default {
         title: 'このページにアクセスする権限がありません',
       },
     },
+      oauth: {
+        authorizeFailed: '認可に失敗しました。再度ログインしてください。',
+        noCode: '認可に成功しましたが、認可コードを取得できませんでした。',
+        authorizeLoginFailed: '認可ログインに失敗しました。再試行してください。',
+        loggingIn: 'サードパーティアカウントでログイン中...',
+        backToLogin: 'ログインに戻る'
+      },
   },
   passwordResetForm: {
     email: 'パスワードリセットメール',
@@ -170,9 +177,6 @@ export default {
       sendFailed: 'メッセージの送信中に失敗しました。後ほど再試行してください。',
       stopFailed: '応答の停止中に失敗しました。後ほど再試行してください。',
       loadConversationListFailed: '会話リストの読み込みに失敗しました。後ほど再試行してください。',
-      sendPlaceholder: 'メッセージを "{name}" に送信',
-      botFallback: 'チャットボット',
-      aiDisclaimer: '内容はAIが生成するため、正確性を保証できません。参考用です',
     },
   },
   settings: {
@@ -2381,4 +2385,11 @@ export default {
     parameterRule: '• {code} でパラメータを取得',
     returnRule: '• 辞書を返し、フィールド名を出力パラメータに合わせてください',
   },
+
+    webApp: {
+      loadAppFailed: 'アプリの読み込みに失敗しました。後ほど再試行してください。',
+      sendFailed: 'メッセージの送信中に失敗しました。後ほど再試行してください。',
+      stopFailed: '応答の停止中に失敗しました。後ほど再試行してください。',
+      loadConversationListFailed: '会話リストの読み込みに失敗しました。後ほど再試行してください。',
+    },
 }
