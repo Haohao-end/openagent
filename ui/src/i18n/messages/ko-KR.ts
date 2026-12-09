@@ -45,7 +45,40 @@ export default {
     login: '로그인',
     noAccount: '계정이 없으신가요?',
   },
+
+  webApp: {
+    loadAppFailed: '앱을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+    sendFailed: '메시지를 보내는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+    stopFailed: '응답을 중지하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+    loadConversationListFailed: '대화 목록을 로드하는 데 실패했습니다. 나중에 다시 시도해 주세요.',
+    sendPlaceholder: '메시지를 "{name}"에게 보내기',
+    botFallback: '채팅 봇',
+    aiDisclaimer: '내용은 AI가 생성한 것으로 정확성을 보장할 수 없으며, 참고용입니다',
+    emptyQuery: '사용자 질문은 비워둘 수 없습니다',
+    pendingQuery: '이전 질문이 아직 끝나지 않았습니다. 잠시 기다려 주세요.',
+    imageUnsupported: '현재 어시스턴트 Agent는 이미지 입력을 지원하지 않습니다. 이미지를 제거하고 다시 시도해 주세요.',
+    recordingStarted: '녹음 시작',
+    recordingFailed: '녹음에 실패했습니다. 마이크 권한을 확인한 후 다시 시도해 주세요.',
+    newConversation: '새 대화',
+    pin: '대화 고정',
+    unpin: '고정 해제',
+    rename: '이름 바꾸기',
+    delete: '삭제',
+    pinnedConversations: '고정된 대화',
+    emptyPinned: '고정된 대화 없음',
+    conversationList: '대화 목록',
+    emptyList: '대화 목록 없음'
+  },
+
   auth: {
+
+    oauth: {
+      authorizeFailed: '서드파티 인증에 실패했습니다: {error}',
+      noCode: '인증 코드(code)를 가져오지 못했습니다. 로그인 페이지로 돌아가서 다시 시도하세요.',
+      authorizeLoginFailed: '서드파티 로그인에 실패했습니다. 다시 시도해 주세요.',
+      loggingIn: '서드파티 로그인 중...',
+      backToLogin: '로그인으로 돌아가기'
+    },
     errors: {
       accountAlreadyExists: '계정이 이미 존재합니다. 로그인하세요',
       accountNotFoundOrWrongPassword: '계정이 없거나 비밀번호가 잘못되었습니다',
@@ -69,11 +102,6 @@ export default {
       sendCodeFailed: '인증 코드 발송에 실패했습니다. 나중에 다시 시도하세요',
       strongPasswordRule: '비밀번호에는 최소 1개의 영문자와 숫자를 포함하여 8~16자로 설정하세요',
       verificationCodeSendFailed: '인증 코드 발송에 실패했습니다. 나중에 다시 시도하세요',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'AI 어시스턴트 홈으로 돌아가기',
         description: '이 페이지에 접근할 권한이 없습니다',

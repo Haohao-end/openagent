@@ -45,7 +45,40 @@ export default {
     login: 'Anmelden',
     noAccount: 'Kein Konto?',
   },
+
+  webApp: {
+    loadAppFailed: 'App konnte nicht geladen werden. Bitte später erneut versuchen.',
+    sendFailed: 'Nachricht konnte nicht gesendet werden. Bitte später erneut versuchen.',
+    stopFailed: 'Antwort konnte nicht gestoppt werden. Bitte später erneut versuchen.',
+    loadConversationListFailed: 'Konversationsliste konnte nicht geladen werden. Bitte später erneut versuchen.',
+    sendPlaceholder: 'Nachricht an "{name}" senden',
+    botFallback: 'Chatbot',
+    aiDisclaimer: 'Inhalte werden von KI generiert und sind möglicherweise nicht genau; nur als Referenz',
+    emptyQuery: 'Die Benutzerfrage darf nicht leer sein',
+    pendingQuery: 'Die vorherige Frage ist noch nicht abgeschlossen. Bitte warten.',
+    imageUnsupported: 'Der aktuelle Assistant Agent unterstützt keine Bild-Eingabe. Bitte entfernen Sie das Bild und versuchen Sie es erneut.',
+    recordingStarted: 'Aufnahme gestartet',
+    recordingFailed: 'Aufnahme fehlgeschlagen. Bitte prüfen Sie die Mikrofon-Berechtigungen und versuchen Sie es erneut.',
+    newConversation: 'Neue Konversation',
+    pin: 'Konversation anheften',
+    unpin: 'Loslösen',
+    rename: 'Umbenennen',
+    delete: 'Löschen',
+    pinnedConversations: 'Angeheftete Konversationen',
+    emptyPinned: 'Noch keine angehefteten Konversationen',
+    conversationList: 'Konversationsliste',
+    emptyList: 'Noch keine Konversationsliste'
+  },
+
   auth: {
+
+    oauth: {
+      authorizeFailed: 'Drittanbieter-Autorisierung fehlgeschlagen: {error}',
+      noCode: 'Autorisierungscode (code) konnte nicht abgerufen werden. Bitte kehren Sie zur Anmeldeseite zurück und versuchen Sie es erneut.',
+      authorizeLoginFailed: 'Drittanbieter-Login fehlgeschlagen. Bitte versuchen Sie es erneut.',
+      loggingIn: 'Drittanbieter-Login läuft...',
+      backToLogin: 'Zurück zur Anmeldung'
+    },
     errors: {
       accountAlreadyExists: 'Das Konto ist bereits vorhanden. Melden Sie sich direkt an',
       accountNotFoundOrWrongPassword: 'Konto nicht gefunden oder Passwort falsch',
@@ -69,11 +102,6 @@ export default {
       sendCodeFailed: 'Verifizierungscode konnte nicht gesendet werden. Bitte versuchen Sie es später erneut',
       strongPasswordRule: 'Das Passwort muss mindestens einen Buchstaben und eine Zahl enthalten und 8–16 Zeichen lang sein',
       verificationCodeSendFailed: 'Verifizierungscode konnte nicht gesendet werden. Bitte versuchen Sie es später erneut',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'Zurück zur AI-Assistent-Homepage',
         description: 'Sie haben keine Berechtigung, diese Seite aufzurufen',

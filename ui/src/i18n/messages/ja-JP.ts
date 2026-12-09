@@ -45,7 +45,40 @@ export default {
     login: 'ログイン',
     noAccount: 'アカウントをお持ちでない方',
   },
+
+  webApp: {
+    loadAppFailed: 'アプリの読み込みに失敗しました。後ほど再試行してください。',
+    sendFailed: 'メッセージの送信中に失敗しました。後ほど再試行してください。',
+    stopFailed: '応答の停止中に失敗しました。後ほど再試行してください。',
+    loadConversationListFailed: '会話リストの読み込みに失敗しました。後ほど再試行してください。',
+    sendPlaceholder: 'メッセージを "{name}" に送信',
+    botFallback: 'チャットボット',
+    aiDisclaimer: '内容はAIが生成するため、正確性を保証できません。参考用です',
+    emptyQuery: '質問を入力してください',
+    pendingQuery: '前回の質問がまだ終了していません。お待ちください。',
+    imageUnsupported: '現在のアシスタントAgentは画像入力をサポートしていません。画像を削除してから再試行してください。',
+    recordingStarted: '録音を開始しました',
+    recordingFailed: '録音に失敗しました。マイクの権限を確認してから再試行してください。',
+    newConversation: '新しい会話',
+    pin: '会話をピン留め',
+    unpin: 'ピン留め解除',
+    rename: '名前を変更',
+    delete: '削除',
+    pinnedConversations: 'ピン留めされた会話',
+    emptyPinned: 'ピン留めされた会話はありません',
+    conversationList: '会話リスト',
+    emptyList: '会話リストはありません'
+  },
+
   auth: {
+
+    oauth: {
+      authorizeFailed: 'サードパーティ認証に失敗しました: {error}',
+      noCode: '認証コード(code)を取得できませんでした。ログインページに戻り再試行してください。',
+      authorizeLoginFailed: 'サードパーティログインに失敗しました。再試行してください。',
+      loggingIn: 'サードパーティでログイン中...',
+      backToLogin: 'ログインに戻る'
+    },
     errors: {
       accountAlreadyExists: 'アカウントは既に存在します。ログインしてください',
       accountNotFoundOrWrongPassword: 'アカウントが見つからないか、パスワードが正しくありません',
@@ -69,11 +102,6 @@ export default {
       sendCodeFailed: '認証コードの送信に失敗しました。しばらくしてから再試行してください',
       strongPasswordRule: 'パスワードには少なくとも1文字の英字と数字を含め、8～16文字にしてください',
       verificationCodeSendFailed: '認証コードの送信に失敗しました。しばらくしてから再試行してください',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'AIアシスタントのホームに戻る',
         description: 'このページにアクセスする権限がありません',
