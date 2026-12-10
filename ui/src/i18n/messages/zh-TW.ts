@@ -24,6 +24,7 @@ export default {
       },
       registerDefaultEmail: '綁定信箱',
       completeLoginVerification: '完成登入驗證',
+      verifyAndCompleteRegistration: '驗證並完成註冊',
       rememberPassword: '記住密碼',
       forgotPassword: '忘記密碼？',
       validEmailRules: '請輸入有效的信箱地址',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: '第三方授權登錄失敗，請重試',
       loggingIn: '第三方授權登錄中...',
       backToLogin: '返回首頁登錄',
+    },
+    nameModal: {
+      rename: '重新命名',
+      renameConversation: '重新命名會話',
+      nameLabel: '會話名稱',
+      nameRequired: '名稱不能為空',
+      namePlaceholder: '請輸入會話名稱',
+      cancel: '取消',
+      confirm: '確認',
     },
       errors: {
         accountAlreadyExists: '帳號已存在，請直接登入',

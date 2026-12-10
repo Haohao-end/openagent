@@ -24,6 +24,7 @@ export default {
       },
       registerDefaultEmail: 'E-mail vinculado',
       completeLoginVerification: 'Complete a verificação de login',
+      verifyAndCompleteRegistration: 'Verificar e concluir o cadastro',
       rememberPassword: 'Lembrar senha',
       forgotPassword: 'Esqueceu a senha?',
       validEmailRules: 'Insira um e-mail válido',
@@ -52,6 +53,15 @@ export default {
         authorizeLoginFailed: 'Falha no login por autorização de terceiro. Tente novamente',
         loggingIn: 'Realizando login por terceiro...',
         backToLogin: 'Voltar à página de login',
+      },
+      nameModal: {
+        rename: 'Renomear',
+        renameConversation: 'Renomear conversa',
+        nameLabel: 'Nome da conversa',
+        nameRequired: 'O nome é obrigatório',
+        namePlaceholder: 'Insira o nome da conversa',
+        cancel: 'Cancelar',
+        confirm: 'Confirmar',
       },
       errors: {
         accountAlreadyExists: 'Conta já existe, faça login diretamente',

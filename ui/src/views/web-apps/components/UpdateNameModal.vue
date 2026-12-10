@@ -98,7 +98,7 @@ onUnmounted(() => {
       <a-form ref="formRef" :model="form" layout="vertical" @submit="saveName">
         <a-form-item
           field="name"
-          label="会话名称"
+          :label="t('auth.nameModal.nameLabel')"
           asterisk-position="end"
           :rules="[{ required: true, message: t('auth.nameModal.nameRequired') }]"
         >

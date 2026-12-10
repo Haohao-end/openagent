@@ -24,6 +24,7 @@ export default {
     },
     registerDefaultEmail: 'Zugeordnete E-Mail',
     completeLoginVerification: 'Verifizieren und Anmelden abschließen',
+    verifyAndCompleteRegistration: 'Bestätigen und Registrierung abschließen',
     rememberPassword: 'Passwort merken',
     forgotPassword: 'Passwort vergessen?',
     validEmailRules: 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: 'Login über Drittanbieter fehlgeschlagen. Bitte erneut versuchen',
       loggingIn: 'Drittanbieter-Login läuft...',
       backToLogin: 'Zurück zur Anmeldeseite',
+    },
+    nameModal: {
+      rename: 'Umbenennen',
+      renameConversation: 'Konversation umbenennen',
+      nameLabel: 'Konversationsname',
+      nameRequired: 'Name ist erforderlich',
+      namePlaceholder: 'Konversationsnamen eingeben',
+      cancel: 'Abbrechen',
+      confirm: 'Bestätigen',
     },
     errors: {
       accountAlreadyExists: 'Das Konto ist bereits vorhanden. Melden Sie sich direkt an',

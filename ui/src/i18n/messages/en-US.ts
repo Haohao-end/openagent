@@ -24,6 +24,7 @@ export default {
     },
     registerDefaultEmail: 'Linked email',
     completeLoginVerification: 'Complete login verification',
+    verifyAndCompleteRegistration: 'Verify and complete registration',
     rememberPassword: 'Remember password',
     forgotPassword: 'Forgot password?',
     validEmailRules: 'Please enter a valid email address',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: 'Third-party authorization login failed, please retry',
       loggingIn: 'Logging in via third-party account...',
       backToLogin: 'Return to login',
+    },
+    nameModal: {
+      rename: 'Rename',
+      renameConversation: 'Rename conversation',
+      nameLabel: 'Conversation name',
+      nameRequired: 'Name is required',
+      namePlaceholder: 'Enter the conversation name',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
     },
     errors: {
       accountAlreadyExists: 'Account already exists, please log in directly',
