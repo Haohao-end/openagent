@@ -1,4 +1,5 @@
 import storage from '@/utils/storage'
+import { APP_LOCALE_STORAGE_KEY } from '@/i18n/locale'
 
 const DEV_ACCESS_TOKEN =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZjkzYmViMy0xODQ5LTRmNzYtODgwNC1hYjM2ODE2MDkxYjcifQ.-KfeCdzSIpqJrkGssGOa47AUUcNwfF9lsl-4_ZExXXc'
@@ -77,7 +78,12 @@ export default {
     // 2.判断授权凭证上是否存在有效 access_token，并判断 token 是否过期
     if (!isCredentialLoggedIn(credential)) {
       // 3.账号未登录，直接移除LocalStorage中的数据，涵盖用户数据+授权凭证
+      // 保留用户的语言偏好，避免刷新后回退到默认语言
+      const preferredLocale = storage.get(APP_LOCALE_STORAGE_KEY, null)
       storage.clear()
+      if (preferredLocale) {
+        storage.set(APP_LOCALE_STORAGE_KEY, preferredLocale)
+      }
       return false
     }
     // 4.满足所有条件，返回true
