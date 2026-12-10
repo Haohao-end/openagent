@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a> e <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a></strong>
+    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> e <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
   </p>
 
   <p align="center">
