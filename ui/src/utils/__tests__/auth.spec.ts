@@ -1,13 +1,20 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   getCredentialAccessToken,
   getEffectiveAccessToken,
   isCredentialLoggedIn,
 } from '@/utils/auth'
+import auth from '@/utils/auth'
+import { APP_LOCALE_STORAGE_KEY } from '@/i18n/locale'
 
 describe('auth utils', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   afterEach(() => {
     vi.unstubAllEnvs()
+    localStorage.clear()
   })
 
   it('returns the normalized access token when provided', () => {
@@ -55,5 +62,17 @@ describe('auth utils', () => {
 
     expect(getCredentialAccessToken(credential)).toBe('valid-token')
     expect(isCredentialLoggedIn(credential)).toBe(true)
+  })
+
+  it('clears stored data on logout but preserves the preferred locale', () => {
+    localStorage.setItem('app:locale', 'en-US')
+    localStorage.setItem('credential', JSON.stringify({ access_token: 'expired', expire_at: 0 }))
+    localStorage.setItem('some-user-data', 'x')
+
+    expect(auth.isLogin()).toBe(false)
+
+    expect(localStorage.getItem('credential')).toBeNull()
+    expect(localStorage.getItem('some-user-data')).toBeNull()
+    expect(localStorage.getItem(APP_LOCALE_STORAGE_KEY)).toBe('en-US')
   })
 })
