@@ -24,6 +24,7 @@ export default {
     },
     registerDefaultEmail: '連携メールアドレス',
     completeLoginVerification: '認証してログインを完了',
+    verifyAndCompleteRegistration: '認証して登録を完了',
     rememberPassword: 'パスワードを記憶する',
     forgotPassword: 'パスワードをお忘れですか？',
     validEmailRules: '有効なメールアドレスを入力してください',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: '第三者認証ログインに失敗しました。再試行してください',
       loggingIn: '第三者アカウントでログイン中...',
       backToLogin: 'ログインページに戻る',
+    },
+    nameModal: {
+      rename: '名前を変更',
+      renameConversation: '会話の名前を変更',
+      nameLabel: '会話名',
+      nameRequired: '名前は必須です',
+      namePlaceholder: '会話名を入力してください',
+      cancel: 'キャンセル',
+      confirm: '確認',
     },
     errors: {
       accountAlreadyExists: 'アカウントは既に存在します。ログインしてください',

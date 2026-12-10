@@ -160,6 +160,13 @@ const registerEntryDescription = computed(() => {
 const registerDescription = computed(() => {
   return t('authForm.registerDescription', { email: registerForm.value.email || t('authForm.registerDefaultEmail') })
 })
+const welcomeDescription = computed(() => {
+  if (authView.value === 'login') return t('authForm.welcomeLogin')
+  if (authView.value === 'register') return t('authForm.welcomeRegister')
+  if (authView.value === 'registerVerify') return t('authForm.welcomeRegisterVerify')
+  if (authView.value === 'challenge') return challengeDescription.value
+  return forgotStep.value === 1 ? t('authForm.enterEmail') : t('authForm.enterCodeAndNewPassword')
+})
 
 const getUserFriendlyErrorMessage = (error: unknown, fallback: string) => {
   const rawMessage = getErrorMessage(error, fallback).trim()
@@ -790,19 +797,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
           <icon-open-agent type="character" :size="248" />
         </div>
         <p class="text-sm text-slate-500 mt-2 text-center">
-          {{
-            authView === 'login'
-              ? '使用邮箱账号登录，继续你的 AI 工作台'
-              : authView === 'register'
-                ? '使用邮箱完成注册，验证后即可登录'
-              : authView === 'registerVerify'
-                ? '首次注册需要完成邮箱验证码验证'
-                : authView === 'challenge'
-                  ? '检测到本次登录来自新的 IP 环境。请输入发送到{email}的验证码，确认是你本人操作。'
-                  : forgotStep === 1
-                    ? '输入您的邮箱'
-                    : '输入验证码并设置新密码'
-          }}
+          {{ welcomeDescription }}
         </p>
       </div>
 
@@ -819,7 +814,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
         class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 mb-4"
       >
         <p class="text-sm text-slate-700 mb-3">
-          该邮箱已绑定第三方登录，可直接使用以下方式继续：
+          {{ t('authForm.thirdPartyLoginBound') }}
         </p>
         <div class="grid grid-cols-2 gap-2">
           <a-button
@@ -852,7 +847,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                 />
               </svg>
             </template>
-            {{ OAUTH_PROVIDER_LABELS.google }} 登录
+            {{ OAUTH_PROVIDER_LABELS.google }} {{ t('authForm.login') }}
           </a-button>
 
           <a-button
@@ -872,7 +867,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                 <icon-github :size="12" />
               </span>
             </template>
-            {{ OAUTH_PROVIDER_LABELS.github }} 登录
+            {{ OAUTH_PROVIDER_LABELS.github }} {{ t('authForm.login') }}
           </a-button>
         </div>
       </div>
@@ -1048,11 +1043,11 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
           class="login-submit-btn !text-base !font-medium"
           @click="handleStartRegister"
         >
-          发送注册验证码
+          {{ t('authForm.sendRegisterCode') }}
         </a-button>
 
         <div class="text-center mt-4">
-          <span class="text-sm text-slate-500">已有账号？</span>
+          <span class="text-sm text-slate-500">{{ t('authForm.haveAccount') }}</span>
           <a-link class="!text-slate-600 hover:!text-slate-800" @click="backToLogin">
             {{ t('authForm.backToLogin') }}
           </a-link>
@@ -1108,13 +1103,13 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
           class="login-submit-btn !text-base !font-medium"
           @click="handleVerifyRegisterAction"
         >
-          验证并完成注册
+          {{ t('authForm.verifyAndCompleteRegistration') }}
         </a-button>
 
         <div class="text-center mt-4">
           <a-link class="!text-slate-500 hover:!text-slate-700" @click="backToLogin">
             <icon-left />
-            返回登录
+            {{ t('authForm.backToLogin') }}
           </a-link>
         </div>
       </div>

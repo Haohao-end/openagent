@@ -24,6 +24,7 @@ export default {
     },
     registerDefaultEmail: '绑定邮箱',
     completeLoginVerification: '完成登录验证',
+    verifyAndCompleteRegistration: '验证并完成注册',
     rememberPassword: '记住密码',
     forgotPassword: '忘记密码?',
     validEmailRules: '请输入有效的邮箱地址',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: '第三方授权登录失败，请重试',
       loggingIn: '第三方授权登录中...',
       backToLogin: '返回首页登录',
+    },
+    nameModal: {
+      rename: '重命名',
+      renameConversation: '重命名会话',
+      nameLabel: '会话名称',
+      nameRequired: '名称不能为空',
+      namePlaceholder: '请输入会话名称',
+      cancel: '取消',
+      confirm: '确认',
     },
     errors: {
       accountAlreadyExists: '账号已存在，请直接登录',

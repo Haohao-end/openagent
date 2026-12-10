@@ -24,6 +24,7 @@ export default {
     },
     registerDefaultEmail: '연결된 이메일',
     completeLoginVerification: '인증하여 로그인 완료',
+    verifyAndCompleteRegistration: '인증하고 가입 완료',
     rememberPassword: '비밀번호 기억하기',
     forgotPassword: '비밀번호를 잊으셨나요?',
     validEmailRules: '유효한 이메일을 입력하세요',
@@ -52,6 +53,15 @@ export default {
       authorizeLoginFailed: '타사 로그인 실패, 다시 시도하세요',
       loggingIn: '타사 로그인 중...',
       backToLogin: '로그인으로 돌아가기',
+    },
+    nameModal: {
+      rename: '이름 바꾸기',
+      renameConversation: '대화 이름 바꾸기',
+      nameLabel: '대화 이름',
+      nameRequired: '이름을 입력해야 합니다',
+      namePlaceholder: '대화 이름을 입력하세요',
+      cancel: '취소',
+      confirm: '확인',
     },
     errors: {
       accountAlreadyExists: '계정이 이미 존재합니다. 로그인하세요',
