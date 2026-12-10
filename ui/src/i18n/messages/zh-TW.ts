@@ -46,6 +46,13 @@ export default {
       noAccount: '沒有帳號？',
     },
     auth: {
+    oauth: {
+      authorizeFailed: '第三方授權失敗: {error}',
+      noCode: '未獲取到授權碼(code)，請返回登錄頁重試',
+      authorizeLoginFailed: '第三方授權登錄失敗，請重試',
+      loggingIn: '第三方授權登錄中...',
+      backToLogin: '返回首頁登錄',
+    },
       errors: {
         accountAlreadyExists: '帳號已存在，請直接登入',
         accountNotFoundOrWrongPassword: '帳號不存在或者密碼錯誤',

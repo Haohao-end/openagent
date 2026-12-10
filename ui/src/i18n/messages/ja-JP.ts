@@ -46,6 +46,13 @@ export default {
     noAccount: 'アカウントをお持ちでない方',
   },
   auth: {
+    oauth: {
+      authorizeFailed: '認証に失敗しました: {error}',
+      noCode: '認証コードを取得できませんでした。ログインページに戻って再試行してください',
+      authorizeLoginFailed: '第三者認証ログインに失敗しました。再試行してください',
+      loggingIn: '第三者アカウントでログイン中...',
+      backToLogin: 'ログインページに戻る',
+    },
     errors: {
       accountAlreadyExists: 'アカウントは既に存在します。ログインしてください',
       accountNotFoundOrWrongPassword: 'アカウントが見つからないか、パスワードが正しくありません',

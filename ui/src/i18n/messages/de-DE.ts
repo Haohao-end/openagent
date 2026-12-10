@@ -46,6 +46,13 @@ export default {
     noAccount: 'Kein Konto?',
   },
   auth: {
+    oauth: {
+      authorizeFailed: 'Autorisierung fehlgeschlagen: {error}',
+      noCode: 'Autorisierungscode konnte nicht abgerufen werden. Zurück zur Anmeldeseite',
+      authorizeLoginFailed: 'Login über Drittanbieter fehlgeschlagen. Bitte erneut versuchen',
+      loggingIn: 'Drittanbieter-Login läuft...',
+      backToLogin: 'Zurück zur Anmeldeseite',
+    },
     errors: {
       accountAlreadyExists: 'Das Konto ist bereits vorhanden. Melden Sie sich direkt an',
       accountNotFoundOrWrongPassword: 'Konto nicht gefunden oder Passwort falsch',

@@ -46,6 +46,13 @@ export default {
     noAccount: '계정이 없으신가요?',
   },
   auth: {
+    oauth: {
+      authorizeFailed: '승인 실패: {error}',
+      noCode: '인증 코드를 가져오지 못했습니다. 로그인 페이지로 돌아가 다시 시도하세요',
+      authorizeLoginFailed: '타사 로그인 실패, 다시 시도하세요',
+      loggingIn: '타사 로그인 중...',
+      backToLogin: '로그인으로 돌아가기',
+    },
     errors: {
       accountAlreadyExists: '계정이 이미 존재합니다. 로그인하세요',
       accountNotFoundOrWrongPassword: '계정이 없거나 비밀번호가 잘못되었습니다',

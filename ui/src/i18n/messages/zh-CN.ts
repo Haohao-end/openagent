@@ -46,6 +46,13 @@ export default {
     noAccount: '没有账号？',
   },
   auth: {
+    oauth: {
+      authorizeFailed: '第三方授权失败: {error}',
+      noCode: '未获取到授权码(code)，请返回登录页重试',
+      authorizeLoginFailed: '第三方授权登录失败，请重试',
+      loggingIn: '第三方授权登录中...',
+      backToLogin: '返回首页登录',
+    },
     errors: {
       accountAlreadyExists: '账号已存在，请直接登录',
       accountNotFoundOrWrongPassword: '账号不存在或者密码错误',

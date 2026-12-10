@@ -46,6 +46,13 @@ export default {
       noAccount: 'Não tem conta? Cadastre-se',
     },
     auth: {
+    oauth: {
+      authorizeFailed: 'Falha na autorização: {error}',
+      noCode: 'Não foi possível obter o código de autorização. Retorne à página de login',
+      authorizeLoginFailed: 'Falha no login por autorização de terceiro. Tente novamente',
+      loggingIn: 'Realizando login por terceiro...',
+      backToLogin: 'Voltar à página de login',
+    },
       errors: {
         accountAlreadyExists: 'Conta já existe, faça login diretamente',
         accountNotFoundOrWrongPassword: 'Conta não encontrada ou senha incorreta',

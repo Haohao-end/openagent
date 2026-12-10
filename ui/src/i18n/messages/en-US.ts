@@ -46,6 +46,13 @@ export default {
     noAccount: 'No account? Sign up',
   },
   auth: {
+    oauth: {
+      authorizeFailed: 'Authorization failed: {error}',
+      noCode: 'No authorization code obtained, return to login page',
+      authorizeLoginFailed: 'Third-party authorization login failed, please retry',
+      loggingIn: 'Logging in via third-party account...',
+      backToLogin: 'Return to login',
+    },
     errors: {
       accountAlreadyExists: 'Account already exists, please log in directly',
       accountNotFoundOrWrongPassword: 'Account not found or password is incorrect',
