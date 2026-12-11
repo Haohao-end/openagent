@@ -34,12 +34,22 @@ _SANDBOX_PROVIDER_ENV = (
     "BOXD_SANDBOX_NAME_PREFIX",
 )
 
+# e2b-style sandbox credentials must not leak from unit tests into integration
+# tests: integration tests skip when they are absent, but a leaked domain would
+# otherwise make them attempt a real network connection and fail loudly.
+_SANDBOX_CREDENTIAL_ENV = (
+    "E2B_API_KEY",
+    "E2B_DOMAIN",
+)
+
 
 @pytest.fixture(autouse=True)
 def _isolate_sandbox_provider_env(request, monkeypatch):
     """单测不读取本地 .env 中的沙箱选择与 boxd 凭证，避免误连真实云端沙箱；集成测试除外。"""
     if request.node.get_closest_marker("integration") is None:
         for name in _SANDBOX_PROVIDER_ENV:
+            monkeypatch.delenv(name, raising=False)
+        for name in _SANDBOX_CREDENTIAL_ENV:
             monkeypatch.delenv(name, raising=False)
     yield
 

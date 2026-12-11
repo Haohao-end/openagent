@@ -2981,10 +2981,20 @@ class TestBaiduCfcSandboxIntegration:
     def sandbox(self):
         """创建真实沙箱实例，测试完成后关闭。"""
         pytest.importorskip("e2b_code_interpreter", reason="e2b-code-interpreter 未安装，跳过真实沙箱集成测试")
-        api_key = os.environ.get("E2B_API_KEY", "")
-        domain  = os.environ.get("E2B_DOMAIN",  "")
+        # 清除单测/fixture 泄漏的 E2B 测试凭据（如 sandbox.example.com），
+        # 避免集成测试把它们当作真实凭证发起真实网络请求。
+        api_key = os.environ.pop("E2B_API_KEY", "")
+        domain  = os.environ.pop("E2B_DOMAIN",  "")
         if not api_key or not domain:
             pytest.skip("E2B_API_KEY 或 E2B_DOMAIN 未配置，跳过集成测试")
+
+        # 单元测试曾向进程 env 注入 test 域名（如 sandbox.example.com），
+        # pop() 后残留的测试值必须拒绝，否则 e2b SDK（httpx 直连，
+        # 不受 socket.getaddrinfo mock 覆盖）会尝试真实连接。
+        if not BaiduCfcSandboxBackend(
+            api_key="probe", domain=domain
+        )._should_bypass_upstream_api_key_validation():
+            pytest.skip("E2B_DOMAIN 不是百度 CFC 生产域名，跳过集成测试")
 
         backend = BaiduCfcSandboxBackend(api_key=api_key, domain=domain)
         yield backend
