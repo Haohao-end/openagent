@@ -113,14 +113,24 @@ def test_skill_metadata_intact():
 
 
 def test_no_case_collision_in_index():
-    """Git index must not have both SKILL.md and skill.md for one package."""
+    """Git index must not have both SKILL.md and skill.md for one package.
+
+    Skip on environments without git (e.g. minimal Docker images).
+    """
     import subprocess
 
-    result = subprocess.run(
-        ["git", "ls-files", str(CATALOG_ROOT)],
-        capture_output=True,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", str(CATALOG_ROOT)],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        pytest.skip("git is not available in this environment")
+
+    if result.returncode != 0:
+        pytest.skip("git command failed, skipping index collision check")
+
     lines = result.stdout.strip().splitlines()
     by_dir: dict[str, set[str]] = {}
     for line in lines:
