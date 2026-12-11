@@ -240,7 +240,7 @@ class SkillCatalogManager:
         )
 
     def _read_package_readme(self, package_path: Path) -> str:
-        for markdown_name in ("skill.md", "README.md", "readme.md"):
+        for markdown_name in ("SKILL.md", "skill.md", "README.md", "readme.md"):
             markdown_path = package_path / markdown_name
             if not markdown_path.exists() or not markdown_path.is_file():
                 continue
