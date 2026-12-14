@@ -1,0 +1,9 @@
+name: webrouter_search
+label: WebRouter搜索
+description: 无需API密钥的网页搜索，依次尝试多个搜索服务，直到有一个返回结果
+params:
+  - name: max_results
+    label: 最大结果数
+    type: number
+    default: 5
+    required: false
