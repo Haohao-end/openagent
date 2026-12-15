@@ -12,7 +12,9 @@ import { SUPPORTED_LOCALES } from '@/i18n/locale'
  *  - 18 flat webApp.* keys consumed by IndexView.vue / use-web-app.ts
  *  - 5 forbidden keys consumed by ForbiddenView.vue
  *  - 5 notFound keys consumed by NotFoundView.vue
- *  = 33 unique keys × 7 locales = 231 assertions
+ *  - 4 runtime keys consumed by MessageTraceModal.vue / LoginForm.vue /
+ *    PreviewDebugChat.vue / FeedbackModal.vue
+ *  = 37 unique keys × 7 locales
  */
 describe('i18n real-call contract (source-extracted keys)', () => {
   const OAUTH_KEYS = [
@@ -63,10 +65,18 @@ describe('i18n real-call contract (source-extracted keys)', () => {
 
   const CONTRACT_KEYS = [...OAUTH_KEYS, ...WEBAPP_KEYS, ...FORBIDDEN_KEYS, ...NOT_FOUND_KEYS] as const
 
+  // Keys invoked by components/views that were missing from every locale
+  const RUNTIME_KEYS = [
+    'authForm.resetPassword',
+    'chat.messageTrace.loadFailed',
+    'appStudio.debug.stopResponse',
+    'common.actions.submit',
+  ] as const
+
   it('every source-extracted contract key resolves to a localized string in all locales', () => {
     for (const locale of SUPPORTED_LOCALES) {
       const i18n = createTestI18n(locale)
-      for (const key of CONTRACT_KEYS) {
+      for (const key of [...CONTRACT_KEYS, ...RUNTIME_KEYS]) {
         expect(i18n.global.te(key), `${locale}:${key} should exist`).toBe(true)
         const value = i18n.global.t(key)
         expect(value).not.toBe(key)

@@ -45,6 +45,7 @@ export default {
       passwordRequired: '密碼不能為空',
       login: '登入',
       noAccount: '沒有帳號？',
+      resetPassword: '重設密碼',
     },
     auth: {
     oauth: {
@@ -147,7 +148,7 @@ export default {
             search: '搜尋',
             sendCode: '傳送驗證碼',
             resendInSeconds: '{count}秒後重新發送',
-            submit: 'submit',
+            submit: '提交',
         },
         status: {
             noRecord: '目前沒有記錄',
@@ -1314,6 +1315,7 @@ export default {
             observation: '觀測結果',
             toolInput: '工具參數',
             noSpans: '目前沒有軌跡跨度資訊',
+            loadFailed: '載入訊息追蹤失敗',
         },
         compareMessages: {
             title: '訊息對比',
@@ -1617,6 +1619,7 @@ export default {
             recordingStarted: '開始錄音',
             recordingFailed: '錄音失敗',
             audioToTextSuccess: '語音轉文字成功',
+            stopResponse: '停止回應',
         },
         analysis: {
             loadFailed: '載入應用程式分析失敗，請稍後重試',

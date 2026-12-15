@@ -45,6 +45,7 @@ export default {
     passwordRequired: 'アカウントパスワードは必須です',
     login: 'ログイン',
     noAccount: 'アカウントをお持ちでない方',
+    resetPassword: 'パスワードをリセット',
   },
   auth: {
     oauth: {
@@ -147,7 +148,7 @@ export default {
       search: '検索',
       sendCode: 'コードを送信',
       resendInSeconds: '{count}秒後に再送信',
-      submit: 'submit',
+      submit: '送信',
     },
     status: {
       noRecord: '記録なし',
@@ -1337,6 +1338,7 @@ export default {
       observation: '観測',
       toolInput: 'ツール入力',
       noSpans: 'スパン実行データがありません',
+      loadFailed: 'メッセージトレースの読み込みに失敗しました',
     },
     compareMessages: {
       title: 'メッセージ比較',
@@ -1645,6 +1647,7 @@ export default {
       recordingStarted: '録音を開始しました',
       recordingFailed: '録音に失敗しました',
       audioToTextSuccess: '音声からテキストに変換しました',
+      stopResponse: '応答を停止',
     },
     analysis: {
       loadFailed: 'アプリ分析の読み込みに失敗しました。後でもう一度お試しください。',

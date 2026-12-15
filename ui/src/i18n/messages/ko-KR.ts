@@ -45,6 +45,7 @@ export default {
     passwordRequired: '계정 비밀번호는 필수입니다',
     login: '로그인',
     noAccount: '계정이 없으신가요?',
+    resetPassword: '비밀번호 재설정',
   },
   auth: {
     oauth: {
@@ -147,7 +148,7 @@ export default {
       search: '검색',
       sendCode: '코드 전송',
       resendInSeconds: '{count}초 후 재전송',
-      submit: 'submit',
+      submit: '제출',
     },
     status: {
       noRecord: '기록 없음',
@@ -1334,6 +1335,7 @@ export default {
       observation: '관측',
       toolInput: '도구 입력',
       noSpans: '스팬 실행 데이터가 없습니다',
+      loadFailed: '메시지 추적을 불러오지 못했습니다',
     },
     compareMessages: {
       title: '메시지 비교',
@@ -1642,6 +1644,7 @@ export default {
       recordingStarted: '녹음 시작',
       recordingFailed: '녹음 실패',
       audioToTextSuccess: '음성이 텍스트로 변환되었습니다',
+      stopResponse: '응답 중지',
     },
     analysis: {
       loadFailed: '앱 분석 로드에 실패했습니다. 나중에 다시 시도해 주세요.',

@@ -45,6 +45,7 @@ export default {
     passwordRequired: 'Password cannot be empty',
     login: 'Log In',
     noAccount: 'No account? Sign up',
+    resetPassword: 'Reset password',
   },
   auth: {
     oauth: {
@@ -147,7 +148,7 @@ export default {
       search: 'Search',
       sendCode: 'Send Code',
       resendInSeconds: 'Resend in {count}s',
-      submit: 'submit',
+      submit: 'Submit',
     },
     status: {
       noRecord: 'No record',
@@ -1327,6 +1328,7 @@ export default {
       observation: 'Observation',
       toolInput: 'Tool Input',
       noSpans: 'No span execution data available',
+      loadFailed: 'Failed to load the message trace',
     },
     compareMessages: {
       title: 'Compare Messages',
@@ -1634,6 +1636,7 @@ export default {
       recordingStarted: 'Recording started',
       recordingFailed: 'Recording failed',
       audioToTextSuccess: 'Speech converted to text',
+      stopResponse: 'Stop response',
     },
     analysis: {
       loadFailed: 'Failed to load app analytics. Please try again later.',

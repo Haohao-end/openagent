@@ -45,6 +45,7 @@ export default {
     passwordRequired: '密码不能为空',
     login: '登录',
     noAccount: '没有账号？',
+    resetPassword: '重置密码',
   },
   auth: {
     oauth: {
@@ -1309,6 +1310,7 @@ export default {
       observation: '观测结果',
       toolInput: '工具参数',
       noSpans: '暂无轨迹跨度信息',
+      loadFailed: '加载消息追踪失败',
     },
     compareMessages: {
       title: '消息对比',
@@ -1615,6 +1617,7 @@ export default {
       recordingStarted: '开始录音',
       recordingFailed: '录音失败',
       audioToTextSuccess: '语音转文本成功',
+      stopResponse: '停止响应',
     },
     analysis: {
       loadFailed: '加载应用分析失败，请稍后重试',
