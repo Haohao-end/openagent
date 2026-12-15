@@ -54,6 +54,13 @@
   background: "#F3F4F6"
   category: search
   created_at: 1740700000
+- name: webrouter
+  label: WebRouter
+  description: 无需API密钥的网页搜索，依次尝试多个搜索服务，直到有一个返回结果
+  icon: icon.svg
+  background: "#EFF6FF"
+  category: search
+  created_at: 1797206400
 - name: stability
   label: Stability AI
   description: Stable Diffusion图像生成工具
