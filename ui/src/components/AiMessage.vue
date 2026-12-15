@@ -44,6 +44,7 @@ const props = defineProps({
     required: true,
   },
   enable_text_to_speech: { type: Boolean, default: false, required: false },
+  enable_message_actions: { type: Boolean, default: true, required: false },
   message_id: { type: String, default: '', required: false },
   answer: { type: String, default: '', required: true },
   answer_parts: {
@@ -363,12 +364,12 @@ const handleMarkdownClick = async (event: MouseEvent) => {
           <!-- 播放音频&暂停播放 -->
           <div class="flex items-center gap-2">
             <icon-search
-              v-if="props.message_id"
+              v-if="props.message_id && props.enable_message_actions"
               :class="actionIconClass"
               @click="handleViewTrace"
             />
             <icon-sync
-              v-if="props.message_id"
+              v-if="props.message_id && props.enable_message_actions"
               :class="actionIconClass"
               @click="handleCompare"
             />

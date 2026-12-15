@@ -20,6 +20,8 @@ import {
 } from '@/hooks/use-web-app'
 import { uploadImage } from '@/services/upload-file'
 import { useAccountStore } from '@/stores/account'
+import { useCredentialStore } from '@/stores/credential'
+import { isCredentialLoggedIn } from '@/utils/auth'
 import { Message } from '@arco-design/web-vue'
 import { useI18n } from 'vue-i18n'
 import AudioRecorder from 'js-audio-recorder'
@@ -93,16 +95,20 @@ const userStoppedWebAppStreams = new WeakSet<AbortSignal>()
 const scroller = ref<ScrollerLike | null>(null)
 const scrollHeight = ref(0)
 
+const accountStore = useAccountStore()
+const credentialStore = useCredentialStore()
+const isLoggedIn = computed(() => isCredentialLoggedIn(credentialStore.credential))
+
 const handleViewTrace = (message_id: string) => {
+  if (!isLoggedIn.value) return
   messageTraceModalRef.value?.open(message_id)
 }
 
 const handleCompareMessages = (message_id: string) => {
+  if (!isLoggedIn.value) return
   compareMessagesModalRef.value?.open(message_id)
 }
 
-
-const accountStore = useAccountStore()
 const { loading: getWebAppLoading, web_app, loadWebApp } = useGetWebApp()
 const {
   loading: getWebAppConversationsLoading,
@@ -201,6 +207,7 @@ const saveScrollHeight = () => {
 
 // 4.定义修改指定状态处理器
 const changeIsPinned = async (idx: number, origin_is_pinned: boolean) => {
+  if (!isLoggedIn.value) return
   // 3.1 根据idx提取数据
   const conversation = origin_is_pinned
     ? pinned_conversations.value[idx]
@@ -220,6 +227,7 @@ const changeIsPinned = async (idx: number, origin_is_pinned: boolean) => {
 
 // 5.定义修改会话名字处理器
 const updateName = (idx: number, origin_is_pinned: boolean) => {
+  if (!isLoggedIn.value) return
   // 4.1 根据idx提取数据
   const conversation = origin_is_pinned
     ? pinned_conversations.value[idx]
@@ -247,6 +255,7 @@ const successUpdateNameCallback = (conversation_id: string, conversation_name: s
 
 // 7.定义删除回话处理器
 const deleteConversation = async (idx: number, origin_is_pinned: boolean) => {
+  if (!isLoggedIn.value) return
   // 6.1 根据idx提取数据
   const conversation = origin_is_pinned
     ? pinned_conversations.value[idx]
@@ -289,10 +298,15 @@ const restoreScrollPosition = () => {
 const handleScroll = async (event: UIEvent) => {
   const { scrollTop } = event.target as HTMLElement
   if (scrollTop <= 0 && !webAppChatLoading.value) {
+    if (!isLoggedIn.value) return
     const currentConversation = conversation.value
     if (!currentConversation?.id) return
     saveScrollHeight()
-    await loadConversationMessagesWithPage(currentConversation.id, false)
+    try {
+      await loadConversationMessagesWithPage(currentConversation.id, false)
+    } catch {
+      return
+    }
     await nextTick()
     restoreScrollPosition()
   }
@@ -437,18 +451,27 @@ const handleSubmit = async () => {
       }
     }
     // 11.16 判断是否开启建议问题生成，如果开启了则发起api请求获取数据
-    if (web_app.value?.app_config?.suggested_after_answer.enable && message_id.value) {
-      handleGenerateSuggestedQuestions(message_id.value)
+    if (
+      isLoggedIn.value &&
+      web_app.value?.app_config?.suggested_after_answer.enable &&
+      message_id.value
+    ) {
+      handleGenerateSuggestedQuestions(message_id.value).catch(() => {
+        // 建议问题接口失败不影响主对话结果
+      })
       setTimeout(() => scroller.value?.scrollToBottom?.(), 100)
     }
 
     // 11.17 判断是否自动播放
     if (
+      isLoggedIn.value &&
       web_app.value?.app_config?.text_to_speech.enable &&
       web_app.value?.app_config?.text_to_speech.auto_play &&
       message_id.value
     ) {
-      startAudioStream(message_id.value)
+      startAudioStream(message_id.value).catch(() => {
+        // 自动播放失败不影响主对话结果
+      })
     }
   }
 }
@@ -498,6 +521,7 @@ const handleSubmitQuestion = async (question: string) => {
 
 // 16.开始录音处理器
 const handleStartRecord = async () => {
+  if (!isLoggedIn.value) return
   // 10.1 创建AudioRecorder
   recorder = new AudioRecorder()
 
@@ -514,6 +538,7 @@ const handleStartRecord = async () => {
 
 // 17.停止录音处理器
 const handleStopRecord = async () => {
+  if (!isLoggedIn.value) return
   if (recorder) {
     try {
       // 11.1 等待录音停止并获取录音数据
@@ -547,7 +572,17 @@ watch(
       // 15.2 点击了新会话，将消息清空
       messages.value = []
     } else if (newValue !== '') {
-      await loadConversationMessagesWithPage(newValue, true)
+      if (!isLoggedIn.value) {
+        if (messages.value[0]?.conversation_id !== newValue) {
+          messages.value = []
+        }
+        return
+      }
+      try {
+        await loadConversationMessagesWithPage(newValue, true)
+      } catch {
+        return
+      }
       await nextTick(() => {
         // 15.4 确保在视图更新完成后执行滚动操作
         scroller.value?.scrollToBottom?.()
@@ -631,7 +666,7 @@ onUnmounted(() => {
             >
               <icon-message class="flex-shrink-0" />
               <div class="flex-1 line-clamp-1 break-all">{{ conversation.name }}</div>
-              <a-dropdown position="br">
+              <a-dropdown v-if="isLoggedIn" position="br">
                 <a-button
                   size="mini"
                   type="text"
@@ -692,7 +727,7 @@ onUnmounted(() => {
             >
               <icon-message class="flex-shrink-0" />
               <div class="flex-1 line-clamp-1 break-all">{{ conversation.name }}</div>
-              <a-dropdown position="br">
+              <a-dropdown v-if="isLoggedIn" position="br">
                 <a-button
                   size="mini"
                   type="text"
@@ -771,7 +806,8 @@ onUnmounted(() => {
                 />
                 <ai-message
                   :message_id="item.id"
-                  :enable_text_to_speech="web_app?.app_config?.text_to_speech?.enable"
+                  :enable_text_to_speech="isLoggedIn && web_app?.app_config?.text_to_speech?.enable"
+                  :enable_message_actions="isLoggedIn"
                   :agent_thoughts="item.agent_thoughts"
                   :callable_trace_events="item.callable_trace_events || []"
                   :answer="item.answer"
@@ -850,8 +886,8 @@ onUnmounted(() => {
             :file-input-ref-setter="setFileInputRef"
             :image-urls="image_urls"
             :show-image-previews="true"
-            :show-upload-button="true"
-            :show-voice-button="can_speech_to_text"
+            :show-upload-button="isLoggedIn"
+            :show-voice-button="isLoggedIn && can_speech_to_text"
             :show-deep-thinking-toggle="true"
             :upload-loading="uploadFileLoading"
             :submit-loading="webAppChatLoading"
