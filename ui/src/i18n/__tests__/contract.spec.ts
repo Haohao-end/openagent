@@ -70,6 +70,7 @@ describe('i18n real-call contract (source-extracted keys)', () => {
         expect(i18n.global.te(key), `${locale}:${key} should exist`).toBe(true)
         const value = i18n.global.t(key)
         expect(value).not.toBe(key)
+        expect(value).not.toBe(key.split('.').pop())
         expect(value.trim().length).toBeGreaterThan(0)
       }
     }
