@@ -21,6 +21,7 @@ const SettingModal = defineAsyncComponent(
 )
 
 // 1.定义页面所需数据
+const settingModalMounted = ref(false)
 const settingModalVisible = ref(false)
 const settingModalInitialTab = ref<'profile' | 'security' | 'bindings' | 'devices' | 'language'>(
   'profile',
@@ -47,6 +48,11 @@ const isSearchActive = computed(() => route.path === '/search')
 const openLoginModal = (redirect = '') => {
   loginRedirectPath.value = redirect
   loginModalVisible.value = true
+}
+
+const openSettingModal = () => {
+  settingModalMounted.value = true
+  settingModalVisible.value = true
 }
 
 const goHomeAndOpenLogin = () => {
@@ -178,7 +184,7 @@ const openSettingsFromRoute = () => {
   } else {
     settingModalInitialTab.value = 'profile'
   }
-  settingModalVisible.value = true
+  openSettingModal()
 
   const oauthResultRaw = sessionStorage.getItem(OAUTH_RESULT_STORAGE_KEY)
   if (!oauthResultRaw) return
@@ -370,7 +376,7 @@ watch(settingModalVisible, async (visible) => {
               </div>
             </div>
             <template #content>
-              <a-doption @click="settingModalVisible = true">
+              <a-doption @click="openSettingModal">
                 <template #icon>
                   <icon-settings />
                 </template>
@@ -410,8 +416,12 @@ watch(settingModalVisible, async (visible) => {
       </router-view>
     </a-layout-content>
     <login-modal v-model:visible="loginModalVisible" @success="handleLoginSuccess" />
-    <!-- 设置模态窗 -->
-    <setting-modal v-model:visible="settingModalVisible" :initial-tab="settingModalInitialTab" />
+    <!-- 设置模态窗：首次打开时才加载，避免所有页面预加载设置模块 -->
+    <setting-modal
+      v-if="settingModalMounted"
+      v-model:visible="settingModalVisible"
+      :initial-tab="settingModalInitialTab"
+    />
     <!-- 最近对话全局 Popover -->
     <recent-conversations-global-popover
       v-if="popoverVisible && popoverData"
