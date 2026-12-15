@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
   handleAudioToText: vi.fn().mockResolvedValue(undefined),
   audioSuccess: vi.fn(),
   audioText: { value: '' },
+  isLoggedIn: { value: true },
 }))
 
 vi.mock('vue-router', async (importOriginal) => {
@@ -49,6 +50,19 @@ vi.mock('@/stores/account', () => ({
       avatar: '',
     },
   }),
+}))
+
+vi.mock('@/stores/credential', () => ({
+  useCredentialStore: () => ({
+    credential: {
+      access_token: 'test-token',
+      expire_at: 4102444800,
+    },
+  }),
+}))
+
+vi.mock('@/utils/auth', () => ({
+  isCredentialLoggedIn: () => mocks.isLoggedIn.value,
 }))
 
 vi.mock('@/hooks/use-chat-query-input', async () => {
@@ -177,6 +191,7 @@ const chatComposerStub = defineComponent({
     modelValue: { type: String, default: '' },
     deepThinkingEnabled: { type: Boolean, default: false },
     showUploadButton: { type: Boolean, default: false },
+    showVoiceButton: { type: Boolean, default: false },
     showImagePreviews: { type: Boolean, default: false },
     uploadDisabled: { type: Boolean, default: false },
   },
@@ -258,7 +273,19 @@ describe('web-app chat submit failure', () => {
       mocks.state.unpinnedConversations.value = []
     }
     mocks.audioText.value = ''
+    mocks.isLoggedIn.value = true
     mocks.handleWebAppChat.mockRejectedValue(new Error('网络异常'))
+    mocks.state.webApp!.value = {
+      name: '测试机器人',
+      icon: '',
+      app_config: {
+        features: [],
+        speech_to_text: { enable: false },
+        suggested_after_answer: { enable: false },
+        text_to_speech: { enable: false, auto_play: false },
+        opening_questions: [],
+      },
+    }
   })
 
   it('removes temporary blank message when chat request fails', async () => {
@@ -514,6 +541,62 @@ describe('web-app chat submit failure', () => {
     expect(mocks.state.messages?.value[0].answer).toBe('partial answer')
     expect(mocks.state.unpinnedConversations?.value[0].id).toBe('conversation-1')
     expect(setupState.selectedConversation).toBe('conversation-1')
+    wrapper.unmount()
+  })
+
+  it('hides authenticated-only controls and skips protected requests for guest visitors', async () => {
+    mocks.isLoggedIn.value = false
+    mocks.state.webApp!.value = {
+      name: '测试机器人',
+      icon: '',
+      app_config: {
+        features: [],
+        speech_to_text: { enable: true },
+        suggested_after_answer: { enable: true },
+        text_to_speech: { enable: true, auto_play: true },
+        opening_questions: [],
+      },
+    }
+    mocks.handleWebAppChat.mockImplementationOnce(async (_token, _request, onEvent) => {
+      onEvent({
+        event: 'agent_message',
+        data: {
+          id: 'event-1',
+          event: 'agent_message',
+          message_id: 'message-1',
+          task_id: 'task-1',
+          conversation_id: 'conversation-1',
+          thought: 'guest answer',
+        },
+      })
+    })
+
+    const wrapper = mountView()
+    await flushPromises()
+
+    const composer = wrapper.getComponent(chatComposerStub)
+    expect(composer.props('showUploadButton')).toBe(false)
+    expect(composer.props('showVoiceButton')).toBe(false)
+
+    const setupState = (wrapper.vm.$ as any).setupState
+    await expect(setupState.changeIsPinned(0, true)).resolves.toBeUndefined()
+    await expect(setupState.deleteConversation(0, true)).resolves.toBeUndefined()
+    expect(mocks.handleUpdateConversationIsPinned).not.toHaveBeenCalled()
+    expect(mocks.handleDeleteConversation).not.toHaveBeenCalled()
+
+    mocks.state.query!.value = 'hello'
+    await setupState.handleSubmit()
+    await flushPromises()
+
+    expect(mocks.handleWebAppChat).toHaveBeenCalledTimes(1)
+    expect(mocks.state.messages!.value[0].answer).toBe('guest answer')
+    expect(mocks.handleGenerateSuggestedQuestions).not.toHaveBeenCalled()
+    expect(mocks.startAudioStream).not.toHaveBeenCalled()
+
+    await setupState.changeConversation('conversation-2')
+    await flushPromises()
+    expect(mocks.loadConversationMessagesWithPage).not.toHaveBeenCalled()
+    expect(mocks.state.messages!.value).toEqual([])
     wrapper.unmount()
   })
 
