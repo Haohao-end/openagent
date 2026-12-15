@@ -45,6 +45,7 @@ export default {
     passwordRequired: 'Kontokennwort ist erforderlich',
     login: 'Anmelden',
     noAccount: 'Kein Konto?',
+    resetPassword: 'Passwort zurücksetzen',
   },
   auth: {
     oauth: {
@@ -147,7 +148,7 @@ export default {
       search: 'Suchen',
       sendCode: 'Code senden',
       resendInSeconds: 'In {count}s erneut senden',
-      submit: 'submit',
+      submit: 'Senden',
     },
     status: {
       noRecord: 'Kein Eintrag',
@@ -1327,6 +1328,7 @@ export default {
       observation: 'Beobachtung',
       toolInput: 'Tool-Eingabe',
       noSpans: 'Keine Ausführungs-Spannen-Daten verfügbar',
+      loadFailed: 'Nachrichten-Trace konnte nicht geladen werden',
     },
     compareMessages: {
       title: 'Nachrichten vergleichen',
@@ -1634,6 +1636,7 @@ export default {
       recordingStarted: 'Aufnahme gestartet',
       recordingFailed: 'Aufnahme fehlgeschlagen',
       audioToTextSuccess: 'Sprache wurde in Text umgewandelt',
+      stopResponse: 'Antwort stoppen',
     },
     analysis: {
       loadFailed: 'App-Analytics konnten nicht geladen werden. Bitte versuchen Sie es später erneut.',

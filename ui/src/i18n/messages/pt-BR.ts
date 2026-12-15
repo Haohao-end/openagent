@@ -45,6 +45,7 @@ export default {
       passwordRequired: 'A senha não pode estar vazia',
       login: 'Entrar',
       noAccount: 'Não tem conta? Cadastre-se',
+      resetPassword: 'Redefinir senha',
     },
     auth: {
       oauth: {
@@ -147,7 +148,7 @@ export default {
             search: 'Pesquisa',
             sendCode: 'Enviar código',
             resendInSeconds: 'Reenviar em {count}s',
-            submit: 'submit',
+            submit: 'Enviar',
         },
         status: {
             noRecord: 'Nenhum registro',
@@ -1314,6 +1315,7 @@ export default {
             observation: 'Observação',
             toolInput: 'Entrada da Ferramenta',
             noSpans: 'Nenhum dado de execução disponível',
+            loadFailed: 'Falha ao carregar o rastreamento da mensagem',
         },
         compareMessages: {
             title: 'Comparar mensagens',
@@ -1617,6 +1619,7 @@ export default {
             recordingStarted: 'Gravação iniciada',
             recordingFailed: 'Falha na gravação. Verifique as permissões do microfone e tente novamente.',
             audioToTextSuccess: 'Áudio convertido em texto',
+            stopResponse: 'Parar resposta',
         },
         analysis: {
             loadFailed: 'Falha ao carregar as métricas do aplicativo. Tente novamente mais tarde.',
