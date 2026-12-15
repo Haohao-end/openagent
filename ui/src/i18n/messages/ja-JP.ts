@@ -87,11 +87,6 @@ export default {
       sendCodeFailed: '認証コードの送信に失敗しました。しばらくしてから再試行してください',
       strongPasswordRule: 'パスワードには少なくとも1文字の英字と数字を含め、8～16文字にしてください',
       verificationCodeSendFailed: '認証コードの送信に失敗しました。しばらくしてから再試行してください',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'AIアシスタントのホームに戻る',
         description: 'このページにアクセスする権限がありません',

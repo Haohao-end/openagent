@@ -87,11 +87,6 @@ export default {
         sendCodeFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
         strongPasswordRule: 'A senha deve conter pelo menos uma letra e um número, com comprimento entre 8 e 16 caracteres',
         verificationCodeSendFailed: 'Falha ao enviar o código de verificação. Tente novamente mais tarde',
-        authorizeFailed: '{error}',
-        noCode: 'noCode',
-        authorizeLoginFailed: 'authorizeLoginFailed',
-        loggingIn: 'loggingIn',
-        backToLogin: 'backToLogin',
         forbidden: {
           aiAgentHome: 'Voltar para a página principal do assistente AI',
           description: 'Você não tem permissão para acessar esta página',

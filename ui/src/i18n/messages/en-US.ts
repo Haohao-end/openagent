@@ -87,11 +87,6 @@ export default {
       sendCodeFailed: 'Failed to send verification code, please try again later',
       strongPasswordRule: 'Password must contain at least one letter and one digit, with a length of 8-16',
       verificationCodeSendFailed: 'Failed to send verification code, please try again later',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'Return to AI assistant home',
         description: 'You do not have permission to access this page',
