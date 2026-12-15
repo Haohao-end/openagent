@@ -101,11 +101,6 @@ export default {
       sendCodeFailed: '发送验证码失败，请稍后重试',
       strongPasswordRule: '密码最少包含一个字母、一个数字，并且长度在8~16',
       verificationCodeSendFailed: '验证码发送失败，请稍后重试',
-      authorizeFailed: '第三方授权失败: {error}',
-      noCode: '未获取到授权码(code)，请返回登录页重试',
-      authorizeLoginFailed: '第三方授权登录失败，请重试',
-      loggingIn: '第三方授权登录中...',
-      backToLogin: '返回首页登录',
     },
   },
   passwordResetForm: {

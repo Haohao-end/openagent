@@ -87,11 +87,6 @@ export default {
         sendCodeFailed: '發送驗證碼失敗，請稍後重試',
         strongPasswordRule: '密碼最少包含一個字母、一個數字，並且長度在8~16',
         verificationCodeSendFailed: '驗證碼發送失敗，請稍後重試',
-        authorizeFailed: '{error}',
-        noCode: 'noCode',
-        authorizeLoginFailed: 'authorizeLoginFailed',
-        loggingIn: 'loggingIn',
-        backToLogin: 'backToLogin',
         forbidden: {
           aiAgentHome: '返回AI助手主页',
           description: '您沒有權限訪問此頁面',

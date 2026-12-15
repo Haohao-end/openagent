@@ -87,11 +87,6 @@ export default {
       sendCodeFailed: '인증 코드 발송에 실패했습니다. 나중에 다시 시도하세요',
       strongPasswordRule: '비밀번호에는 최소 1개의 영문자와 숫자를 포함하여 8~16자로 설정하세요',
       verificationCodeSendFailed: '인증 코드 발송에 실패했습니다. 나중에 다시 시도하세요',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'AI 어시스턴트 홈으로 돌아가기',
         description: '이 페이지에 접근할 권한이 없습니다',

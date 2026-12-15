@@ -87,11 +87,6 @@ export default {
       sendCodeFailed: 'Verifizierungscode konnte nicht gesendet werden. Bitte versuchen Sie es später erneut',
       strongPasswordRule: 'Das Passwort muss mindestens einen Buchstaben und eine Zahl enthalten und 8–16 Zeichen lang sein',
       verificationCodeSendFailed: 'Verifizierungscode konnte nicht gesendet werden. Bitte versuchen Sie es später erneut',
-      authorizeFailed: '{error}',
-      noCode: 'noCode',
-      authorizeLoginFailed: 'authorizeLoginFailed',
-      loggingIn: 'loggingIn',
-      backToLogin: 'backToLogin',
       forbidden: {
         aiAgentHome: 'Zurück zur AI-Assistent-Homepage',
         description: 'Sie haben keine Berechtigung, diese Seite aufzurufen',
