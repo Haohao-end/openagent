@@ -2269,6 +2269,7 @@ export default {
     },
     debug: {
       emptyQuery: '用户提问不能为空',
+      pendingQuery: '上一次提问还未结束，请稍等',
       imageInputUnsupported: '当前公共应用预览链路暂不支持图片输入，请移除图片后重试',
       sendFailed: '发送消息失败',
       uploadDisabled: '当前公共应用预览链路暂不支持图片输入',

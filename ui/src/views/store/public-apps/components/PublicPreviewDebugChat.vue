@@ -215,6 +215,10 @@ const handleSubmit = async () => {
     return
   }
 
+  if (loading.value) {
+    Message.warning(t('publicApps.debug.pendingQuery'))
+    return
+  }
   const currentMessage = createStreamMessage(currentQuery)
   messages.value.unshift(currentMessage)
   await nextTick()

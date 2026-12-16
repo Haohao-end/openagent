@@ -2268,6 +2268,7 @@ export default {
         },
         debug: {
             emptyQuery: '使用者提問不能為空',
+            pendingQuery: '上一次提問還未結束，請稍等',
             imageInputUnsupported: '目前公共應用程式預覽鏈路暫不支援圖片輸入，請移除圖片後重試',
             sendFailed: '傳送訊息失敗',
             uploadDisabled: '目前公共應用程式預覽鏈路暫不支援圖片輸入',

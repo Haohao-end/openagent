@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   }),
   sendPublicAppA2aMessage: vi.fn().mockResolvedValue(undefined),
   messageError: vi.fn(),
+  messageWarning: vi.fn(),
   scrollToBottom: vi.fn(),
   triggerFileInput: vi.fn(),
   handleFileChange: vi.fn(),
@@ -83,7 +84,7 @@ vi.mock('@arco-design/web-vue', () => ({
   Message: {
     error: mocks.messageError,
     success: vi.fn(),
-    warning: vi.fn(),
+    warning: mocks.messageWarning,
   },
 }))
 
@@ -331,6 +332,23 @@ describe('PublicPreviewDebugChat', () => {
     remounted.unmount()
     await flushPromises()
     expect(mocks.sendPublicAppA2aMessage).toHaveBeenCalledTimes(sends)
+  })
+
+  it('ignores a second submit while a question stream is still running', async () => {
+    const wrapper = mountPreview()
+    await flushPromises()
+    const stream = beginStream(wrapper, 'first question')
+    await flushPromises()
+
+    mocks.queryRef!.value = 'second question'
+    wrapper.getComponent(chatComposerStub).vm.$emit('submit')
+    await flushPromises()
+
+    expect(mocks.sendPublicAppA2aMessage).toHaveBeenCalledTimes(1)
+    expect(mocks.messageWarning).toHaveBeenCalledWith('publicApps.debug.pendingQuery')
+    expect(mocks.queryRef!.value).toBe('second question')
+    stream.finish()
+    await flushPromises()
   })
 
   it('does not let a stale failure clear the replacement session loading state', async () => {

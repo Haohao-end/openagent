@@ -2330,6 +2330,7 @@ export default {
     },
     debug: {
       emptyQuery: '질문을 입력해 주세요',
+      pendingQuery: '이전 질문이 아직 실행 중입니다. 잠시 기다려 주세요.',
       imageInputUnsupported:
         '공개 앱 미리보기에서는 이미지 입력이 지원되지 않습니다. 이미지를 제거하고 다시 시도해 주세요.',
       sendFailed: '메시지 전송에 실패했습니다',
