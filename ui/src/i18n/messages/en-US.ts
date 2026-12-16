@@ -2289,6 +2289,7 @@ export default {
     },
     debug: {
       emptyQuery: 'Please enter a question',
+      pendingQuery: 'The previous question is still running. Please wait.',
       imageInputUnsupported: 'Image input is not supported in public app preview. Remove the image and try again.',
       sendFailed: 'Failed to send message',
       uploadDisabled: 'Image input is not supported in public app preview',

@@ -2268,6 +2268,7 @@ export default {
         },
         debug: {
             emptyQuery: 'Digite uma pergunta',
+            pendingQuery: 'A pergunta anterior ainda está em execução. Aguarde.',
             imageInputUnsupported: 'A visualização do aplicativo público não aceita imagens como entrada. Remova a imagem e tente novamente.',
             sendFailed: 'Falha ao enviar mensagem',
             uploadDisabled: 'A visualização do aplicativo público não aceita imagens como entrada',

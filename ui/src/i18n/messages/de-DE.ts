@@ -2289,6 +2289,7 @@ export default {
     },
     debug: {
       emptyQuery: 'Bitte geben Sie eine Frage ein',
+      pendingQuery: 'Die vorherige Frage läuft noch. Bitte warten Sie.',
       imageInputUnsupported: 'Bildeingabe wird in der öffentlichen App-Vorschau nicht unterstützt. Entfernen Sie das Bild und versuchen Sie es erneut.',
       sendFailed: 'Nachricht konnte nicht gesendet werden',
       uploadDisabled: 'Bildeingabe wird in der öffentlichen App-Vorschau nicht unterstützt',

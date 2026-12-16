@@ -2333,6 +2333,7 @@ export default {
     },
     debug: {
       emptyQuery: '質問を入力してください',
+      pendingQuery: '前回の質問はまだ実行中です。お待ちください。',
       imageInputUnsupported:
         '公開アプリプレビューでは画像入力はサポートされていません。画像を削除して再試行してください。',
       sendFailed: 'メッセージの送信中に失敗しました',
