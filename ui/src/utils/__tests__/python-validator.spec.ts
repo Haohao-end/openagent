@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { validatePythonSyntax, checkCodeQuality } from '@/utils/python-validator'
+import { i18n } from '@/i18n'
 
 describe('Python Validator', () => {
   describe('validatePythonSyntax', () => {
@@ -95,6 +96,27 @@ return {}`
 
       const suggestions = checkCodeQuality(code)
       expect(suggestions.some(s => s.message.includes('建议添加异常处理（try-except）以处理类型转换错误'))).toBe(true)
+    })
+  })
+
+  describe('localization', () => {
+    it('localizes validation messages for en-US', () => {
+      const previousLocale = i18n.global.locale.value
+      i18n.global.locale.value = 'en-US'
+      try {
+        const result = validatePythonSyntax('def main():\nreturn {}')
+        expect(result.errors.some(e => e.message.includes('main(params)'))).toBe(true)
+        expect(result.errors.some(e => e.message.includes('IndentationError: Expected an indented block'))).toBe(true)
+        expect(result.warnings.some(w => w.message.includes('PEP 8: Indentation should be 4 spaces'))).toBe(false)
+
+        const spaced = validatePythonSyntax('def main(params):\n  return {}')
+        expect(spaced.warnings.some(w => w.message.includes('PEP 8: Indentation should be 4 spaces'))).toBe(true)
+
+        const suggestions = checkCodeQuality("def main(params):\n    x = params['x']\n    return {'result': x}")
+        expect(suggestions.some(s => s.message.includes("params.get('key', default)"))).toBe(true)
+      } finally {
+        i18n.global.locale.value = previousLocale
+      }
     })
   })
 })
