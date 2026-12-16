@@ -211,7 +211,13 @@ class Workflow(BaseTool):
             elif node.node_type == NodeType.TOOL.value:
                 graph.add_node(
                     node_flag,
-                    WorkflowNodeRunner(node_flag, NodeClasses[NodeType.TOOL.value](node_data=node)),
+                    WorkflowNodeRunner(
+                        node_flag,
+                        NodeClasses[NodeType.TOOL.value](
+                            account_id=self._workflow_config.account_id,
+                            node_data=node,
+                        ),
+                    ),
                 )
             elif node.node_type == NodeType.HTTP_REQUEST.value:
                 graph.add_node(

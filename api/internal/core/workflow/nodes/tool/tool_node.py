@@ -1,6 +1,7 @@
 import json
 import time
 from typing import Optional, Any
+from uuid import UUID
 from pydantic import PrivateAttr
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
@@ -19,7 +20,7 @@ class ToolNode(BaseNode):
     node_data: ToolNodeData
     _tool: BaseTool = PrivateAttr(None)
 
-    def __init__(self, *args: Any, **kwargs: Any):
+    def __init__(self, *args: Any, account_id: UUID, **kwargs: Any):
         """构造函数，完成对内置工具的初始化"""
         # 1.调用父类构造函数完成数据初始化
         super().__init__(*args, **kwargs)
@@ -46,7 +47,8 @@ class ToolNode(BaseNode):
             # 6.根据传递的提供者名字+工具名字查询工具
             api_tool = db.session.query(ApiTool).filter(
                 ApiTool.provider_id == self.node_data.provider_id,
-                ApiTool.name == self.node_data.tool_id
+                ApiTool.name == self.node_data.tool_id,
+                ApiTool.account_id == account_id,
             ).one_or_none()
             if not api_tool:
                 raise NotFoundException("该API扩展插件不存在，请核实重试")

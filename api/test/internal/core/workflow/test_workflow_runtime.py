@@ -250,7 +250,7 @@ def test_workflow_conditional_branches_should_rejoin_after_selected_branch_once(
         _edge(uuid4(), ordinary_id, NodeType.LLM, join_id, NodeType.TEXT_PROCESSOR),
         _edge(uuid4(), join_id, NodeType.TEXT_PROCESSOR, end_id, NodeType.END),
     ]
-    workflow = _build_workflow_obj(SimpleNamespace(nodes=nodes, edges=edges))
+    workflow = _build_workflow_obj(SimpleNamespace(account_id=uuid4(), nodes=nodes, edges=edges))
     calls = []
 
     class _TrackingNode:
@@ -301,7 +301,7 @@ def test_workflow_conditional_terminal_join_runs_end_once(monkeypatch, condition
         _edge(uuid4(), if_else_id, NodeType.IF_ELSE, end_id, NodeType.END, "false"),
         _edge(uuid4(), join_id, NodeType.TEXT_PROCESSOR, end_id, NodeType.END),
     ]
-    workflow = _build_workflow_obj(SimpleNamespace(nodes=nodes, edges=edges))
+    workflow = _build_workflow_obj(SimpleNamespace(account_id=uuid4(), nodes=nodes, edges=edges))
     calls = []
 
     class _TrackingNode:
@@ -357,7 +357,7 @@ def test_workflow_partial_if_else_branch_routes_missing_side_to_end(
             source_handle=wired_branch,
         ),
     ]
-    workflow = _build_workflow_obj(SimpleNamespace(nodes=nodes, edges=edges))
+    workflow = _build_workflow_obj(SimpleNamespace(account_id=uuid4(), nodes=nodes, edges=edges))
 
     class _ConditionalRuntimeNode:
         def __init__(self, node_data):

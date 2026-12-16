@@ -481,7 +481,7 @@ class TestToolNode:
         )
 
         with pytest.raises(NotFoundException, match="内置插件扩展不存在"):
-            ToolNode(node_data=node_data)
+            ToolNode(account_id=uuid4(), node_data=node_data)
 
     def test_tool_node_builtin_should_json_dump_non_string_result(self, monkeypatch):
         class _BuiltinTool:
@@ -521,7 +521,7 @@ class TestToolNode:
             ],
             outputs=[VariableEntity(name="tool_output", value={"type": "generated"})],
         )
-        node = ToolNode(node_data=node_data)
+        node = ToolNode(account_id=uuid4(), node_data=node_data)
 
         result = node.invoke(_state_with_node_result(previous_result))
         output_text = result["node_results"][0].outputs["tool_output"]
@@ -567,7 +567,7 @@ class TestToolNode:
             ],
             outputs=[],
         )
-        node = ToolNode(node_data=node_data)
+        node = ToolNode(account_id=uuid4(), node_data=node_data)
 
         with pytest.raises(FailException, match="扩展插件执行失败"):
             node.invoke(_state_with_node_result(previous_result))
@@ -638,10 +638,70 @@ class TestToolNode:
             ],
             outputs=[],
         )
-        node = ToolNode(node_data=node_data)
+        node = ToolNode(account_id=uuid4(), node_data=node_data)
         result = node.invoke(_state_with_node_result(previous_result))
 
         assert result["node_results"][0].outputs["text"] == "api-result"
+
+    def test_tool_node_api_branch_should_scope_api_tool_by_account_id(
+        self, monkeypatch
+    ):
+        captured_filters = []
+
+        class _ApiProviderManager:
+            @staticmethod
+            def get_tool(_tool_entity):
+                return SimpleNamespace(invoke=lambda _payload, config=None: "api-result")
+
+        class _DbQuery:
+            @staticmethod
+            def filter(*args):
+                captured_filters.extend(args)
+                return _DbQuery()
+
+            @staticmethod
+            def one_or_none():
+                return SimpleNamespace(
+                    id=uuid4(),
+                    name="api_tool",
+                    url="https://example.com/tools/{tool_id}",
+                    method="post",
+                    description="tool-desc",
+                    provider=SimpleNamespace(headers=[]),
+                    parameters=[],
+                )
+
+        class _DB:
+            session = SimpleNamespace(query=lambda _model: _DbQuery())
+
+        class _Injector:
+            @staticmethod
+            def get(cls):
+                if cls.__name__ == "SQLAlchemy":
+                    return _DB()
+                return _ApiProviderManager()
+
+        monkeypatch.setattr("app.http.module.injector", _Injector())
+        account_id = uuid4()
+        node_data = ToolNodeData(
+            id=uuid4(),
+            node_type="tool",
+            title="tool",
+            type="api_tool",
+            provider_id="provider_a",
+            tool_id="api_tool",
+            inputs=[],
+            outputs=[],
+        )
+        ToolNode(account_id=account_id, node_data=node_data)
+
+        account_filters = [
+            expression
+            for expression in captured_filters
+            if getattr(getattr(expression, "left", None), "key", None) == "account_id"
+        ]
+        assert len(account_filters) == 1
+        assert account_filters[0].right.value == account_id
 
     def test_tool_node_api_branch_should_raise_not_found_when_api_tool_missing(
         self, monkeypatch
@@ -679,7 +739,7 @@ class TestToolNode:
         )
 
         with pytest.raises(NotFoundException, match="API扩展插件不存在"):
-            ToolNode(node_data=node_data)
+            ToolNode(account_id=uuid4(), node_data=node_data)
 
     def test_tool_node_should_fallback_text_output_when_outputs_is_empty(
         self, monkeypatch
@@ -723,7 +783,7 @@ class TestToolNode:
             outputs=[],
             meta={},
         )
-        node = ToolNode(node_data=node_data)
+        node = ToolNode(account_id=uuid4(), node_data=node_data)
 
         result = node.invoke(_state_with_node_result(previous_result))
 
