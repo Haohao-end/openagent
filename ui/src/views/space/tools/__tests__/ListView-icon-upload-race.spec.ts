@@ -5,7 +5,7 @@ import ToolListView from '../ListView.vue'
 
 const mocks = vi.hoisted(() => ({ route: null as any, imageUrl: null as any, upload: vi.fn(), providers: [] as any[], loadProvider: vi.fn(), loadProviders: vi.fn(), openapiSchemaAssistantChat: vi.fn(), validateOpenapi: vi.fn(), success: vi.fn(), error: vi.fn(), generatePreview: vi.fn() }))
 vi.mock('vue-router', () => ({ useRoute: () => mocks.route, useRouter: () => ({ replace: (target: any) => Object.assign(mocks.route, target) }) }))
-vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key, locale: { value: 'zh-CN' } }) }))
 vi.mock('@/stores/account', () => ({ useAccountStore: () => ({ account: { avatar: '', name: 'Owner' } }) }))
 vi.mock('@/utils/helper', () => ({ getUserAvatarUrl: () => '' }))
 vi.mock('@/services/ai', () => ({ openapiSchemaAssistantChat: mocks.openapiSchemaAssistantChat }))

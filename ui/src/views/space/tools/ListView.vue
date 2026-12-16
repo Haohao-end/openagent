@@ -16,11 +16,11 @@ import { type CreateApiToolProviderRequest } from '@/models/api-tool'
 import { useAccountStore } from '@/stores/account'
 import { openapiSchemaAssistantChat } from '@/services/ai'
 import moment from 'moment/moment'
-import { typeMap } from '@/config'
 import { type FileItem, Form, type ValidatedError, Message } from '@arco-design/web-vue'
 import IconUploadGenerator from '@/components/IconUploadGenerator.vue'
 import { getUserAvatarUrl } from '@/utils/helper'
 import { getErrorMessage } from '@/utils/error'
+import { getStoreTypeDisplayName, type SupportedLocale } from '@/utils/store-display'
 import { useI18n } from 'vue-i18n'
 
 type HeaderItem = {
@@ -45,7 +45,9 @@ type OpenapiToolPreview = {
 
 // 1.定义额面所需数据
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const getTypeLabel = (value: string) =>
+  getStoreTypeDisplayName(value, locale.value as SupportedLocale)
 const router = useRouter()
 const accountStore = useAccountStore()
 const form = ref<{
@@ -639,7 +641,7 @@ watch(
                   <!-- 上半部分 -->
                   <div class="flex items-center gap-2 text-xs">
                     <div class="text-gray-900 font-bold">{{ input.name }}</div>
-                    <div class="text-gray-500">{{ typeMap[input.type] }}</div>
+                    <div class="text-gray-500">{{ getTypeLabel(input.type) }}</div>
                     <div v-if="input.required" class="text-red-700">{{ t('space.tools.required') }}</div>
                   </div>
                   <!-- 参数描述信息 -->
