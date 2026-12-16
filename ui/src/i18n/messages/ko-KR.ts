@@ -81,6 +81,7 @@ export default {
       newLoginEnvironment: '새로운 로그인 환경이 감지되었습니다. 이메일 인증을 완료하세요',
       passwordsDoNotMatch: '두 비밀번호가 일치하지 않습니다',
       registerFailed: '가입에 실패했습니다. 나중에 다시 시도하세요',
+      registerCodeSent: '인증 코드가 이메일로 발송되었습니다. 메일함을 확인해 주세요',
       resetCodeSent: '이미 등록된 이메일인 경우 인증 코드가 발송되었습니다. 받으신 메일을 확인해 주세요',
       resetPasswordFailed: '비밀번호 재설정 실패. 나중에 다시 시도하세요',
       resetPasswordSuccess: '비밀번호가 성공적으로 재설정되었습니다. 새 비밀번호로 로그인하세요',

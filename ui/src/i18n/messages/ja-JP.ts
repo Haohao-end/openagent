@@ -81,6 +81,7 @@ export default {
       newLoginEnvironment: '新しいログイン環境が検出されました。メール認証を完了してください',
       passwordsDoNotMatch: '2つのパスワードが一致しません',
       registerFailed: '登録に失敗しました。しばらくしてから再試行してください',
+      registerCodeSent: '認証コードをメールアドレスに送信しました。メールをご確認ください',
       resetCodeSent: 'すでに登録されているメールアドレスの場合は、認証コードを送信していますのでご確認ください',
       resetPasswordFailed: 'パスワードのリセットに失敗しました。再試行してください',
       resetPasswordSuccess: 'パスワードのリセットに成功しました。新しいパスワードでログインしてください',
