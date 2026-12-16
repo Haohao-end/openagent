@@ -27,8 +27,8 @@ class _DummyTextReply:
         return self.content
 
 
-def _message(msg_type="text", content="hello", target="openid-1"):
-    return SimpleNamespace(type=msg_type, content=content, target=target)
+def _message(msg_type="text", content="hello", source="openid-1"):
+    return SimpleNamespace(type=msg_type, content=content, source=source, target="official-account")
 
 
 def _build_service():
@@ -253,7 +253,7 @@ class TestWechatService:
         monkeypatch.setattr(service, "update", lambda target, **kwargs: updates.append((target, kwargs)))
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -308,7 +308,7 @@ class TestWechatService:
         monkeypatch.setattr(service, "get", _get)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -354,7 +354,7 @@ class TestWechatService:
         monkeypatch.setattr(service, "get", _get)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -427,7 +427,7 @@ class TestWechatService:
         monkeypatch.setattr("internal.service.wechat_service.Thread", _FakeThread)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -497,7 +497,7 @@ class TestWechatService:
         )
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -544,7 +544,7 @@ class TestWechatService:
         monkeypatch.setattr(service, "get", _get)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -658,7 +658,7 @@ class TestWechatService:
         monkeypatch.setattr("internal.service.wechat_service.Thread", _FakeThread)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="你好", target="openid-new"),
+            lambda _data: _message(content="你好", source="openid-new"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -744,7 +744,7 @@ class TestWechatService:
         monkeypatch.setattr("internal.service.wechat_service.Thread", _FakeThread)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="你好", target="openid-1"),
+            lambda _data: _message(content="你好", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -988,7 +988,7 @@ class TestWechatService:
         ))
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -1079,7 +1079,7 @@ class TestWechatService:
         )
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -1137,7 +1137,7 @@ class TestWechatService:
         )
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="并发提问", target="openid-1"),
+            lambda _data: _message(content="并发提问", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -1240,7 +1240,7 @@ class TestWechatService:
         monkeypatch.setattr(service, "update", _update)
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -1312,7 +1312,7 @@ class TestWechatService:
         )
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
@@ -1386,7 +1386,7 @@ class TestWechatService:
         )
         monkeypatch.setattr(
             "internal.service.wechat_service.parse_message",
-            lambda _data: _message(content="1", target="openid-1"),
+            lambda _data: _message(content="1", source="openid-1"),
         )
         monkeypatch.setattr("internal.service.wechat_service.TextReply", _DummyTextReply)
 
