@@ -1315,7 +1315,7 @@ export default {
   },
   chat: {
     stream: {
-      timeoutMessage: 'Die Agent-Ausführung wurde beendet. Keine Antwort erhalten, bitte erneut versuchen.',
+      timeoutMessage: 'Die Agent-Ausführung hat das Zeitlimit überschritten. Keine Antwort erhalten, bitte erneut versuchen.',
       generatedImageName: 'Generiertes Bild',
       generatedImageNameIndexed: 'Generiertes Bild {index}',
     },
