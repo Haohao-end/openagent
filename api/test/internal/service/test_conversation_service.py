@@ -194,6 +194,60 @@ class TestConversationServiceSaveAgentThoughts:
         assert message.status == QueueEvent.ERROR.value
         assert message.error == "agent error"
 
+    def test_should_use_message_invoke_from_for_agent_thoughts(self, monkeypatch):
+        conversation = SimpleNamespace(id=uuid4(), is_new=False, name="自定义", summary="")
+        message = SimpleNamespace(
+            id=uuid4(), query="hello", answer="", invoke_from=InvokeFrom.SERVICE_API.value
+        )
+        service = _build_service(monkeypatch, conversation, message)
+        created = []
+
+        def fake_create(model, **kwargs):
+            created.append((model, kwargs))
+            return SimpleNamespace()
+
+        monkeypatch.setattr(service, "create", fake_create)
+        monkeypatch.setattr(service, "_generate_summary_and_update", lambda **_kwargs: None)
+        monkeypatch.setattr(service, "_generate_conversation_name_and_update", lambda **_kwargs: None)
+
+        service.save_agent_thoughts(
+            account_id=uuid4(),
+            app_id=uuid4(),
+            app_config={"long_term_memory": {"enable": False}},
+            conversation_id=conversation.id,
+            message_id=message.id,
+            agent_thoughts=[_build_agent_message_thought()],
+        )
+
+        assert len(created) == 1
+        assert created[0][1]["invoke_from"] == InvokeFrom.SERVICE_API.value
+
+    def test_should_fallback_to_debugger_when_message_invoke_from_missing(self, monkeypatch):
+        conversation = SimpleNamespace(id=uuid4(), is_new=False, name="自定义", summary="")
+        message = SimpleNamespace(id=uuid4(), query="hello", answer="")
+        service = _build_service(monkeypatch, conversation, message)
+        created = []
+
+        def fake_create(model, **kwargs):
+            created.append((model, kwargs))
+            return SimpleNamespace()
+
+        monkeypatch.setattr(service, "create", fake_create)
+        monkeypatch.setattr(service, "_generate_summary_and_update", lambda **_kwargs: None)
+        monkeypatch.setattr(service, "_generate_conversation_name_and_update", lambda **_kwargs: None)
+
+        service.save_agent_thoughts(
+            account_id=uuid4(),
+            app_id=uuid4(),
+            app_config={"long_term_memory": {"enable": False}},
+            conversation_id=conversation.id,
+            message_id=message.id,
+            agent_thoughts=[_build_agent_message_thought()],
+        )
+
+        assert len(created) == 1
+        assert created[0][1]["invoke_from"] == InvokeFrom.DEBUGGER.value
+
 
 class TestConversationServiceBasics:
     @pytest.fixture
