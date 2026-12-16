@@ -118,6 +118,10 @@ const updateConversationNameSuccess = (conversation_id: string, name: string) =>
   if (conv) {
     conv.name = name
   }
+  const recentConv = recentConversations.value?.find(c => c.id === conversation_id)
+  if (recentConv) {
+    recentConv.name = name
+  }
 }
 
 // 删除对话
@@ -125,6 +129,9 @@ const deleteRecentConversation = (conversation: SearchConversation) => {
   openMenuId.value = null
   handleDeleteConversation(conversation.id, async () => {
     conversations.value = conversations.value.filter(c => c.id !== conversation.id)
+    if (recentConversations.value) {
+      recentConversations.value = recentConversations.value.filter(c => c.id !== conversation.id)
+    }
   })
 }
 

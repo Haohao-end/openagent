@@ -391,4 +391,48 @@ describe('ConversationSearchView', () => {
 
  expect(scroller.scrollTop).toBe(220)
  })
+
+ it('updates recent conversation name when renaming from an empty search', async () => {
+  const recentConversations = ref([buildConversation({ id: 'conversation-1', name: 'Old name' })])
+  vi.mocked(conversationHooks.useGetRecentConversations).mockReturnValue({
+   loading: ref(false),
+   conversations: recentConversations,
+   loadRecentConversations: vi.fn().mockResolvedValue('APPLIED'),
+  } as never)
+
+  const wrapper = mountView()
+  await flushPromises()
+  ;(wrapper.vm as any).updateConversationNameSuccess('conversation-1', 'New name')
+  await nextTick()
+
+  expect(wrapper.text()).toContain('New name')
+  expect(wrapper.text()).not.toContain('Old name')
+  wrapper.unmount()
+ })
+
+ it('removes the deleted recent conversation from the empty-search list', async () => {
+  const handleDeleteConversation = vi.fn((_id: string, callback?: () => void) => callback?.())
+  const recentConversations = ref([
+   buildConversation({ id: 'conversation-1', name: 'First' }),
+   buildConversation({ id: 'conversation-2', name: 'Second' }),
+  ])
+  vi.mocked(conversationHooks.useGetRecentConversations).mockReturnValue({
+   loading: ref(false),
+   conversations: recentConversations,
+   loadRecentConversations: vi.fn().mockResolvedValue('APPLIED'),
+  } as never)
+  vi.mocked(conversationHooks.useDeleteConversation).mockReturnValue({
+   handleDeleteConversation,
+  } as never)
+
+  const wrapper = mountView()
+  await flushPromises()
+  ;(wrapper.vm as any).deleteRecentConversation(recentConversations.value[0])
+  await flushPromises()
+
+  expect(recentConversations.value.map((conversation) => conversation.id)).toEqual(['conversation-2'])
+  expect(wrapper.text()).not.toContain('First')
+  expect(wrapper.text()).toContain('Second')
+  wrapper.unmount()
+ })
 })
