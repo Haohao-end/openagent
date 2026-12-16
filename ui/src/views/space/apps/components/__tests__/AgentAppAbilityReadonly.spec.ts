@@ -116,4 +116,51 @@ describe('AgentAppAbilityReadonly', () => {
     expect(img.exists()).toBe(true)
     expect(img.attributes('src')).toBe('https://example.com/mcp.png')
   })
+
+  it('renders each ability section only once', async () => {
+    const wrapper = mount(AgentAppAbilityReadonly, {
+      props: {
+        draft_app_config: {
+          tools: [],
+          mcp_bindings: [makeBinding()],
+          mcp_tool_snapshots: [makeSnapshot()],
+          skills: [
+            {
+              label: 'Skill A',
+              name: 'skill-a',
+              source_key: 'skill-a',
+              tool_count: 2,
+              executor_type: 'tool',
+              description: 'Skill description',
+            },
+          ],
+          agent_bindings: [
+            {
+              name: 'Agent A',
+              description: 'Agent description',
+              invoke_mode: 'a2a',
+              source_scope: 'public',
+              is_public: true,
+            },
+          ],
+          workflows: [],
+          datasets: [],
+          long_term_memory: { enable: false },
+          opening_statement: '',
+          opening_questions: [],
+          suggested_after_answer: { enable: false },
+          speech_to_text: { enable: false },
+          text_to_speech: { enable: false },
+          review_config: { enable: false },
+        },
+      },
+      global: {
+        stubs: globalStubs,
+      },
+    })
+
+    await flushPromises()
+
+    expect(wrapper.findAllComponents(collapseItemStub)).toHaveLength(12)
+  })
 })
