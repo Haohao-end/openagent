@@ -75,6 +75,7 @@ vi.mock('@/hooks/use-builtin-tool', () => ({
 
 vi.mock('@/utils/store-display', () => ({
   getStoreCategoryDisplayName: (category: string) => category,
+  getStoreTypeDisplayName: (value: string, locale: string) => `${locale}:${value}`,
 }))
 
 vi.mock('@arco-design/web-vue', () => ({
@@ -371,5 +372,26 @@ describe('ToolsAbilityItem', () => {
     await flushPromises()
 
     expect(wrapper.emitted('update:tools')).toBeUndefined()
+  })
+
+  it('renders tool input types with the locale-aware type label helper', async () => {
+    const selected = [{
+      type: 'builtin_tool',
+      provider: { id: 'provider', name: 'provider', label: 'Provider', icon: '', description: '' },
+      tool: { id: 'tool', name: 'tool', label: 'Tool', description: '', params: {} },
+    }]
+    mocks.builtinTool = {
+      provider: { name: 'provider', label: 'Provider', description: '' },
+      name: 'tool', label: 'Tool', description: '', params: [],
+      inputs: [{ name: 'query', type: 'str', description: 'Search query' }],
+    }
+    mocks.loadBuiltinTool.mockResolvedValueOnce(true)
+    const wrapper = mountToolsAbilityItem()
+    await wrapper.setProps({ tools: selected as never[] })
+
+    await wrapper.get('button.rounded').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('zh-CN:str')
   })
 })

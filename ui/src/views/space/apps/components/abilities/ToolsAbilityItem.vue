@@ -4,11 +4,11 @@ import { type GetDraftAppConfigResponse } from '@/models/app'
 import { useUpdateDraftAppConfig } from '@/hooks/use-app'
 import { useGetApiTool, useGetApiToolProvidersWithPage } from '@/hooks/use-tool'
 import { useGetBuiltinTool, useGetBuiltinTools, useGetCategories } from '@/hooks/use-builtin-tool'
-import { apiPrefix, typeMap } from '@/config'
+import { apiPrefix } from '@/config'
 import { Message } from '@arco-design/web-vue'
 import { useI18n } from 'vue-i18n'
 import { getErrorMessage } from '@/utils/error'
-import { getStoreCategoryDisplayName, type SupportedLocale } from '@/utils/store-display'
+import { getStoreCategoryDisplayName, getStoreTypeDisplayName, type SupportedLocale } from '@/utils/store-display'
 type ToolProvider = {
   id: string
   name: string
@@ -121,6 +121,9 @@ const computedBuiltinTools = computed(() => {
 
 const getCategoryLabel = (category: string) => {
   return getStoreCategoryDisplayName(category, locale.value as SupportedLocale)
+}
+const getTypeLabel = (value: string) => {
+  return getStoreTypeDisplayName(value, locale.value as SupportedLocale)
 }
 
 // 统一处理图标地址，兼容绝对地址、相对地址以及 /api 路径
@@ -598,7 +601,7 @@ onMounted(() => {
               <!-- 上半部分 -->
               <div class="flex items-center gap-2 text-xs">
                 <div class="text-gray-900 font-bold">{{ input.name }}</div>
-                <div class="text-gray-500">{{ typeMap[input.type] }}</div>
+                <div class="text-gray-500">{{ getTypeLabel(input.type) }}</div>
                 <div v-if="input.required" class="text-red-700">{{ t('appStudio.abilities.tools.required') }}</div>
               </div>
               <!-- 参数描述信息 -->
