@@ -652,6 +652,7 @@ class TestOpenAPIService:
         class _FakeFunctionCallAgent:
             def __init__(self, llm, agent_config):
                 captured_agent_tools["tools"] = agent_config.tools
+                captured_agent_tools["invoke_from"] = agent_config.invoke_from
                 queued_events = []
                 self.agent_queue_manager = SimpleNamespace(
                     events=queued_events,
@@ -717,6 +718,7 @@ class TestOpenAPIService:
         assert events[1].startswith("event: ping")
         assert events[2].startswith("event: agent_message")
         assert len(captured_agent_tools["tools"]) == 3
+        assert captured_agent_tools["invoke_from"] == InvokeFrom.SERVICE_API.value
         assert retrieval_call["dataset_ids"] == ["dataset-1"]
         assert retrieval_call["account_id"] == account.id
         assert len(save_payload["agent_thoughts"]) == 2

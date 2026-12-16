@@ -244,7 +244,7 @@ class WechatService(BaseService):
                 llm=llm,
                 agent_config=AgentConfig(
                     user_id=app.account_id,
-                    invoke_from=InvokeFrom.DEBUGGER,
+                    invoke_from=InvokeFrom.SERVICE_API,
                     preset_prompt=preset_prompt,
                     enable_long_term_memory=app_config["long_term_memory"]["enable"],
                     language_model_service=self.language_model_service,
