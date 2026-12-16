@@ -1314,6 +1314,11 @@ export default {
     },
   },
   chat: {
+    stream: {
+      timeoutMessage: 'Die Agent-Ausführung hat das Zeitlimit überschritten. Keine Antwort erhalten, bitte erneut versuchen.',
+      generatedImageName: 'Generiertes Bild',
+      generatedImageNameIndexed: 'Generiertes Bild {index}',
+    },
     callableTrace: {
       title: 'Aufruf-Nachverfolgung',
       types: { chain: 'Kette', llm: 'LLM', tool: 'Tool', retriever: 'Sucher' },

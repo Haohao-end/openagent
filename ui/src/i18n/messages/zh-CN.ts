@@ -1296,6 +1296,11 @@ export default {
     },
   },
   chat: {
+    stream: {
+      timeoutMessage: '当前Agent执行已超时，无法得到答案，请重试',
+      generatedImageName: '生成图片',
+      generatedImageNameIndexed: '生成图片 {index}',
+    },
     callableTrace: {
       title: 'Callable 调用时间线',
       types: { chain: 'Chain', llm: 'LLM', tool: 'Tool', retriever: '检索器' },

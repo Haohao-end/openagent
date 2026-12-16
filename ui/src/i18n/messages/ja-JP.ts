@@ -1324,6 +1324,11 @@ export default {
     },
   },
   chat: {
+    stream: {
+      timeoutMessage: '現在の Agent の実行がタイムアウトしました。回答を取得できません。もう一度お試しください。',
+      generatedImageName: '生成された画像',
+      generatedImageNameIndexed: '生成された画像 {index}',
+    },
     callableTrace: {
       title: '呼び出しトレース',
       types: { chain: 'チェーン', llm: 'LLM', tool: 'ツール', retriever: '検索器' },

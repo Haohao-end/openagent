@@ -1,4 +1,5 @@
 import { QueueEvent } from '@/config'
+import { i18n } from '@/i18n'
 import {
   buildChatOutputParts,
   extractInlineImageUrls,
@@ -267,7 +268,9 @@ export const applyChatStreamEvent = (
     const inlineImageUrls = extractInlineImageUrls(observation, existingUrls)
     if (inlineImageUrls.length > 0) {
       const extractedArtifacts = inlineImageUrls.map((url, index) => ({
-        name: inlineImageUrls.length === 1 ? '生成图片' : `生成图片 ${index + 1}`,
+        name: inlineImageUrls.length === 1
+          ? i18n.global.t('chat.stream.generatedImageName')
+          : i18n.global.t('chat.stream.generatedImageNameIndexed', { index: index + 1 }),
         url,
       }))
       message.artifacts = mergeChatArtifacts(message.artifacts, extractedArtifacts)
@@ -291,7 +294,7 @@ export const applyChatStreamEvent = (
     message.answer = String(data.observation ?? '')
     shouldRefreshOutputParts = true
   } else if (event === QueueEvent.timeout) {
-    message.answer = '当前Agent执行已超时，无法得到答案，请重试'
+    message.answer = i18n.global.t('chat.stream.timeoutMessage')
     shouldRefreshOutputParts = true
   } else {
     nextState.position += 1

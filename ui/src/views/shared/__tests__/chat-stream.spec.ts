@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { QueueEvent } from '@/config'
+import { i18n } from '@/i18n'
 import {
   applyChatStreamEvent,
   mergeChatHistoryMessages,
@@ -478,6 +479,45 @@ describe('chat-stream', () => {
 
     expect(result.didUpdate).toBe(true)
     expect(message.answer).toBe('执行失败')
+  })
+
+  it('localizes timeout fallback and generated image names for en-US', () => {
+    const previousLocale = i18n.global.locale.value
+    i18n.global.locale.value = 'en-US'
+    try {
+      const timeoutMessage = createMessage()
+      applyChatStreamEvent(
+        timeoutMessage,
+        { event: QueueEvent.timeout, data: {} },
+        createState(),
+      )
+      expect(timeoutMessage.answer).toBe(
+        'The agent execution timed out. Unable to get an answer, please try again.',
+      )
+
+      const imageMessage = createMessage()
+      applyChatStreamEvent(
+        imageMessage,
+        {
+          event: QueueEvent.agentAction,
+          data: {
+            id: 'tool-action-en',
+            event: QueueEvent.agentAction,
+            thought: 'generating image',
+            observation: '图片 1:\n  URL: https://example.com/generated.png',
+            tool: 'qwen_image_text_to_image',
+            tool_input: {},
+          },
+        },
+        createState(),
+      )
+      expect(imageMessage.artifacts[0]).toMatchObject({
+        name: 'Generated image',
+        url: 'https://example.com/generated.png',
+      })
+    } finally {
+      i18n.global.locale.value = previousLocale
+    }
   })
 
   it('sets timeout fallback message on timeout event', () => {
