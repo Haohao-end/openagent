@@ -1288,6 +1288,11 @@ export default {
         }
     },
     chat: {
+    stream: {
+      timeoutMessage: '當前 Agent 執行已逾時，無法取得答案，請重試',
+      generatedImageName: '生成圖片',
+      generatedImageNameIndexed: '生成圖片 {index}',
+    },
         callableTrace: {
             title: 'Callable 呼叫時間線',
             types: {

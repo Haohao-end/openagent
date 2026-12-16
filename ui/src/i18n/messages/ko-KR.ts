@@ -1321,6 +1321,11 @@ export default {
     },
   },
   chat: {
+    stream: {
+      timeoutMessage: '현재 Agent 실행이 시간 초과되었습니다. 답변을 가져올 수 없습니다. 다시 시도해 주세요.',
+      generatedImageName: '생성된 이미지',
+      generatedImageNameIndexed: '생성된 이미지 {index}',
+    },
     callableTrace: {
       title: '호출 추적',
       types: { chain: '체인', llm: 'LLM', tool: '도구', retriever: '검색기' },

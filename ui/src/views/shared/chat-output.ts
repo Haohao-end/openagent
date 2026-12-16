@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n'
+
 const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.tif', '.tiff', '.avif']
 const MARKDOWN_IMAGE_URL_PATTERN = /!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/giu
 const STRUCTURED_IMAGE_URL_PATTERN = /图片\s*\d+\s*:\s*(?:\n\s*)?URL\s*:\s*(https?:\/\/[^\s)]+)/giu
@@ -297,7 +299,7 @@ export function groupChatImageArtifacts(
       if (!group) {
         group = {
           id: explicitGroupId,
-          title: explicitGroupName || artifact.name || '生成图片',
+          title: explicitGroupName || artifact.name || i18n.global.t('chat.stream.generatedImageName'),
           images: [],
           seenUrls: new Set<string>(),
         }
@@ -316,7 +318,7 @@ export function groupChatImageArtifacts(
     if (!anonymousGroup) {
       anonymousGroup = {
         id: `anonymous-${anonymousIndex++}`,
-        title: explicitGroupName || artifact.name || '生成图片',
+        title: explicitGroupName || artifact.name || i18n.global.t('chat.stream.generatedImageName'),
         images: [],
         seenUrls: new Set<string>(),
       }

@@ -1314,6 +1314,11 @@ export default {
     },
   },
   chat: {
+    stream: {
+      timeoutMessage: 'The agent execution timed out. Unable to get an answer, please try again.',
+      generatedImageName: 'Generated image',
+      generatedImageNameIndexed: 'Generated image {index}',
+    },
     callableTrace: {
       title: 'Callable trace',
       types: { chain: 'Chain', llm: 'LLM', tool: 'Tool', retriever: 'Retriever' },

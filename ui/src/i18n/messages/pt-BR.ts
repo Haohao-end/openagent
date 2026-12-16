@@ -1288,6 +1288,11 @@ export default {
         }
     },
     chat: {
+    stream: {
+      timeoutMessage: 'A execução do agente expirou. Não foi possível obter uma resposta, tente novamente.',
+      generatedImageName: 'Imagem gerada',
+      generatedImageNameIndexed: 'Imagem gerada {index}',
+    },
         callableTrace: {
             title: 'Rastreamento de chamadas',
             types: {
