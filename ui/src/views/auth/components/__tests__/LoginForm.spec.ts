@@ -377,6 +377,19 @@ describe('LoginForm auto register flow', () => {
     expect(wrapper.get('input[placeholder="请输入6位验证码"]').attributes('aria-label')).toBe('注册邮箱验证码')
   })
 
+  it('falls back to a localized register verification message when the server omits it', async () => {
+    mocks.prepareRegister.mockResolvedValue({ data: {} })
+
+    const wrapper = renderForm()
+    await fillLoginForm(wrapper, 'register@example.com', 'Abcd1234')
+    await findButtonContainingText(wrapper, '邮箱验证码注册')!.trigger('click')
+    await flushPromises()
+    await findButtonContainingText(wrapper, '发送注册验证码')!.trigger('click')
+    await flushPromises()
+
+    expect(mocks.messageSuccess).toHaveBeenCalledWith('验证码已发送到您的邮箱,请查收')
+  })
+
   it('uses the generic forgot-password message and proceeds to the reset step', async () => {
     mocks.sendResetCode.mockResolvedValue({
       message: '如果该邮箱已注册，验证码已发送，请查收',

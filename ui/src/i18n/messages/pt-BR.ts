@@ -81,6 +81,7 @@ export default {
         newLoginEnvironment: 'Novo ambiente de login detectado. Conclua a verificação por e-mail',
         passwordsDoNotMatch: 'As duas novas senhas não coincidem',
         registerFailed: 'Falha no registro. Tente novamente mais tarde',
+        registerCodeSent: 'Um código de verificação foi enviado para o seu e-mail. Verifique sua caixa de entrada.',
         resetCodeSent: 'Se este e-mail já estiver registrado, o código de verificação já foi enviado. Verifique sua caixa de entrada.',
         resetPasswordFailed: 'Falha ao redefinir a senha. Tente novamente mais tarde',
         resetPasswordSuccess: 'Senha redefinida com sucesso, retornando à página de login',

@@ -81,6 +81,7 @@ export default {
       newLoginEnvironment: 'Eine neue Anmeldumgebung wurde erkannt. Schließen Sie die E-Mail-Verifizierung ab',
       passwordsDoNotMatch: 'Die beiden Passwörter stimmen nicht überein',
       registerFailed: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es später erneut',
+      registerCodeSent: 'Ein Verifizierungscode wurde an Ihre E-Mail gesendet. Bitte überprüfen Sie Ihren Posteingang',
       resetCodeSent: 'Wenn diese E-Mail bereits registriert ist, wurde der Verifizierungscode gesendet. Bitte überprüfen Sie Ihren Posteingang',
       resetPasswordFailed: 'Passwort konnte nicht zurückgesetzt werden. Bitte versuchen Sie es später erneut',
       resetPasswordSuccess: 'Passwort erfolgreich zurückgesetzt. Melden Sie sich mit dem neuen Passwort an',

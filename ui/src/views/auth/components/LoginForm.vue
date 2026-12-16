@@ -566,7 +566,7 @@ const prepareRegisterByEmailAndPassword = async (
     clearOauthOnlyProviders()
     const resp = await handlePrepareRegister(email, password)
     applyRegisterVerification(email, password)
-    const message = resp.message || '验证码已发送到您的邮箱,请查收'
+    const message = resp.message || t('auth.errors.registerCodeSent')
     Message.success(message)
     return { ok: true, message }
   } catch (error: unknown) {
@@ -634,7 +634,7 @@ const handleResendRegisterCode = async () => {
   try {
     const resp = await handlePrepareRegister(registerForm.value.email.trim(), registerForm.value.password)
     startRegisterCountdown()
-    Message.success(resp.message || '验证码已发送到您的邮箱,请查收')
+    Message.success(resp.message || t('auth.errors.registerCodeSent'))
   } catch (error: unknown) {
     Message.error(getUserFriendlyErrorMessage(error, t('auth.errors.sendCodeFailed')))
   }

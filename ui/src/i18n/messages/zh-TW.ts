@@ -81,6 +81,7 @@ export default {
         newLoginEnvironment: '偵測到新的登入環境，請完成信箱驗證碼驗證',
         passwordsDoNotMatch: '兩次輸入的新密碼不一致',
         registerFailed: '註冊失敗，請稍後重試',
+        registerCodeSent: '驗證碼已發送到您的信箱，請查收',
         resetCodeSent: '如果該信箱已註冊，驗證碼已發送，請查收',
         resetPasswordFailed: '密碼重設失敗，請稍後重試',
         resetPasswordSuccess: '密碼重設成功，正在返回登入頁',

@@ -81,6 +81,7 @@ export default {
       newLoginEnvironment: 'A new login environment detected, please complete email verification',
       passwordsDoNotMatch: 'The two new passwords do not match',
       registerFailed: 'Registration failed, please try again later',
+      registerCodeSent: 'A verification code has been sent to your email. Please check your inbox.',
       resetCodeSent: 'If this email is already registered, the verification code has been sent. Please check your inbox.',
       resetPasswordFailed: 'Password reset failed, please try again later',
       resetPasswordSuccess: 'Password reset successful, returning to login page',

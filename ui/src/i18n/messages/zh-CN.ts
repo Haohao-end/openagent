@@ -95,6 +95,7 @@ export default {
       newLoginEnvironment: '检测到新的登录环境，请完成邮箱验证码验证',
       passwordsDoNotMatch: '两次输入的新密码不一致',
       registerFailed: '注册失败，请稍后重试',
+      registerCodeSent: '验证码已发送到您的邮箱,请查收',
       resetCodeSent: '如果该邮箱已注册，验证码已发送，请查收',
       resetPasswordFailed: '密码重置失败，请稍后重试',
       resetPasswordSuccess: '密码重置成功，正在返回登录页',
