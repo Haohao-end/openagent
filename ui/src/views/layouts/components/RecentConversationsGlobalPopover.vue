@@ -3,6 +3,7 @@ import { OPEN_AGENT_NAME } from '@/config/openagent'
 import type { RecentConversation } from '@/models/conversation'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   conversations: RecentConversation[]
@@ -15,6 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const router = useRouter()
+const { t } = useI18n()
 const isHovering = ref(false)
 let hoverTimeout: ReturnType<typeof setTimeout> | null = null
 
@@ -23,11 +25,11 @@ const formatRelativeTime = (timestamp: number) => {
   const now = Math.floor(Date.now() / 1000)
   const diff = now - timestamp
 
-  if (diff < 60) return '刚刚'
-  if (diff < 3600) return `${Math.floor(diff / 60)}分钟前`
-  if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`
-  if (diff < 604800) return `${Math.floor(diff / 86400)}天前`
-  return `${Math.floor(diff / 604800)}周前`
+  if (diff < 60) return t('layout.sidebar.recentConversationsJustNow')
+  if (diff < 3600) return t('layout.sidebar.recentConversationsMinutesAgo', { count: Math.floor(diff / 60) })
+  if (diff < 86400) return t('layout.sidebar.recentConversationsHoursAgo', { count: Math.floor(diff / 3600) })
+  if (diff < 604800) return t('layout.sidebar.recentConversationsDaysAgo', { count: Math.floor(diff / 86400) })
+  return t('layout.sidebar.recentConversationsWeeksAgo', { count: Math.floor(diff / 604800) })
 }
 
 // 获取用户消息预览
@@ -48,7 +50,7 @@ const getConversationSourceLabel = (conversation: RecentConversation) => {
   if (conversation.source_type === 'assistant_agent') {
     return conversation.agent_name || OPEN_AGENT_NAME
   }
-  return conversation.app_name || '应用'
+  return conversation.app_name || t('layout.sidebar.recentConversationsAppFallback')
 }
 
 // 显示的对话列表（显示所有对话）
@@ -127,8 +129,8 @@ onUnmounted(() => {
     <!-- 标题栏 -->
     <div class="px-4 py-3 border-b border-gray-200 bg-gray-50 flex-shrink-0">
       <div class="flex items-center justify-between">
-        <div class="text-sm font-bold text-gray-700">最近对话</div>
-        <div class="text-xs text-gray-500">{{ conversations.length }} 条</div>
+        <div class="text-sm font-bold text-gray-700">{{ t('layout.sidebar.recentConversations') }}</div>
+        <div class="text-xs text-gray-500">{{ t('layout.sidebar.recentConversationsItems', { count: conversations.length }) }}</div>
       </div>
     </div>
 
@@ -141,7 +143,7 @@ onUnmounted(() => {
 
     <!-- 空状态 -->
     <div v-else-if="conversations.length === 0" class="p-4 text-center text-sm text-gray-400 flex-shrink-0">
-      暂无最近对话
+      {{ t('layout.sidebar.noRecentConversations') }}
     </div>
 
     <!-- 对话列表 -->
@@ -175,14 +177,14 @@ onUnmounted(() => {
         <div class="ml-6 space-y-1">
           <!-- 用户消息 -->
           <div v-if="conversation.human_message" class="flex gap-1.5">
-            <span class="text-xs font-medium text-gray-500 flex-shrink-0">用户:</span>
+            <span class="text-xs font-medium text-gray-500 flex-shrink-0">{{ t('layout.sidebar.recentConversationsUserLabel') }}</span>
             <div class="text-xs text-gray-600 line-clamp-1 flex-1">
               {{ getHumanMessagePreview(conversation) }}
             </div>
           </div>
           <!-- AI消息 -->
           <div v-if="conversation.ai_message" class="flex gap-1.5">
-            <span class="text-xs font-medium text-gray-500 flex-shrink-0">AI:</span>
+            <span class="text-xs font-medium text-gray-500 flex-shrink-0">{{ t('layout.sidebar.recentConversationsAiLabel') }}</span>
             <div class="text-xs text-gray-600 line-clamp-1 flex-1">
               {{ getAiMessagePreview(conversation) }}
             </div>
@@ -201,7 +203,7 @@ onUnmounted(() => {
       class="px-4 py-3 text-center border-t border-gray-200 bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors duration-150 flex-shrink-0"
       @click="goToConversationHistory"
     >
-      <div class="text-sm text-blue-600 font-medium">查看全部对话</div>
+      <div class="text-sm text-blue-600 font-medium">{{ t('layout.sidebar.recentConversationsViewAll') }}</div>
     </div>
   </div>
 </template>
