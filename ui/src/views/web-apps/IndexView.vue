@@ -53,6 +53,7 @@ const messageTraceModalRef = ref<InstanceType<typeof MessageTraceModal> | null>(
 const compareMessagesModalRef = ref<InstanceType<typeof CompareMessagesModal> | null>(null)
 const updateConversationNameModalVisible = ref(false)
 const updateConversationNameId = ref('')
+const updateConversationName = ref('')
 type ConversationSummary = GetWebAppConversationsResponse['data'][number]
 type RecorderLike = {
   start: () => Promise<unknown>
@@ -235,6 +236,7 @@ const updateName = (idx: number, origin_is_pinned: boolean) => {
 
   // 4.2 更新响应数据状态
   updateConversationNameId.value = conversation.id
+  updateConversationName.value = conversation.name
   updateConversationNameModalVisible.value = true
 }
 
@@ -921,6 +923,7 @@ onUnmounted(() => {
     <update-name-modal
       v-model:visible="updateConversationNameModalVisible"
       v-model:conversation_id="updateConversationNameId"
+      :conversation_name="updateConversationName"
       :success_callback="successUpdateNameCallback"
     />
     <message-trace-modal ref="messageTraceModalRef" />

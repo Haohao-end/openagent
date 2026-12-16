@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 // 1.定义自定义组件所需数据
 const props = defineProps({
   conversation_id: { type: String, default: '', required: false },
+  conversation_name: { type: String, default: '', required: false },
   visible: { type: Boolean, required: true },
   success_callback: { type: Function, required: false },
 })
@@ -65,7 +66,11 @@ watch(
     if (!newValue) {
       form.value = { ...defaultForm }
       emits('update:conversation_id', '')
+      return
     }
+
+    // 4.3 打开弹窗时回填当前会话名称
+    form.value.name = props.conversation_name
   },
   { flush: 'sync' },
 )
