@@ -99,8 +99,9 @@ class WechatService(BaseService):
                 return reply.render()
 
             # 8.获取消息内容与发送方账号(FromUserName/openid)，并查询wechat_end_user
+            # wechatpy 中 source 对应 FromUserName（用户 openid），target 对应 ToUserName（公众号）
             content = msg.content
-            openid = msg.target
+            openid = msg.source
             wechat_end_user = self.db.session.query(WechatEndUser).filter(
                 WechatEndUser.openid == openid,
                 WechatEndUser.app_id == app.id,
