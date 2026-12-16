@@ -38,9 +38,13 @@ class _FakeBatchOp:
 class _FakeOp:
     def __init__(self):
         self.calls = []
+        self.executed = []
 
     def batch_alter_table(self, table_name, schema=None):
         return _FakeBatchOp(self.calls)
+
+    def execute(self, statement):
+        self.executed.append(statement)
 
 
 def test_revision_chain_should_extend_current_head():
@@ -76,11 +80,26 @@ def test_downgrade_should_restore_app_icon_to_255():
     finally:
         module.op = original_op
 
+    assert fake_op.executed == ["UPDATE app SET icon = '' WHERE length(icon) > 255"]
     assert len(fake_op.calls) == 1
     column_name, kwargs = fake_op.calls[0]
     assert column_name == "icon"
     assert kwargs["existing_type"].length == 1024
     assert kwargs["type_"].length == 255
+
+
+def test_upgrade_should_not_mutate_existing_icons():
+    module = _load_module()
+    fake_op = _FakeOp()
+    original_op = module.op
+    module.op = fake_op
+    try:
+        module.upgrade()
+    finally:
+        module.op = original_op
+
+    assert fake_op.executed == []
+    assert len(fake_op.calls) == 1
 
 
 def test_generated_default_icon_fits_widened_column():

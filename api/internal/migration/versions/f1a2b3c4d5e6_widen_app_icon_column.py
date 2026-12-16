@@ -28,6 +28,10 @@ def upgrade():
 
 
 def downgrade():
+    # Generated SVG data URIs can exceed the legacy 255-character column limit.
+    # Clear them explicitly so the rollback can shrink the column without
+    # aborting on a DataError or corrupting the payload with a partial URI.
+    op.execute("UPDATE app SET icon = '' WHERE length(icon) > 255")
     with op.batch_alter_table("app", schema=None) as batch_op:
         batch_op.alter_column(
             "icon",
