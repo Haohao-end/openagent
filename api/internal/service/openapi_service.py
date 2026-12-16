@@ -149,7 +149,7 @@ class OpenAPIService(BaseService):
             llm=llm,
             agent_config=AgentConfig(
                 user_id=account.id,
-                invoke_from=InvokeFrom.DEBUGGER.value,
+                invoke_from=InvokeFrom.SERVICE_API.value,
                 preset_prompt=preset_prompt,
                 enable_long_term_memory=app_config["long_term_memory"]["enable"],
                 language_model_service=self.language_model_service,
