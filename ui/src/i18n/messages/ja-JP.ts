@@ -1,6 +1,8 @@
 export default {
   authForm: {
     accountEmail: 'アカウントメール',
+    bannerTitle: 'AI Agent アプリ開発プラットフォーム',
+    bannerSubtitle: 'AI Agentで自動化革命を推進',
     accountPassword: 'アカウントパスワード',
     registerVerificationCode: '登録認証コード',
     registerEmail: '登録メール',

@@ -1,6 +1,8 @@
 export default {
   authForm: {
     accountEmail: 'Konto-E-Mail',
+    bannerTitle: 'AI-Agent-App-Entwicklungsplattform',
+    bannerSubtitle: 'Die Automatisierungsrevolution mit AI-Agenten vorantreiben',
     accountPassword: 'Konto-Passwort',
     registerVerificationCode: 'Registrierungs-Verifizierungscode',
     registerEmail: 'Registrierungs-E-Mail',

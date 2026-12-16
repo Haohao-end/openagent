@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 let canvas: HTMLCanvasElement
 let ctx: CanvasRenderingContext2D
@@ -111,10 +114,10 @@ function animate() {
     <!-- 内容 -->
     <div class="relative z-10 text-center px-10">
       <h1 class="text-4xl font-extrabold tracking-wider animate-glow">
-        AI Agent 应用开发平台
+        {{ t('authForm.bannerTitle') }}
       </h1>
       <p class="mt-4 text-lg font-extrabold animate-glow leading-relaxed ">
-        用AI Agent驱动自动化革命
+        {{ t('authForm.bannerSubtitle') }}
       </p>
     </div>
   </div>

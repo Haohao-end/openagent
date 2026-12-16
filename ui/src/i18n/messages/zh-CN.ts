@@ -1,6 +1,8 @@
 export default {
   authForm: {
     accountEmail: '登录邮箱地址',
+    bannerTitle: 'AI Agent 应用开发平台',
+    bannerSubtitle: '用AI Agent驱动自动化革命',
     accountPassword: '账号密码',
     registerVerificationCode: '注册邮箱验证码',
     registerEmail: '注册邮箱',
