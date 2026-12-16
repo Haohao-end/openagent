@@ -243,6 +243,13 @@ class ConversationService(BaseService):
         # 2.在子线程中重新查询conversation以及message，确保对象会被子线程的会话管理到
         conversation = self.get(Conversation, conversation_id)
         message = self.get(Message, message_id)
+        invoke_from = (
+            getattr(message, "invoke_from", None)
+            or getattr(conversation, "invoke_from", None)
+            or InvokeFrom.DEBUGGER.value
+        )
+        if isinstance(invoke_from, InvokeFrom):
+            invoke_from = invoke_from.value
 
         # 3.循环遍历所有的智能体推理过程执行存储操作
         for agent_thought in agent_thoughts:
@@ -267,7 +274,7 @@ class ConversationService(BaseService):
                     app_id=app_id,
                     conversation_id=conversation.id,
                     message_id=message.id,
-                    invoke_from=InvokeFrom.DEBUGGER.value,
+                    invoke_from=invoke_from,
                     created_by=account_id,
                     position=position,
                     event=agent_thought.event,
