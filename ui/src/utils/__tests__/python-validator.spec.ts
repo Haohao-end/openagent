@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { validatePythonSyntax, checkCodeQuality } from '@/utils/python-validator'
-import { i18n } from '@/i18n'
+import { getAppLocale, setAppLocale } from '@/i18n'
 
 describe('Python Validator', () => {
   describe('validatePythonSyntax', () => {
@@ -101,8 +101,8 @@ return {}`
 
   describe('localization', () => {
     it('localizes validation messages for en-US', () => {
-      const previousLocale = i18n.global.locale.value
-      i18n.global.locale.value = 'en-US'
+      const previousLocale = getAppLocale()
+      setAppLocale('en-US')
       try {
         const result = validatePythonSyntax('def main():\nreturn {}')
         expect(result.errors.some(e => e.message.includes('main(params)'))).toBe(true)
@@ -115,7 +115,7 @@ return {}`
         const suggestions = checkCodeQuality("def main(params):\n    x = params['x']\n    return {'result': x}")
         expect(suggestions.some(s => s.message.includes("params.get('key', default)"))).toBe(true)
       } finally {
-        i18n.global.locale.value = previousLocale
+        setAppLocale(previousLocale)
       }
     })
   })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { QueueEvent } from '@/config'
-import { i18n } from '@/i18n'
+import { getAppLocale, setAppLocale } from '@/i18n'
 import {
   applyChatStreamEvent,
   mergeChatHistoryMessages,
@@ -482,8 +482,8 @@ describe('chat-stream', () => {
   })
 
   it('localizes timeout fallback and generated image names for en-US', () => {
-    const previousLocale = i18n.global.locale.value
-    i18n.global.locale.value = 'en-US'
+    const previousLocale = getAppLocale()
+    setAppLocale('en-US')
     try {
       const timeoutMessage = createMessage()
       applyChatStreamEvent(
@@ -516,7 +516,7 @@ describe('chat-stream', () => {
         url: 'https://example.com/generated.png',
       })
     } finally {
-      i18n.global.locale.value = previousLocale
+      setAppLocale(previousLocale)
     }
   })
 
