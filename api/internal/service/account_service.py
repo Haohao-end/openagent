@@ -41,6 +41,7 @@ class AccountService(BaseService):
     email_service: EmailService
     SUPPORTED_OAUTH_PROVIDERS = ("github", "google")
     INVALID_CREDENTIALS_REASON_CODE = "INVALID_CREDENTIALS"
+    LOGIN_LOCKED_REASON_CODE = "LOGIN_LOCKED"
     ACCOUNT_EXISTS_REASON_CODE = "ACCOUNT_EXISTS"
     OAUTH_ONLY_ACCOUNT_REASON_CODE = "OAUTH_ONLY_ACCOUNT"
     LOGIN_FAILURE_WINDOW_SECONDS = 15 * 60
@@ -1103,7 +1104,15 @@ class AccountService(BaseService):
     def password_login(self, email: str, password: str) -> dict[str, Any]:
         """根据传递的密码 + 邮箱登录特定的账号"""
         normalized_email = self._normalize_email(email)
+        client_ip = self._resolve_client_ip()
         generic_error_message = "账号不存在或者密码错误"
+
+        # 0.邮箱或IP失败次数过多被锁定后，直接拒绝登录
+        if self._is_login_locked(normalized_email, client_ip):
+            raise FailException(
+                "登录失败次数过多，请15分钟后再试",
+                reason_code=self.LOGIN_LOCKED_REASON_CODE,
+            )
 
         # 1.根据传递的邮箱查询账号是否存在
         account = self.get_account_by_email(normalized_email)
@@ -1125,12 +1134,16 @@ class AccountService(BaseService):
             account.password,
             account.password_salt
         ):
+            self._record_login_failure(normalized_email, client_ip)
             raise FailException(
                 generic_error_message,
                 reason_code=self.INVALID_CREDENTIALS_REASON_CODE,
             )
 
-        # 3.根据登录风险返回授权凭证或二次验证挑战
+        # 3.登录成功后清空失败记录
+        self._clear_login_failure(normalized_email, client_ip)
+
+        # 4.根据登录风险返回授权凭证或二次验证挑战
         return self.begin_login(account)
 
     def send_reset_code(self, email: str) -> None:
