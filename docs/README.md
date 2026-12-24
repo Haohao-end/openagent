@@ -11,6 +11,7 @@ This directory contains source-grounded documentation for OpenAgent.
 - [中文架构说明](architecture.zh-CN.md) — Chinese version of the same guide.
 - [中文文档索引](README.zh-CN.md) — documentation index in Chinese.
 - [Deep thinking sandbox](sandbox.md) — choosing the sandbox backend with `SANDBOX_PROVIDER` (Baidu CFC or boxd) and its settings.
+- [Find services with Agent Nexus (optional)](agent-nexus.md): a three-step discovery setup using the existing MCP provider support, with free access and no new dependencies.
 
 ## Documentation maintenance
 
