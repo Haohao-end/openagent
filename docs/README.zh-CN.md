@@ -11,6 +11,7 @@
 - [English architecture guide](architecture.md)：对应的英文版本。
 - [English documentation index](README.md)：英文文档索引。
 - [深度思考沙箱](sandbox.zh-CN.md)：通过 `SANDBOX_PROVIDER` 选择沙箱后端（百度 CFC 或 boxd）及相关配置。
+- [使用 Agent Nexus 发现服务](agent-nexus.zh-CN.md)：利用现有 MCP provider 支持，三步完成可选的服务发现设置，免费可用且无需新增依赖。
 
 ## 文档维护约定
 
