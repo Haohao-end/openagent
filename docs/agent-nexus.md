@@ -39,7 +39,7 @@ For the tool-name field, enter the names separated by commas. For headers, use t
 ]
 ```
 
-Replace `YOUR_AGENT_NEXUS_KEY` with your own key in your private provider settings. Never put a real key in an issue, screenshot, or committed configuration. Allowances reset at 00:00 UTC.
+Replace `YOUR_AGENT_NEXUS_KEY` with your own key in your private provider settings. Never put a real key in an issue, screenshot, or committed configuration. Allowances refresh daily (see the quota page on the Agent Nexus dashboard for current usage).
 
 Use **`x-api-key`**, not `Authorization: Bearer`, for an Agent Nexus API key on `/mcp`. An Authorization header selects the separate OAuth path. This key grants access to Agent Nexus discovery, not to the services it finds.
 
