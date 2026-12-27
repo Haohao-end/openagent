@@ -61,6 +61,13 @@
   background: "#EFF6FF"
   category: search
   created_at: 1797206400
+- name: everyinfra
+  label: EveryInfra
+  description: 176 平台 / 1,821 项结构化公开数据 API（Data APIs 156/1,752 + SEO / GEO 20/69）与 17 项 AI 搜索工具，按量 USD 计费、同步调用失败不收费
+  icon: icon.svg
+  background: "#F3F4F6"
+  category: search
+  created_at: 1798344000
 - name: stability
   label: Stability AI
   description: Stable Diffusion图像生成工具

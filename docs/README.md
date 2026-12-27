@@ -12,6 +12,7 @@ This directory contains source-grounded documentation for OpenAgent.
 - [中文文档索引](README.zh-CN.md) — documentation index in Chinese.
 - [Deep thinking sandbox](sandbox.md) — choosing the sandbox backend with `SANDBOX_PROVIDER` (Baidu CFC or boxd) and its settings.
 - [Find services with Agent Nexus (optional)](agent-nexus.md): a three-step discovery setup using the existing MCP provider support, with free access and no new dependencies.
+- [EveryInfra built-in provider & MCP setup (optional)](everyinfra.md) — optional provider using `EVERYINFRA_API_KEY` for 176 public data platforms (1,821 capabilities) and 17 AI search tools, with zero new dependencies.
 
 ## Documentation maintenance
 
