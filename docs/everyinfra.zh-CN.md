@@ -1,6 +1,6 @@
 # EveryInfra 内置工具与可选 MCP 配置指南
 
-EveryInfra 是 OpenAgent 的**可选**内置工具提供商，提供统一的 **176 个公开数据平台 / 1,821 项结构化能力**（`Data APIs 156/1,752` + `SEO / GEO 20/69`）以及 **17 项 AI 搜索工具**（`web`、`news`、`deep`、`read`、`map`、`crawl`、`scholar`、`shopping`、`forum`、`places` 等）。
+EveryInfra 是 OpenAgent 的**可选**内置工具提供商，提供统一的 **176 个公开数据平台 / 1,826 项结构化能力**（截至 2026-12-28：`Data APIs 156/1,757` + `SEO / GEO 20/69`，实时数量以 `everyinfra_catalog` 为准）以及 **17 项 AI 搜索工具**（`web`、`news`、`deep`、`read`、`map`、`crawl`、`scholar`、`shopping`、`forum`、`places` 等）。
 
 - **零新增依赖**：复用 OpenAgent 现有的 `safe_http_client`（SSRF 防护）与 LangChain `StructuredTool` 架构。
 - **完全可选**：不配置 `EVERYINFRA_API_KEY` 不会影响服务启动或任何已有工具。
@@ -26,7 +26,7 @@ EVERYINFRA_API_KEY=your-everyinfra-api-key
 | 工具名 | 接口路径 | 鉴权 | 用途 |
 | --- | --- | --- | --- |
 | `everyinfra_search` | `POST /api/v1/search` | `EVERYINFRA_API_KEY` | 调用 17 项 AI 搜索与网页提取工具（`web`/`news`/`deep`/`read`/`map`/`crawl`/`scholar`/`shopping` 等）。 |
-| `everyinfra_social_data` | `POST /api/v1/social` | `EVERYINFRA_API_KEY` | 调用 176 平台 / 1,821 项公开数据能力（社媒、电商、按平台垂直视频字幕、SEO / GEO），自动附带 `Idempotency-Key`。 |
+| `everyinfra_social_data` | `POST /api/v1/social` | `EVERYINFRA_API_KEY` | 调用 176 平台 / 1,826 项公开数据能力（截至 2026-12-28；社媒、电商、按平台垂直视频字幕、SEO / GEO），自动附带 `Idempotency-Key`。 |
 | `everyinfra_catalog` | `GET /api/v1/social/catalog?compact=1` | 可选 | 只读查询实时能力目录，按关键词或分类查找准确的 `platform` 与 `action`。 |
 
 ## 3. 使用示例
@@ -55,7 +55,7 @@ EVERYINFRA_API_KEY=your-everyinfra-api-key
 {
   "name": "everyinfra",
   "label": "EveryInfra MCP",
-  "description": "统一 MCP 服务，覆盖 176 个公开数据平台（1,821 项能力）与 17 项 AI 搜索工具。",
+  "description": "统一 MCP 服务，覆盖 176 个公开数据平台（截至 2026-12-28 共 1,826 项能力）与 17 项 AI 搜索工具。",
   "category": "search",
   "transport": "streamable_http",
   "url": "https://api.everyinfra.com/mcp",

@@ -121,7 +121,130 @@ def test_social_data_rejects_malformed_params_json_before_network(monkeypatch):
         mock_req.assert_not_called()
 
 
-def test_catalog_works_without_api_key_and_filters_entries(monkeypatch):
+def test_catalog_works_without_api_key_and_filters_live_schema(monkeypatch):
+    monkeypatch.delenv("EVERYINFRA_API_KEY", raising=False)
+    live_payload = {
+        "no_key": "https://everyinfra.com/en/prepaid",
+        "platforms": ["academic_data", "apple_maps", "youtube"],
+        "capabilities": [
+            {
+                "platform": "academic_data",
+                "action": "paper_search",
+                "action_label": "论文搜索",
+                "category": "knowledge",
+                "required_params": [],
+                "price_usd": 0.009597,
+                "mode": "sync",
+                "available": True,
+            },
+            {
+                "platform": "apple_maps",
+                "action": "search",
+                "action_label": "地点搜索",
+                "category": "maps",
+                "required_params": ["query"],
+                "price_usd": 0.000556,
+                "mode": "sync",
+                "available": True,
+            },
+            {
+                "platform": "youtube",
+                "action": "search",
+                "action_label": "关键词搜索",
+                "category": "video",
+                "required_params": ["keyword"],
+                "price_usd": 0.000778,
+                "mode": "sync",
+                "available": True,
+            },
+            {
+                "platform": "youtube",
+                "action": "transcript",
+                "action_label": "视频字幕",
+                "category": "video",
+                "required_params": ["video_id"],
+                "price_usd": 0.000556,
+                "mode": "sync",
+                "available": True,
+            },
+        ],
+        "categories": [
+            {"key": "knowledge", "name": "Knowledge & data", "platforms": 1, "capabilities": 1},
+            {"key": "maps", "name": "Maps & local", "platforms": 1, "capabilities": 1},
+            {"key": "ai_seo", "name": "SEO / GEO", "platforms": 1, "capabilities": 1},
+            {"key": "video", "name": "Video & music", "platforms": 1, "capabilities": 2},
+        ],
+        "platform_categories": {
+            "academic_data": ["knowledge"],
+            "apple_maps": ["maps", "ai_seo", "ai_seo.local"],
+            "youtube": ["video"],
+        },
+    }
+    fake_resp = _mock_response(live_payload)
+
+    with patch(
+        "internal.core.tools.builtin_tools.providers.everyinfra.everyinfra_shared.safe_request",
+        return_value=fake_resp,
+    ) as mock_req:
+        # 1. Platform slug + category match
+        by_platform = json.loads(
+            everyinfra_catalog().invoke({"keyword": "youtube", "category": "video", "limit": 10})
+        )
+        # 2. Action keyword match (not in platform slug) narrows matched_capabilities
+        by_action = json.loads(
+            everyinfra_catalog().invoke({"keyword": "transcript", "limit": 10})
+        )
+        # 3. Secondary category from platform_categories
+        by_multi_cat = json.loads(
+            everyinfra_catalog().invoke({"category": "ai_seo", "limit": 10})
+        )
+        # 4. Localized action_label match
+        by_label = json.loads(
+            everyinfra_catalog().invoke({"keyword": "论文搜索", "limit": 10})
+        )
+        # 5. Unfiltered browse stays compact (omits matched_capabilities)
+        browse = json.loads(everyinfra_catalog().invoke({"limit": 10}))
+
+    assert "Authorization" not in mock_req.call_args.kwargs["headers"]
+
+    assert by_platform["total_platforms"] == 3
+    assert by_platform["total_capabilities"] == 4
+    assert by_platform["returned"] == 1
+    assert by_platform["available_categories"] == ["knowledge", "maps", "ai_seo", "video"]
+    yt = by_platform["platforms"][0]
+    assert yt["platform"] == "youtube"
+    assert yt["category"] == "video"
+    assert yt["actions"] == ["search", "transcript"]
+    assert yt["capability_count"] == 2
+    assert len(yt["matched_capabilities"]) == 2
+
+    assert by_action["returned"] == 1
+    assert by_action["platforms"][0]["platform"] == "youtube"
+    assert by_action["platforms"][0]["actions"] == ["transcript"]
+    assert by_action["platforms"][0]["capability_count"] == 2
+    assert by_action["platforms"][0]["matched_capabilities"] == [
+        {
+            "action": "transcript",
+            "action_label": "视频字幕",
+            "required_params": ["video_id"],
+            "price_usd": 0.000556,
+            "mode": "sync",
+        }
+    ]
+
+    assert by_multi_cat["returned"] == 1
+    assert by_multi_cat["platforms"][0]["platform"] == "apple_maps"
+    assert by_multi_cat["platforms"][0]["categories"] == ["maps", "ai_seo", "ai_seo.local"]
+
+    assert by_label["returned"] == 1
+    assert by_label["platforms"][0]["platform"] == "academic_data"
+    assert by_label["platforms"][0]["matched_capabilities"][0]["action"] == "paper_search"
+
+    assert browse["returned"] == 3
+    assert all("matched_capabilities" not in p for p in browse["platforms"])
+
+
+def test_catalog_supports_legacy_dict_platform_entries(monkeypatch):
     monkeypatch.delenv("EVERYINFRA_API_KEY", raising=False)
     fake_resp = _mock_response(
         {
@@ -140,8 +263,10 @@ def test_catalog_works_without_api_key_and_filters_entries(monkeypatch):
 
     data = json.loads(output)
     assert data["total_platforms"] == 2
+    assert data["total_capabilities"] == 2
     assert data["returned"] == 1
     assert data["platforms"][0]["platform"] == "youtube"
+    assert data["platforms"][0]["actions"] == ["transcript"]
     assert "Authorization" not in mock_req.call_args.kwargs["headers"]
 
 

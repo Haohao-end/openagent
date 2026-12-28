@@ -67,14 +67,14 @@ def _run_social_data(platform: str, action: str, params_json: str = "{}") -> str
 
 @add_attribute("args_schema", EveryInfraSocialDataArgsSchema)
 def everyinfra_social_data(**kwargs: Any) -> StructuredTool:
-    """EveryInfra 结构化公开数据 API 工具（覆盖 176 平台 / 1,821 能力）。"""
+    """EveryInfra 结构化公开数据 API 工具（截至 2026-12-28 覆盖 176 平台 / 1,826 能力）。"""
     default_platform = str(kwargs.get("platform") or "").strip()
     default_action = str(kwargs.get("action") or "").strip()
 
     return StructuredTool.from_function(
         name="everyinfra_social_data",
         description=(
-            "调用 EveryInfra 结构化公开数据 API（176 平台 / 1,821 能力，含社媒、电商、按平台垂直视频字幕与 SEO / GEO）。"
+            "调用 EveryInfra 结构化公开数据 API（截至 2026-12-28 覆盖 176 平台 / 1,826 能力，含社媒、电商、按平台垂直视频字幕与 SEO / GEO）。"
             "传入 platform、action 与 params_json，同步调用失败不收费。需要配置 EVERYINFRA_API_KEY。"
         ),
         func=lambda platform=None, action=None, params_json="{}": _run_social_data(

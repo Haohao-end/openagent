@@ -1,6 +1,6 @@
 name: everyinfra_catalog
 label: EveryInfra 能力目录发现
-description: 只读查询 EveryInfra 实时平台与动作目录（176 平台 / 1,821 能力），按关键词或分类定位准确的 platform 与 action
+description: 只读查询 EveryInfra 实时平台与动作目录（截至 2026-12-28 覆盖 176 平台 / 1,826 能力），按关键词或分类定位准确的 platform 与 action
 params:
   - name: limit
     label: 默认最大返回数

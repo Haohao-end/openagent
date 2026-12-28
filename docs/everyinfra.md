@@ -1,6 +1,6 @@
 # EveryInfra Built-In Provider & MCP Setup (Optional)
 
-EveryInfra is an **optional** built-in tool provider for OpenAgent giving agents unified access to **176 platforms / 1,821 structured public data capabilities** (`Data APIs 156 / 1,752` + `SEO / GEO 20 / 69`) and **17 AI search tools** (`web`, `news`, `deep`, `read`, `map`, `crawl`, `scholar`, `shopping`, `forum`, `places`, and more).
+EveryInfra is an **optional** built-in tool provider for OpenAgent giving agents unified access to **176 platforms / 1,826 structured public data capabilities** (`Data APIs 156 / 1,757` + `SEO / GEO 20 / 69`, as of 2026-12-28; query `everyinfra_catalog` for live counts) and **17 AI search tools** (`web`, `news`, `deep`, `read`, `map`, `crawl`, `scholar`, `shopping`, `forum`, `places`, and more).
 
 - **Zero new dependencies**: uses OpenAgent's existing `safe_http_client` (SSRF-protected) and LangChain `StructuredTool` architecture.
 - **Entirely optional**: leaving `EVERYINFRA_API_KEY` unset has zero impact on startup or any existing provider.
@@ -26,7 +26,7 @@ All three tools live under `api/internal/core/tools/builtin_tools/providers/ever
 | Tool | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
 | `everyinfra_search` | `POST /api/v1/search` | `EVERYINFRA_API_KEY` | Run any of the 17 AI search & web reading tools (`web`, `news`, `deep`, `read`, `map`, `crawl`, `scholar`, `shopping`, `forum`, `places`, etc.). |
-| `everyinfra_social_data` | `POST /api/v1/social` | `EVERYINFRA_API_KEY` | Query structured public data across 176 platforms / 1,821 capabilities (social, e-commerce, per-platform vertical video transcripts, and SEO / GEO). Sends an `Idempotency-Key` header per call. |
+| `everyinfra_social_data` | `POST /api/v1/social` | `EVERYINFRA_API_KEY` | Query structured public data across 176 platforms / 1,826 capabilities as of 2026-12-28 (social, e-commerce, per-platform vertical video transcripts, and SEO / GEO). Sends an `Idempotency-Key` header per call. |
 | `everyinfra_catalog` | `GET /api/v1/social/catalog?compact=1` | Optional | Read-only discovery of live platform slugs and actions by `keyword` or `category` before invoking `everyinfra_social_data`. |
 
 ## 3. Usage Examples
@@ -55,7 +55,7 @@ If you prefer connecting via OpenAgent's existing MCP provider support instead o
 {
   "name": "everyinfra",
   "label": "EveryInfra MCP",
-  "description": "Unified MCP server for 176 public data platforms (1,821 capabilities) and 17 AI search tools.",
+  "description": "Unified MCP server for 176 public data platforms (1,826 capabilities as of 2026-12-28) and 17 AI search tools.",
   "category": "search",
   "transport": "streamable_http",
   "url": "https://api.everyinfra.com/mcp",
