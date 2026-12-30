@@ -12,6 +12,7 @@
 - [English documentation index](README.md)：英文文档索引。
 - [深度思考沙箱](sandbox.zh-CN.md)：通过 `SANDBOX_PROVIDER` 选择沙箱后端（百度 CFC 或 boxd）及相关配置。
 - [使用 Agent Nexus 发现服务（可选）](agent-nexus.zh-CN.md)：利用现有 MCP provider 支持，三步完成可选的服务发现设置，免费可用且无需新增依赖。
+- [EveryInfra 内置工具与可选 MCP 配置指南](everyinfra.zh-CN.md)：使用 `EVERYINFRA_API_KEY` 接入 176 平台 / 1,826 公开数据能力（截至 2026-12-28）与 17 项 AI 搜索工具，零新增依赖。
 
 ## 文档维护约定
 

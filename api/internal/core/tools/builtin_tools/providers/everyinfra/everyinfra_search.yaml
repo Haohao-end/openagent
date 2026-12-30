@@ -1,0 +1,37 @@
+name: everyinfra_search
+label: EveryInfra AI 搜索与网页读取
+description: 调用 EveryInfra 17 项 AI 搜索工具（web/news/deep/read/map/crawl/scholar/shopping 等），支持网页检索与 Markdown 正文提取
+params:
+  - name: tool
+    label: 默认搜索工具
+    type: select
+    default: web
+    required: false
+    options:
+      - value: web
+        label: Web 搜索 (web)
+      - value: news
+        label: 新闻检索 (news)
+      - value: deep
+        label: 深度研究 (deep)
+      - value: read
+        label: 网页正文读取 (read)
+      - value: map
+        label: 站点链接发现 (map)
+      - value: crawl
+        label: 站点抓取 (crawl)
+      - value: scholar
+        label: 学术检索 (scholar)
+      - value: shopping
+        label: 电商检索 (shopping)
+      - value: forum
+        label: 社区讨论 (forum)
+      - value: places
+        label: 地点检索 (places)
+  - name: num
+    label: 默认返回条数
+    type: number
+    default: 5
+    min: 1
+    max: 20
+    required: false

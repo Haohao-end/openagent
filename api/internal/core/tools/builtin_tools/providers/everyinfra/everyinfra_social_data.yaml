@@ -1,0 +1,14 @@
+name: everyinfra_social_data
+label: EveryInfra 公开数据 API
+description: 调用 176 平台 / 1,826 项结构化公开数据能力（截至 2026-12-28：Data APIs 156/1,757 + SEO / GEO 20/69），支持按平台垂直视频字幕、电商与社媒检索
+params:
+  - name: platform
+    label: 默认平台 slug（可选）
+    type: string
+    default: ""
+    required: false
+  - name: action
+    label: 默认动作名称（可选）
+    type: string
+    default: ""
+    required: false
