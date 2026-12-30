@@ -91,7 +91,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 #### Atlas Cloud
 
 <p align="center">
-  <img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" />
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud ist ein Modellanbieter auf OpenRouter. Integrieren Sie es in diesem Projekt über `ATLASCLOUD_API_KEY` und `ATLASCLOUD_API_BASE`.
@@ -101,11 +101,11 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 #### EveryInfra
 
 <p align="center">
-  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- EveryInfra bietet Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
-- Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](docs/everyinfra.zh-CN.md).
+- [EveryInfra](https://everyinfra.com/en?ref=openagent) Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
+- Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](docs/everyinfra.md).
 
 #### Bloome
 
