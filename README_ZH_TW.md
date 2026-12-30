@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>本專案由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 及 Bloome 贊助</strong>
+    <strong>本專案由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 與 Bloome 贊助</strong>
   </p>
 
   <p align="center">
