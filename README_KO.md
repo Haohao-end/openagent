@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>후원: <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> 및 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>후원: <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome 및 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
   </p>
 
   <p align="center">
@@ -24,7 +24,6 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault server listing" /></a>
   </p>
 
   <p align="center">
@@ -99,15 +98,22 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 - 공식 웹사이트: [Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
 - 통합 문서: [https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
+#### EveryInfra
+
+<p align="center">
+  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+</p>
+
+- EveryInfra는 OpenAgent의 에이전트와 워크플로우를 위해 실시간 웹 검색 및 구조화된 공개 데이터 API를 제공합니다. 옵션 내장 도구는 AI 검색, 플랫폼 데이터 접근, 그리고 API Key가 필요 없는 카탈로그 탐색을 지원합니다.
+- 인증이 필요한 도구를 사용하려면 `EVERYINFRA_API_KEY`를 설정하세요. 자세한 내용은 [EveryInfra 통합 가이드](docs/everyinfra.zh-CN.md)를 참조하세요.
+
 #### Bloome
 
 <p align="center">
-  <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">
-    <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-  </a>
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 공식 웹사이트: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 이 서비스는 더 이상 유지 관리되지 않습니다 (공식 웹사이트 링크는 제거됨).
 
 #### Boxd
 
@@ -295,7 +301,7 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 
 ## 감사의 말
 
-- Atlas Cloud와 Bloome이 OpenAgent를 지원해 주셔서 감사합니다.
+- Atlas Cloud, EveryInfra, Bloome에게 OpenAgent 지원을 받아 감사드립니다.
 - 루이 양과 하오위 왕(존스 홉킨스 대학교)에게 특별히 감사드립니다. 내장 도구 아이콘 URL 구성에서 Host Header 포이즈닝 문제를 책임감 있게 보고하여 프로젝트의 보안을 개선하는 데 도움을 주셨습니다.
 - Ryan B에게 특별히 감사드립니다. 커스텀 API-도구 서버 URL에서 SSRF 취약점을 책임감 있게 보고하고 프로젝트의 아웃바운드 요청 보안 개선에 도움을 주셨습니다.
 - 汪钶楠(왕칸난)에게 감사드립니다. macOS 스크린샷 도우미의 AppleScript 인수 처리 관련 문제를 보고하고 안전한 수정 사항을 검증하는 데 도움을 주셨습니다.
