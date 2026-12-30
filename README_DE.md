@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Gesponsert von <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> und <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>Gesponsert von <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome und <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
   </p>
 
   <p align="center">
@@ -24,7 +24,6 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault-Servereintrag" /></a>
   </p>
 
   <p align="center">
@@ -99,15 +98,22 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 - Offizielle Webseite: [Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
 - Integrationsdokumentation: [https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
+#### EveryInfra
+
+<p align="center">
+  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+</p>
+
+- EveryInfra bietet Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
+- Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](docs/everyinfra.zh-CN.md).
+
 #### Bloome
 
 <p align="center">
-  <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">
-    <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-  </a>
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Offizielle Webseite: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Dieser Dienst wird nicht mehr gepflegt (die offizielle Website-Verlinkung wurde entfernt).
 
 #### Boxd
 
@@ -295,7 +301,7 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 
 ## Danksagungen
 
-- Danke an Atlas Cloud und Bloome für die Unterstützung von OpenAgent.
+- Danke an Atlas Cloud, EveryInfra und Bloome für die Unterstützung von OpenAgent.
 - Besonderer Dank an Rui Yang und Haoyu Wang (Johns Hopkins University) für das verantwortungsvolle Melden eines Host-Header-Poisoning-Problems im integrierten Tool-Icon-URL-Konstruktion und zur Verbesserung der Sicherheit dieses Projekts.
 - Besonderer Dank an Ryan B für das verantwortungsvolle Melden einer SSRF-Sicherheitslücke in der benutzerdefinierten API-Tool-Server-URL und zur Verbesserung der ausgehenden Anfragensicherheit des Projekts.
 - Danke an 汪钶楠 (Wang Kenan) für das Melden eines AppleScript-Argumentbehandlungs-Problems im macOS-Screenshot-Helfer und zur Hilfe bei der Überprüfung einer sicheren Lösung.

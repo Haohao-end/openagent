@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>本專案由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> 及 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 贊助</strong>
+    <strong>本專案由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>、Bloome 及 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 贊助</strong>
   </p>
 
   <p align="center">
@@ -24,7 +24,6 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault 專案目錄" /></a>
   </p>
 
   <p align="center">
@@ -99,15 +98,22 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 - 官方網站：[Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
 - 整合文件：[https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
+#### EveryInfra
+
+<p align="center">
+  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+</p>
+
+- EveryInfra 為 OpenAgent 的智慧體和 Workflow 提供即時網頁搜尋及結構化公開資料 API。可選內建工具支援 AI 搜尋、平台資料存取和無需 API Key 的能力目錄查詢。
+- 設定 `EVERYINFRA_API_KEY` 即可使用需鑑權的工具，詳情見 [EveryInfra 整合指南](docs/everyinfra.zh-CN.md)。
+
 #### Bloome
 
 <p align="center">
-  <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">
-    <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-  </a>
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。官方網站：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。該服務已停止維護（官方網站連結已失效，此處僅保留歷史記錄）。
 
 #### Boxd
 
@@ -295,7 +301,7 @@ Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還�
 
 ## 鳴謝
 
-- 感謝 Atlas Cloud 與 Bloome 對 OpenAgent 的支援。
+- 感謝 Atlas Cloud、EveryInfra 與 Bloome 對 OpenAgent 的支援。
 - 特別感謝 Rui Yang 與 Haoyu Wang（Johns Hopkins University）負責任地回報內建工具圖示 URL 建構中的 Host Header 注入問題，並協助改善本專案的安全性。
 - 特別感謝 Ryan B 負責任地回報自訂 API 工具伺服器 URL 的 SSRF 漏洞，並協助改善專案的外出請求安全性。
 - 感謝 汪钶楠（Wang Kenan）回報 macOS 截圖輔助工具中的 AppleScript 參數處理疑慮，並協助確認安全的修復方案。

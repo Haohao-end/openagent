@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> e <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome e <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
   </p>
 
   <p align="center">
@@ -24,7 +24,6 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="Listagem de servidor MCPVault" /></a>
   </p>
 
   <p align="center">
@@ -99,15 +98,22 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 - Site oficial: [Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
 - Documentação de integração: [https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
+#### EveryInfra
+
+<p align="center">
+  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+</p>
+
+- EveryInfra oferece APIs de pesquisa web em tempo real e dados públicos estruturados para agentes e workflows do OpenAgent. O provedor embutido opcional suporta pesquisa com IA, acesso a dados de plataformas e descoberta de catálogo sem API Key.
+- Defina `EVERYINFRA_API_KEY` para usar as ferramentas autenticadas. Consulte o [guia de integração do EveryInfra](docs/everyinfra.zh-CN.md) para mais detalhes.
+
 #### Bloome
 
 <p align="center">
-  <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">
-    <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-  </a>
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Site oficial: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Este serviço não é mais mantido (o link para o site oficial foi removido).
 
 #### Boxd
 
@@ -295,7 +301,7 @@ O repositório já inclui testes automatizados de backend e frontend.
 
 ## Agradecimentos
 
-- Obrigado à Atlas Cloud e Bloome por apoiar o OpenAgent.
+- Obrigado à Atlas Cloud, EveryInfra e Bloome por apoiarem o OpenAgent.
 - Agradecimentos especiais ao Rui Yang e Haoyu Wang (Johns Hopkins University) por reportarem de forma responsável um problema de envenenamento de Host Header na construção de URL do ícone de ferramenta integrado e ajudarem a melhorar a segurança deste projeto.
 - Agradecimentos especiais ao Ryan B por reportar de forma responsável uma vulnerabilidade SSRF na URL do servidor de ferramentas de API personalizada e ajudar a melhorar a segurança de requisições de saída do projeto.
 - Obrigado a 汪钶楠 (Wang Kenan) por reportar uma preocupação de manipulação de argumentos AppleScript no helper de captura de tela do macOS e ajudar a verificar uma correção segura.

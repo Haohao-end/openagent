@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>本项目由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> 与 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 赞助</strong>
+    <strong>本项目由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>、Bloome 与 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 赞助</strong>
   </p>
 
   <p align="center">
@@ -24,7 +24,6 @@
   </p>
 
   <p align="center">
-    <a href="https://mcpvault.io/servers/haohao-end-openagent"><img src="https://mcpvault.io/badge/haohao-end-openagent.svg" alt="MCPVault 项目目录" /></a>
   </p>
 
   <p align="center">
@@ -99,15 +98,22 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 - 官方网站：[Atlas Cloud](https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent)
 - 接入文档：[https://www.atlascloud.ai/docs](https://www.atlascloud.ai/docs)
 
+#### EveryInfra
+
+<p align="center">
+  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+</p>
+
+- EveryInfra 为 OpenAgent 的智能体和工作流提供实时网页搜索及结构化公开数据 API。可选内置工具支持 AI 搜索、平台数据访问和无需 API Key 的能力目录查询。
+- 配置 `EVERYINFRA_API_KEY` 即可使用需鉴权的工具，详见 [EveryInfra 集成指南](docs/everyinfra.zh-CN.md)。
+
 #### Bloome
 
 <p align="center">
-  <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">
-    <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-  </a>
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。官方网站：[Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
+- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。该服务已停止维护（官网链接已失效，此处仅作历史保留）。
 
 #### Boxd
 
@@ -297,7 +303,7 @@ API Key 的凭据管理和权限范围说明见 [API Key 文档](docs/api-keys.z
 
 ## 鸣谢
 
-- 感谢 Atlas Cloud 和 Bloome 为 OpenAgent 提供支持。
+- 感谢 Atlas Cloud、EveryInfra 和 Bloome 为 OpenAgent 提供支持。
 - 感谢 Rui Yang 和 Haoyu Wang（Johns Hopkins University）以负责任披露的方式报告了内置工具图标 URL 构造中的 Host Header poisoning 问题，帮助项目进一步改进安全性。
 - 感谢 Ryan B 以负责任披露的方式报告了自定义 API 工具服务端 URL 中的 SSRF 漏洞，帮助项目改进出站请求的安全性。
 - 感谢汪钶楠（Wang Kenan）报告 macOS 截图工具中 AppleScript 参数处理方面的潜在风险，并协助项目核验安全修复。
