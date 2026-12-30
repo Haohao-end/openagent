@@ -91,7 +91,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 #### Atlas Cloud
 
 <p align="center">
-  <img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" />
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud 是 OpenRouter 上的模型供應商。您可以在本專案中透過 `ATLASCLOUD_API_KEY` 與 `ATLASCLOUD_API_BASE` 進行整合。
@@ -101,10 +101,10 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 #### EveryInfra
 
 <p align="center">
-  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- EveryInfra 為 OpenAgent 的智慧體和 Workflow 提供即時網頁搜尋及結構化公開資料 API。可選內建工具支援 AI 搜尋、平台資料存取和無需 API Key 的能力目錄查詢。
+- [EveryInfra](https://everyinfra.com/en?ref=openagent) OpenAgent 的智慧體和 Workflow 提供即時網頁搜尋及結構化公開資料 API。可選內建工具支援 AI 搜尋、平台資料存取和無需 API Key 的能力目錄查詢。
 - 設定 `EVERYINFRA_API_KEY` 即可使用需鑑權的工具，詳情見 [EveryInfra 整合指南](docs/everyinfra.zh-CN.md)。
 
 #### Bloome

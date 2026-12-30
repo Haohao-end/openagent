@@ -91,7 +91,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 #### Atlas Cloud
 
 <p align="center">
-  <img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" />
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud は OpenRouter 上のモデルプロバイダーです。`ATLASCLOUD_API_KEY` と `ATLASCLOUD_API_BASE` を通じてこのプロジェクトに統合します。
@@ -101,11 +101,11 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 #### EveryInfra
 
 <p align="center">
-  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- EveryInfra は、OpenAgent のエージェントとワークフロー向けにリアルタイム Web 検索および構造化公開データ API を提供します。オプションの組み込みツールは AI 検索、プラットフォーム データ アクセス、および API Key が不要なカタログ取得に対応します。
-- 認証付きツールを使用するには `EVERYINFRA_API_KEY` を設定し、詳細は [EveryInfra 統合ガイド](docs/everyinfra.zh-CN.md) を参照してください。
+- [EveryInfra](https://everyinfra.com/en?ref=openagent)、OpenAgent のエージェントとワークフロー向けにリアルタイム Web 検索および構造化公開データ API を提供します。オプションの組み込みツールは AI 検索、プラットフォーム データ アクセス、および API Key が不要なカタログ取得に対応します。
+- 認証付きツールを使用するには `EVERYINFRA_API_KEY` を設定し、詳細は [EveryInfra 統合ガイド](docs/everyinfra.md) を参照してください。
 
 #### Bloome
 

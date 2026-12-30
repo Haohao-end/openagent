@@ -91,7 +91,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 #### Atlas Cloud
 
 <p align="center">
-  <img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" />
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud é um provedor de modelos no OpenRouter. Integre-o neste projeto através de `ATLASCLOUD_API_KEY` e `ATLASCLOUD_API_BASE`.
@@ -101,11 +101,11 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 #### EveryInfra
 
 <p align="center">
-  <img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" />
+  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- EveryInfra oferece APIs de pesquisa web em tempo real e dados públicos estruturados para agentes e workflows do OpenAgent. O provedor embutido opcional suporta pesquisa com IA, acesso a dados de plataformas e descoberta de catálogo sem API Key.
-- Defina `EVERYINFRA_API_KEY` para usar as ferramentas autenticadas. Consulte o [guia de integração do EveryInfra](docs/everyinfra.zh-CN.md) para mais detalhes.
+- [EveryInfra](https://everyinfra.com/en?ref=openagent) APIs de pesquisa web em tempo real e dados públicos estruturados para agentes e workflows do OpenAgent. O provedor embutido opcional suporta pesquisa com IA, acesso a dados de plataformas e descoberta de catálogo sem API Key.
+- Defina `EVERYINFRA_API_KEY` para usar as ferramentas autenticadas. Consulte o [guia de integração do EveryInfra](docs/everyinfra.md) para mais detalhes.
 
 #### Bloome
 
