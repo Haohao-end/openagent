@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>후원: <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome 및 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>후원: <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>, <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>, Bloome</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent) OpenAgent의 에이전트와 워크플로우를 위해 실시간 웹 검색 및 구조화된 공개 데이터 API를 제공합니다. 옵션 내장 도구는 AI 검색, 플랫폼 데이터 접근, 그리고 API Key가 필요 없는 카탈로그 탐색을 지원합니다.
+- [EveryInfra](https://everyinfra.com/?ref=openagent) OpenAgent의 에이전트와 워크플로우를 위해 실시간 웹 검색 및 구조화된 공개 데이터 API를 제공합니다. 옵션 내장 도구는 AI 검색, 플랫폼 데이터 접근, 그리고 API Key가 필요 없는 카탈로그 탐색을 지원합니다.
 - 인증이 필요한 도구를 사용하려면 `EVERYINFRA_API_KEY`를 설정하세요. 자세한 내용은 [EveryInfra 통합 가이드](docs/everyinfra.md)를 참조하세요.
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 이 서비스는 더 이상 유지 관리되지 않습니다 (공식 웹사이트 링크는 제거됨).
 
 #### Boxd
 
@@ -307,3 +299,12 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 - 汪钶楠(왕칸난)에게 감사드립니다. macOS 스크린샷 도우미의 AppleScript 인수 처리 관련 문제를 보고하고 안전한 수정 사항을 검증하는 데 도움을 주셨습니다.
 
 <p align="right">(<a href="#readme-top">맨 위로 이동</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 이 서비스는 더 이상 유지 관리되지 않습니다 (공식 웹사이트 링크는 제거됨).

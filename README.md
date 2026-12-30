@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Sponsored by <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome and <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>Sponsored by <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>, <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>, Bloome</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent) provides live web search and structured public data APIs for OpenAgent agents and workflows. The optional built-in provider supports AI search, platform data access, and keyless catalog discovery.
+- [EveryInfra](https://everyinfra.com/?ref=openagent) provides live web search and structured public data APIs for OpenAgent agents and workflows. The optional built-in provider supports AI search, platform data access, and keyless catalog discovery.
 - Set `EVERYINFRA_API_KEY` to enable authenticated tools. See the [EveryInfra integration guide](docs/everyinfra.md) for details.
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).
 
 #### Boxd
 
@@ -308,3 +300,12 @@ The repository already includes automated backend and frontend tests.
 - Thanks to 汪钶楠 (Wang Kenan) for reporting an AppleScript argument-handling concern in the macOS screenshot helper and helping us verify a safe fix.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).

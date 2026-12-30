@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>スポンサー： <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>、Bloome、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>スポンサー： <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>、Bloome</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent)、OpenAgent のエージェントとワークフロー向けにリアルタイム Web 検索および構造化公開データ API を提供します。オプションの組み込みツールは AI 検索、プラットフォーム データ アクセス、および API Key が不要なカタログ取得に対応します。
+- [EveryInfra](https://everyinfra.com/?ref=openagent)、OpenAgent のエージェントとワークフロー向けにリアルタイム Web 検索および構造化公開データ API を提供します。オプションの組み込みツールは AI 検索、プラットフォーム データ アクセス、および API Key が不要なカタログ取得に対応します。
 - 認証付きツールを使用するには `EVERYINFRA_API_KEY` を設定し、詳細は [EveryInfra 統合ガイド](docs/everyinfra.md) を参照してください。
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。本サービスはメンテナンスを終了しました（公式ウェブサイトへのリンクは削除）。
 
 #### Boxd
 
@@ -307,3 +299,12 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 - 汪钶楠（Wang Kenan）氏には、macOS 用スクリーンショットヘルパーにおける AppleScript 引数処理に関する懸念を報告され、安全な修正の検証にご協力いただいたため感謝申し上げます。
 
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。本サービスはメンテナンスを終了しました（公式ウェブサイトへのリンクは削除）。
