@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>スポンサー： <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>、Bloome</strong>
+    <strong>スポンサー： <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>とBloome</strong>
   </p>
 
   <p align="center">
