@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome e <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>Patrocinado por <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>, <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>, Bloome</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent) APIs de pesquisa web em tempo real e dados públicos estruturados para agentes e workflows do OpenAgent. O provedor embutido opcional suporta pesquisa com IA, acesso a dados de plataformas e descoberta de catálogo sem API Key.
+- [EveryInfra](https://everyinfra.com/?ref=openagent) APIs de pesquisa web em tempo real e dados públicos estruturados para agentes e workflows do OpenAgent. O provedor embutido opcional suporta pesquisa com IA, acesso a dados de plataformas e descoberta de catálogo sem API Key.
 - Defina `EVERYINFRA_API_KEY` para usar as ferramentas autenticadas. Consulte o [guia de integração do EveryInfra](docs/everyinfra.md) para mais detalhes.
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Este serviço não é mais mantido (o link para o site oficial foi removido).
 
 #### Boxd
 
@@ -307,3 +299,12 @@ O repositório já inclui testes automatizados de backend e frontend.
 - Obrigado a 汪钶楠 (Wang Kenan) por reportar uma preocupação de manipulação de argumentos AppleScript no helper de captura de tela do macOS e ajudar a verificar uma correção segura.
 
 <p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Este serviço não é mais mantido (o link para o site oficial foi removido).

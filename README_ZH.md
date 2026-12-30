@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>本项目由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>、Bloome 与 <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 赞助</strong>
+    <strong>本项目由 <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>、<a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>、<a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a> 与 Bloome 赞助</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent) OpenAgent 的智能体和工作流提供实时网页搜索及结构化公开数据 API。可选内置工具支持 AI 搜索、平台数据访问和无需 API Key 的能力目录查询。
+- [EveryInfra](https://everyinfra.com/?ref=openagent) OpenAgent 的智能体和工作流提供实时网页搜索及结构化公开数据 API。可选内置工具支持 AI 搜索、平台数据访问和无需 API Key 的能力目录查询。
 - 配置 `EVERYINFRA_API_KEY` 即可使用需鉴权的工具，详见 [EveryInfra 集成指南](docs/everyinfra.zh-CN.md)。
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。该服务已停止维护（官网链接已失效，此处仅作历史保留）。
 
 #### Boxd
 
@@ -309,3 +301,12 @@ API Key 的凭据管理和权限范围说明见 [API Key 文档](docs/api-keys.z
 - 感谢汪钶楠（Wang Kenan）报告 macOS 截图工具中 AppleScript 参数处理方面的潜在风险，并协助项目核验安全修复。
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。该服务已停止维护（官网链接已失效，此处仅作历史保留）。

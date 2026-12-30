@@ -10,7 +10,7 @@
   </p>
 
   <p align="center">
-    <strong>Gesponsert von <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/en?ref=openagent">EveryInfra</a>, Bloome und <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
+    <strong>Gesponsert von <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://everyinfra.com/?ref=openagent">EveryInfra</a>, <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a>, Bloome</strong>
   </p>
 
   <p align="center">
@@ -101,19 +101,11 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/en?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
-- [EveryInfra](https://everyinfra.com/en?ref=openagent) Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
+- [EveryInfra](https://everyinfra.com/?ref=openagent) Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
 - Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](docs/everyinfra.md).
-
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Dieser Dienst wird nicht mehr gepflegt (die offizielle Website-Verlinkung wurde entfernt).
 
 #### Boxd
 
@@ -307,3 +299,12 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 - Danke an 汪钶楠 (Wang Kenan) für das Melden eines AppleScript-Argumentbehandlungs-Problems im macOS-Screenshot-Helfer und zur Hilfe bei der Überprüfung einer sicheren Lösung.
 
 <p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
+
+
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Dieser Dienst wird nicht mehr gepflegt (die offizielle Website-Verlinkung wurde entfernt).
