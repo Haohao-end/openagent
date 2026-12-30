@@ -117,6 +117,14 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 - [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) は OpenAgent 向けのクラウド VM サンドボックスを提供します。利用するには `SANDBOX_PROVIDER=boxd` を設定してください。[連携ガイド](https://docs.boxd.sh/use-cases/oss-integrations/openagent)と[サンドボックスのドキュメント](docs/sandbox.md)を参照してください。
 
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。本サービスはメンテナンスを終了しました（公式ウェブサイトへのリンクは削除）。
+
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
 ## 始め方
@@ -301,10 +309,3 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 
 
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。本サービスはメンテナンスを終了しました（公式ウェブサイトへのリンクは削除）。

@@ -117,6 +117,14 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
 - [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 為 OpenAgent 提供雲端虛擬機器沙箱。設定 `SANDBOX_PROVIDER=boxd` 即可使用，詳見[整合指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)與[沙箱文件](docs/sandbox.md)。
 
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。該服務已停止維護（官方網站連結已失效，此處僅保留歷史記錄）。
+
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 
 ## 快速開始
@@ -301,10 +309,3 @@ Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還�
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 
 
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。該服務已停止維護（官方網站連結已失效，此處僅保留歷史記錄）。

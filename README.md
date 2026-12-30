@@ -117,6 +117,14 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 
 - [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) provides cloud VM sandboxes for OpenAgent. Set `SANDBOX_PROVIDER=boxd` to use them. See the [integration guide](https://docs.boxd.sh/use-cases/oss-integrations/openagent) and [sandbox documentation](docs/sandbox.md).
 
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Getting Started
@@ -302,10 +310,3 @@ The repository already includes automated backend and frontend tests.
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).

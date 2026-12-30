@@ -117,6 +117,14 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 - [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)는 OpenAgent용 클라우드 VM 샌드박스를 제공합니다. 사용하려면 `SANDBOX_PROVIDER=boxd`로 설정하세요. [연동 가이드](https://docs.boxd.sh/use-cases/oss-integrations/openagent)와 [샌드박스 문서](docs/sandbox.md)를 참고하세요.
 
+#### Bloome
+
+<p align="center">
+  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+</p>
+
+- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 이 서비스는 더 이상 유지 관리되지 않습니다 (공식 웹사이트 링크는 제거됨).
+
 <p align="right">(<a href="#readme-top">맨 위로 이동</a>)</p>
 
 ## 시작하기
@@ -301,10 +309,3 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 <p align="right">(<a href="#readme-top">맨 위로 이동</a>)</p>
 
 
-#### Bloome
-
-<p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
-</p>
-
-- Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다. 이 서비스는 더 이상 유지 관리되지 않습니다 (공식 웹사이트 링크는 제거됨).
