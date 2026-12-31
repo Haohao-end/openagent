@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
+    <a href="../README.md">English</a> · <strong>简体中文</strong> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
 点击图片可查看原始大图。
 
-更多源码级文档请查看[文档索引](docs/README.zh-CN.md)、[可编辑架构图](docs/architecture.drawio)，也可阅读[English documentation index](docs/README.md)。
+更多源码级文档请查看[文档索引](./README.zh-CN.md)、[可编辑架构图](./architecture.drawio)，也可阅读[English documentation index](../README.md)。
 
-详细源码架构说明：[架构文档](docs/architecture.zh-CN.md)。
+详细源码架构说明：[架构文档](./architecture.zh-CN.md)。
 
 ### 技术栈
 
@@ -91,7 +91,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 #### Atlas Cloud
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="../../ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud 是 OpenRouter 的模型提供商。本项目可通过 `ATLASCLOUD_API_KEY` 和 `ATLASCLOUD_API_BASE` 接入。
@@ -101,27 +101,27 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="../../ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
 - [EveryInfra](https://everyinfra.com/?ref=openagent) OpenAgent 的智能体和工作流提供实时网页搜索及结构化公开数据 API。可选内置工具支持 AI 搜索、平台数据访问和无需 API Key 的能力目录查询。
-- 配置 `EVERYINFRA_API_KEY` 即可使用需鉴权的工具，详见 [EveryInfra 集成指南](docs/everyinfra.zh-CN.md)。
+- 配置 `EVERYINFRA_API_KEY` 即可使用需鉴权的工具，详见 [EveryInfra 集成指南](/docs/everyinfra.zh-CN.md)。
 
 #### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+    <img src="../../ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
   </a>
 </p>
 
-- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 为 OpenAgent 提供云端虚拟机沙箱。设置 `SANDBOX_PROVIDER=boxd` 即可使用，详见[集成指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)和[沙箱文档](docs/sandbox.zh-CN.md)。
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 为 OpenAgent 提供云端虚拟机沙箱。设置 `SANDBOX_PROVIDER=boxd` 即可使用，详见[集成指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)和[沙箱文档](/docs/sandbox.zh-CN.md)。
 
 
 #### Bloome
 
 <p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+  <img src="../../ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
 - Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。
@@ -259,9 +259,9 @@ npm run test:unit -- --run
 - 沙箱与产物输出：支持脚本执行、代码处理、文件生成和附件导出，适合需要实际产出的任务。
 - 调试与结果验证：右侧调试区用于发起真实对话，查看深入思考轨迹、任务状态、生成产物和最终结果。
 
-Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢复。事件生命周期和持久化行为请参阅[Trace 文档](docs/trace.zh-CN.md)。
+Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢复。事件生命周期和持久化行为请参阅[Trace 文档](/docs/trace.zh-CN.md)。
 
-沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://boxd.sh) 虚拟机，详见[沙箱文档](docs/sandbox.zh-CN.md)。
+沙箱默认使用百度 CFC。设置 `SANDBOX_PROVIDER=boxd` 可改用 [boxd](https://boxd.sh) 虚拟机，详见[沙箱文档](/docs/sandbox.zh-CN.md)。
 
 ### 3. 可视化工作流编辑器
 
@@ -281,7 +281,7 @@ Callable 执行轨迹随实时运行事件到达，不会从历史消息中恢�
 
 应用发布后，可以通过 `POST /api/openapi/chat` 进行标准调用或流式调用，并支持多轮对话所需的会话标识。
 
-API Key 的凭据管理和权限范围说明见 [API Key 文档](docs/api-keys.zh-CN.md)。
+API Key 的凭据管理和权限范围说明见 [API Key 文档](/docs/api-keys.zh-CN.md)。
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 

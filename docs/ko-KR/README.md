@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <strong>한국어</strong>
+    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <strong>한국어</strong>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
 전체 해상도의 아키텍처 이미지를 보려면 다이어그램을 클릭하세요.
 
-[문서 인덱스](docs/README.md)와 [중국어 문서 인덱스](docs/README.zh-CN.md)를 참조하세요.
+[문서 인덱스](/docs/README.md)와 [중국어 문서 인덱스](/docs/README.zh-CN.md)를 참조하세요.
 
-상세한 소스 수준 가이드: [아키텍처 문서](docs/architecture.md).
+상세한 소스 수준 가이드: [아키텍처 문서](/docs/architecture.md).
 
 ### 사용된 기술
 
@@ -91,7 +91,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 #### Atlas Cloud
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="../../ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud는 OpenRouter의 모델 제공업체입니다. `ATLASCLOUD_API_KEY` 및 `ATLASCLOUD_API_BASE`를 통해 이 프로젝트에 통합할 수 있습니다.
@@ -101,26 +101,26 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="../../ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
 - [EveryInfra](https://everyinfra.com/?ref=openagent) OpenAgent의 에이전트와 워크플로우를 위해 실시간 웹 검색 및 구조화된 공개 데이터 API를 제공합니다. 옵션 내장 도구는 AI 검색, 플랫폼 데이터 접근, 그리고 API Key가 필요 없는 카탈로그 탐색을 지원합니다.
-- 인증이 필요한 도구를 사용하려면 `EVERYINFRA_API_KEY`를 설정하세요. 자세한 내용은 [EveryInfra 통합 가이드](docs/everyinfra.md)를 참조하세요.
+- 인증이 필요한 도구를 사용하려면 `EVERYINFRA_API_KEY`를 설정하세요. 자세한 내용은 [EveryInfra 통합 가이드](/docs/everyinfra.md)를 참조하세요.
 
 #### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+    <img src="../../ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
   </a>
 </p>
 
-- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)는 OpenAgent용 클라우드 VM 샌드박스를 제공합니다. 사용하려면 `SANDBOX_PROVIDER=boxd`로 설정하세요. [연동 가이드](https://docs.boxd.sh/use-cases/oss-integrations/openagent)와 [샌드박스 문서](docs/sandbox.md)를 참고하세요.
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent)는 OpenAgent용 클라우드 VM 샌드박스를 제공합니다. 사용하려면 `SANDBOX_PROVIDER=boxd`로 설정하세요. [연동 가이드](https://docs.boxd.sh/use-cases/oss-integrations/openagent)와 [샌드박스 문서](/docs/sandbox.md)를 참고하세요.
 
 #### Bloome
 
 <p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+  <img src="../../ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
 - Bloome은 AI 에이전트 IM 플랫폼으로, AI 에이전트와 상호작용하고 협력적인 커뮤니티를 구축할 수 있습니다.
@@ -258,7 +258,7 @@ npm run test:unit -- --run
 - 샌드박스 및 산출물: 구체적인 결과가 필요한 작업을 위해 스크립트 실행, 코드 처리, 파일 생성, 첨부 파일 내보내기를 지원합니다.
 - 디버깅 및 결과 검증: 오른쪽 패널을 사용하여 실제 대화를 실행하고 심층 실행 타임라인, 작업 상태, 생성된 아티팩트 및 최종 결과를 검사할 수 있습니다.
 
-호출 가능한 실행 추적은 라이브 런과 함께 도착하며 메시지 기록에서 복원되지 않습니다. 이벤트 수명주기와 지속 동작에 대해 [추적 가이드](docs/trace.md)를 참조하세요.
+호출 가능한 실행 추적은 라이브 런과 함께 도착하며 메시지 기록에서 복원되지 않습니다. 이벤트 수명주기와 지속 동작에 대해 [추적 가이드](/docs/trace.md)를 참조하세요.
 
 
 ### 3. 시각적 워크플로우 편집기
@@ -279,7 +279,7 @@ LLM, 도구, 데이터셋 검색, 코드, HTTP 요청, 템플릿 변환, 텍스�
 
 앱을 게시하고 표준 또는 스트리밍 응답을 통해 `POST /api/openapi/chat`로 호출할 수 있으며, 멀티턴 대화 식별자 지원도 포함됩니다.
 
-[API 키 가이드](docs/api-keys.md)에서 자격 증명과 지원 API Key 범위를 관리할 수 있습니다.
+[API 키 가이드](/docs/api-keys.md)에서 자격 증명과 지원 API Key 범위를 관리할 수 있습니다.
 
 <p align="right">(<a href="#readme-top">맨 위로 이동</a>)</p>
 

@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
+    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
 點擊圖片可查看原始大圖。
 
-更多原始碼級文件請查看[文件索引](docs/README.zh-CN.md)，也可閱讀 [English documentation index](docs/README.md)。
+更多原始碼級文件請查看[文件索引](/docs/README.zh-CN.md)，也可閱讀 [English documentation index](/docs/README.md)。
 
-詳細原始碼架構說明：[架構文件](docs/architecture.zh-CN.md)。
+詳細原始碼架構說明：[架構文件](/docs/architecture.zh-CN.md)。
 
 ### 技術棧
 
@@ -91,7 +91,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 #### Atlas Cloud
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="../../ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud 是 OpenRouter 上的模型供應商。您可以在本專案中透過 `ATLASCLOUD_API_KEY` 與 `ATLASCLOUD_API_BASE` 進行整合。
@@ -101,26 +101,26 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="../../ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
 - [EveryInfra](https://everyinfra.com/?ref=openagent) OpenAgent 的智慧體和 Workflow 提供即時網頁搜尋及結構化公開資料 API。可選內建工具支援 AI 搜尋、平台資料存取和無需 API Key 的能力目錄查詢。
-- 設定 `EVERYINFRA_API_KEY` 即可使用需鑑權的工具，詳情見 [EveryInfra 整合指南](docs/everyinfra.zh-CN.md)。
+- 設定 `EVERYINFRA_API_KEY` 即可使用需鑑權的工具，詳情見 [EveryInfra 整合指南](/docs/everyinfra.zh-CN.md)。
 
 #### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+    <img src="../../ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
   </a>
 </p>
 
-- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 為 OpenAgent 提供雲端虛擬機器沙箱。設定 `SANDBOX_PROVIDER=boxd` 即可使用，詳見[整合指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)與[沙箱文件](docs/sandbox.md)。
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) 為 OpenAgent 提供雲端虛擬機器沙箱。設定 `SANDBOX_PROVIDER=boxd` 即可使用，詳見[整合指南](https://docs.boxd.sh/use-cases/oss-integrations/openagent)與[沙箱文件](/docs/sandbox.md)。
 
 #### Bloome
 
 <p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+  <img src="../../ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
 - Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。
@@ -258,7 +258,7 @@ npm run test:unit -- --run
 - 沙箱與產出：支援腳本執行、程式碼處理、檔案生成與附件匯出，滿足需要具體產出的任務。
 - 除錯與結果驗證：利用右側面板執行真實對話，檢視深度執行時間軸、任務狀態、產生之產出與最終結果。
 
-Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](docs/trace.md)。
+Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還原。詳細的事件生命週期與持久化行為請參閱 [Trace 指南](/docs/trace.md)。
 
 
 ### 3. 視覺化工作流編輯器
@@ -279,7 +279,7 @@ Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還�
 
 發布應用程式後，可透過 `POST /api/openapi/chat` 呼叫，支援標準或流式回應，並支援多輪對話識別。
 
-在 [API Key 指南](docs/api-keys.md) 中管理憑證與支援的 API Key 權杖範圍。
+在 [API Key 指南](/docs/api-keys.md) 中管理憑證與支援的 API Key 權杖範圍。
 
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 

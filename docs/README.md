@@ -21,4 +21,4 @@ This directory contains source-grounded documentation for OpenAgent.
 - Distinguish current code behavior from proposed or future capabilities.
 - Prefer focused regression tests and the infrastructure-only Docker workflow for local development; do not imply that the full application containers must be built for every change.
 
-See the [repository README](../README.md), [Chinese README](../README_ZH.md), and [Docker setup](../docker/README.md) for project overview and environment setup.
+See the [repository README](../README.md), [Chinese README](./zh-CN/README.md), and [Docker setup](../docker/README.md) for project overview and environment setup.
