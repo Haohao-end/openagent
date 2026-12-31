@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <strong>Deutsch</strong> · <a href="../ko-KR/README.md">한국어</a>
+    <a href="../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <strong>Deutsch</strong> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -162,7 +162,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](/docs
 
    Für Docker Compose setzen Sie auch den gleichen `WEAVIATE_API_KEY` in `docker/.env`. Compose liest diese Datei, um die zulässige Schlüsselliste von Weaviate zu konfigurieren; `api/.env` liefert den Schlüssel an die OpenAgent-Dienste.
 
-   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise Minor-Version für Minor-Version aktualisiert werden. Siehe [Docker-Einrichtung](docker/README.md).
+   **Upgrade einer bestehenden Installation:** Sichern Sie die PostgreSQL- und Weaviate-Daten und behalten Sie Ihre vorhandenen Umgebungsdateien. Weaviate muss vor dem Start der neuen Version schrittweise Minor-Version für Minor-Version aktualisiert werden. Siehe [Docker-Einrichtung](../../docker/README.md).
 
 4. Den Docker-Stack starten.
 
@@ -189,7 +189,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-Verwenden Sie localhost und die veröffentlichten Ports für PostgreSQL, Redis und Weaviate in Ihrer lokalen `api/.env`-Konfiguration. Einzelheiten finden Sie in der [Docker-Einrichtung](docker/README.md). Verwenden Sie `docker compose up -d --build` für die Container-basierte Bereitstellung, nicht diesen lokalen Arbeitsablauf.
+Verwenden Sie localhost und die veröffentlichten Ports für PostgreSQL, Redis und Weaviate in Ihrer lokalen `api/.env`-Konfiguration. Einzelheiten finden Sie in der [Docker-Einrichtung](../../docker/README.md). Verwenden Sie `docker compose up -d --build` für die Container-basierte Bereitstellung, nicht diesen lokalen Arbeitsablauf.
 
 Setzen Sie `SQLALCHEMY_DATABASE_URI` in `api/.env` passend zu Benutzername, Passwort, Datenbankname und veröffentlichtem Port der lokalen PostgreSQL-Instanz. Führen Sie die Befehle für API, Celery und Frontend jeweils in einem eigenen Terminal aus dem Stammverzeichnis des Repositorys aus. Wenden Sie Migrationen nur auf die vorgesehene lokale Datenbank an; sichern Sie vorhandene Daten vorher.
 

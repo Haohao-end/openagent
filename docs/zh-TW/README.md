@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
+    <a href="../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -162,7 +162,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
 
    使用 Docker Compose 時，請一併在 `docker/.env` 設定相同的 `WEAVIATE_API_KEY`。Compose 會讀取該檔案來設定 Weaviate 的允許金鑰清單；`api/.env` 則提供給 OpenAgent 服務使用。
 
-   **升級既有部署：** 請先備份 PostgreSQL 與 Weaviate 資料，並保留既有環境設定檔。啟動新版本前，Weaviate 必須逐一升級次版本。請參閱 [Docker 設定](docker/README.md)。
+   **升級既有部署：** 請先備份 PostgreSQL 與 Weaviate 資料，並保留既有環境設定檔。啟動新版本前，Weaviate 必須逐一升級次版本。請參閱 [Docker 設定](../../docker/README.md)。
 
 4. 啟動 Docker 堆疊。
 
@@ -189,7 +189,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-在本地 `api/.env` 設定中使用 localhost 與已公布的 port 連接 PostgreSQL、Redis 與 Weaviate。詳細資訊請參閱 [Docker 設定](docker/README.md)。完整堆疊的 `docker compose up -d --build` 仍適用於容器化部署。
+在本地 `api/.env` 設定中使用 localhost 與已公布的 port 連接 PostgreSQL、Redis 與 Weaviate。詳細資訊請參閱 [Docker 設定](../../docker/README.md)。完整堆疊的 `docker compose up -d --build` 仍適用於容器化部署。
 
 請在 `api/.env` 設定 `SQLALCHEMY_DATABASE_URI`，使其符合本機 PostgreSQL 的使用者名稱、密碼、資料庫名稱與映射連接埠。以下 API、Celery 與前端指令分別在獨立終端機中從儲存庫根目錄執行。僅對指定的本機資料庫執行遷移；若已有資料，請先備份。
 
