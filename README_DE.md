@@ -305,6 +305,7 @@ Das Repository enthält bereits automatisierte Backend- und Frontend-Tests.
 - Besonderer Dank an Rui Yang und Haoyu Wang (Johns Hopkins University) für das verantwortungsvolle Melden eines Host-Header-Poisoning-Problems im integrierten Tool-Icon-URL-Konstruktion und zur Verbesserung der Sicherheit dieses Projekts.
 - Besonderer Dank an Ryan B für das verantwortungsvolle Melden einer SSRF-Sicherheitslücke in der benutzerdefinierten API-Tool-Server-URL und zur Verbesserung der ausgehenden Anfragensicherheit des Projekts.
 - Danke an 汪钶楠 (Wang Kenan) für das Melden eines AppleScript-Argumentbehandlungs-Problems im macOS-Screenshot-Helfer und zur Hilfe bei der Überprüfung einer sicheren Lösung.
+- Danke an Ugur Celik ([@ucsurf](https://github.com/ucsurf)) für das verantwortungsvolle Melden eines Sicherheitsbedenken im Workflow-Templating-Rendering.
 
 <p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
