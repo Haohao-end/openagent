@@ -305,6 +305,7 @@ Callable 執行追蹤會隨實際執行即時出現，不會從對話歷史還�
 - 特別感謝 Rui Yang 與 Haoyu Wang（Johns Hopkins University）負責任地回報內建工具圖示 URL 建構中的 Host Header 注入問題，並協助改善本專案的安全性。
 - 特別感謝 Ryan B 負責任地回報自訂 API 工具伺服器 URL 的 SSRF 漏洞，並協助改善專案的外出請求安全性。
 - 感謝 汪钶楠（Wang Kenan）回報 macOS 截圖輔助工具中的 AppleScript 參數處理疑慮，並協助確認安全的修復方案。
+- 感謝 Ugur Celik（[@ucsurf](https://github.com/ucsurf)）負責任地回報工作流模板渲染中的安全疑慮。
 
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 
