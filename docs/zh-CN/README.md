@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="../README.md">English</a> · <strong>简体中文</strong> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
+    <a href="../../README.md">English</a> · <strong>简体中文</strong> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
 点击图片可查看原始大图。
 
-更多源码级文档请查看[文档索引](./README.zh-CN.md)、[可编辑架构图](./architecture.drawio)，也可阅读[English documentation index](../README.md)。
+更多源码级文档请查看[文档索引](../README.zh-CN.md)、[可编辑架构图](../architecture.drawio)，也可阅读[English documentation index](../README.md)。
 
-详细源码架构说明：[架构文档](./architecture.zh-CN.md)。
+详细源码架构说明：[架构文档](../architecture.zh-CN.md)。
 
 ### 技术栈
 
@@ -163,7 +163,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
 
    使用 Docker Compose 时，还要在 `docker/.env` 中设置相同的 `WEAVIATE_API_KEY`。Compose 从该文件读取 Weaviate 的允许密钥列表；`api/.env` 则向 OpenAgent 服务提供密钥。
 
-   **升级现有部署：** 请先备份 PostgreSQL 和 Weaviate 数据，并保留现有环境配置文件。启动新版本前，Weaviate 必须逐个小版本升级。详见 [Docker 配置说明](docker/README.md)。
+   **升级现有部署：** 请先备份 PostgreSQL 和 Weaviate 数据，并保留现有环境配置文件。启动新版本前，Weaviate 必须逐个小版本升级。详见 [Docker 配置说明](../../docker/README.md)。
 
 4. 启动 Docker 编排。
 
@@ -190,7 +190,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-本地 `api/.env` 中的 PostgreSQL、Redis、Weaviate 连接地址应使用 `localhost` 和映射端口，详细配置见 [Docker 配置说明](docker/README.md)。完整的 `docker compose up -d --build` 属于容器化部署流程，不适用于此本地开发方式。
+本地 `api/.env` 中的 PostgreSQL、Redis、Weaviate 连接地址应使用 `localhost` 和映射端口，详细配置见 [Docker 配置说明](../../docker/README.md)。完整的 `docker compose up -d --build` 属于容器化部署流程，不适用于此本地开发方式。
 
 在 `api/.env` 中设置 `SQLALCHEMY_DATABASE_URI`，确保与本地 PostgreSQL 用户名、密码、库名和映射端口一致。以下 API、Celery 和前端命令分别在独立终端中从仓库根目录执行。仅对指定的本地数据库执行迁移，已有数据时先备份。
 

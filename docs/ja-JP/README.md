@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <strong>日本語</strong> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
+    <a href="../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <strong>日本語</strong> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -162,7 +162,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
    Docker Compose 使用時は、`docker/.env` にも同じ `WEAVIATE_API_KEY` を設定してください。Compose はこのファイルを読み込んで Weaviate の許可キー一覧を設定するためです。`api/.env` は OpenAgent の各サービスにキーを供給します。
 
-   **既存環境のアップグレード：** PostgreSQL と Weaviate のデータをバックアップし、既存の環境変数ファイルを保持してください。新しいバージョンを起動する前に、Weaviate はマイナーバージョンを一つずつ上げる必要があります。[Docker セットアップ](docker/README.md) を参照してください。
+   **既存環境のアップグレード：** PostgreSQL と Weaviate のデータをバックアップし、既存の環境変数ファイルを保持してください。新しいバージョンを起動する前に、Weaviate はマイナーバージョンを一つずつ上げる必要があります。[Docker セットアップ](../../docker/README.md) を参照してください。
 
 4. Docker スタックを起動します。
 
@@ -189,7 +189,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-PostgreSQL、Redis、Weaviate については、ローカルの `api/.env` 設定にある localhost と公開ポートを使用します。詳細は [Docker セットアップ](docker/README.md) を参照してください。コンテナ化されたデプロイメントにはフルスタックの `docker compose up -d --build` を、ローカルでの開発用にはこのワークフローを使用してください。
+PostgreSQL、Redis、Weaviate については、ローカルの `api/.env` 設定にある localhost と公開ポートを使用します。詳細は [Docker セットアップ](../../docker/README.md) を参照してください。コンテナ化されたデプロイメントにはフルスタックの `docker compose up -d --build` を、ローカルでの開発用にはこのワークフローを使用してください。
 
 `api/.env` の `SQLALCHEMY_DATABASE_URI` をローカルの PostgreSQL のユーザー名、パスワード、データベース名、公開ポートに合わせて設定してください。以下の API、Celery、フロントエンドのコマンドは、リポジトリのルートから別々のターミナルで実行してください。マイグレーションは対象のローカルデータベースにのみ適用し、既存データは事前にバックアップしてください。
 

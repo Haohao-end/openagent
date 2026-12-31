@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <strong>한국어</strong>
+    <a href="../../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <a href="../de-DE/README.md">Deutsch</a> · <strong>한국어</strong>
   </p>
 
   <p align="center">
@@ -162,7 +162,7 @@ OpenAgent는 단일 채팅 데모가 아니라 AI 애플리케이션을 구축�
 
    Docker Compose의 경우 `docker/.env`에도 동일한 `WEAVIATE_API_KEY`를 설정하세요. Compose가 해당 파일을 읽어 Weaviate의 허용 키 목록을 구성하며, `api/.env`는 OpenAgent 서비스에 키를 제공합니다.
 
-   **기존 설치 업그레이드:** PostgreSQL과 Weaviate 데이터를 백업하고 기존 환경 설정 파일을 보존하세요. 새 버전을 시작하기 전에 Weaviate의 마이너 버전을 하나씩 업그레이드해야 합니다. [Docker 설정](docker/README.md)을 참조하세요.
+   **기존 설치 업그레이드:** PostgreSQL과 Weaviate 데이터를 백업하고 기존 환경 설정 파일을 보존하세요. 새 버전을 시작하기 전에 Weaviate의 마이너 버전을 하나씩 업그레이드해야 합니다. [Docker 설정](../../docker/README.md)을 참조하세요.
 
 4. Docker 스택을 시작합니다.
 
@@ -189,7 +189,7 @@ docker compose up -d --no-build llmops-db llmops-redis llmops-weaviate
 docker compose ps llmops-db llmops-redis llmops-weaviate
 ```
 
-로컬 `api/.env` 구성에서 PostgreSQL, Redis, Weaviate에 대해 localhost와 공개된 포트를 사용하세요. 자세한 내용은 [Docker 설정](docker/README.md)을 참조하세요. 전체 스택 `docker compose up -d --build`는 컨테이너화된 배포용으로 유지하고, 이 로컬 워크플로우에는 사용하지 마세요.
+로컬 `api/.env` 구성에서 PostgreSQL, Redis, Weaviate에 대해 localhost와 공개된 포트를 사용하세요. 자세한 내용은 [Docker 설정](../../docker/README.md)을 참조하세요. 전체 스택 `docker compose up -d --build`는 컨테이너화된 배포용으로 유지하고, 이 로컬 워크플로우에는 사용하지 마세요.
 
 `api/.env`의 `SQLALCHEMY_DATABASE_URI`를 로컬 PostgreSQL 사용자 이름, 비밀번호, 데이터베이스 이름 및 공개 포트와 일치하도록 설정하세요. 아래 API, Celery, 프론트엔드 명령은 저장소 루트에서 각각 별도의 터미널로 실행하세요. 마이그레이션은 대상 로컬 데이터베이스에만 적용하고 기존 데이터는 먼저 백업하세요.
 
