@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <strong>日本語</strong> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
+    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <strong>日本語</strong> · <a href="../de-DE/README.md">Deutsch</a> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 
 図をクリックすると、アーキテクチャのフル解像度の画像が表示されます。
 
-[ドキュメントインデックス](docs/README.md)と[中国語版ドキュメントインデックス](docs/README.zh-CN.md)を参照してください。
+[ドキュメントインデックス](/docs/README.md)と[中国語版ドキュメントインデックス](/docs/README.zh-CN.md)を参照してください。
 
-詳細なソースコードレベルのガイド：[アーキテクチャドキュメント](docs/architecture.md)。
+詳細なソースコードレベルのガイド：[アーキテクチャドキュメント](/docs/architecture.md)。
 
 ### 使用技術
 
@@ -91,7 +91,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 #### Atlas Cloud
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="../../ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud は OpenRouter 上のモデルプロバイダーです。`ATLASCLOUD_API_KEY` と `ATLASCLOUD_API_BASE` を通じてこのプロジェクトに統合します。
@@ -101,26 +101,26 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="../../ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
 - [EveryInfra](https://everyinfra.com/?ref=openagent)、OpenAgent のエージェントとワークフロー向けにリアルタイム Web 検索および構造化公開データ API を提供します。オプションの組み込みツールは AI 検索、プラットフォーム データ アクセス、および API Key が不要なカタログ取得に対応します。
-- 認証付きツールを使用するには `EVERYINFRA_API_KEY` を設定し、詳細は [EveryInfra 統合ガイド](docs/everyinfra.md) を参照してください。
+- 認証付きツールを使用するには `EVERYINFRA_API_KEY` を設定し、詳細は [EveryInfra 統合ガイド](/docs/everyinfra.md) を参照してください。
 
 #### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+    <img src="../../ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
   </a>
 </p>
 
-- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) は OpenAgent 向けのクラウド VM サンドボックスを提供します。利用するには `SANDBOX_PROVIDER=boxd` を設定してください。[連携ガイド](https://docs.boxd.sh/use-cases/oss-integrations/openagent)と[サンドボックスのドキュメント](docs/sandbox.md)を参照してください。
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) は OpenAgent 向けのクラウド VM サンドボックスを提供します。利用するには `SANDBOX_PROVIDER=boxd` を設定してください。[連携ガイド](https://docs.boxd.sh/use-cases/oss-integrations/openagent)と[サンドボックスのドキュメント](/docs/sandbox.md)を参照してください。
 
 #### Bloome
 
 <p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+  <img src="../../ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
 - Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。
@@ -258,7 +258,7 @@ npm run test:unit -- --run
 - サンドボックスと成果物の出力：スクリプト実行、コードの取り扱い、ファイル生成、添付ファイルのエクスポートをサポートし、具体的な成果物が必要なタスクに対応します。
 - デバッグと結果の確認：右側のパネルを使用して実際の会話を実行し、ディープな実行タイムライン、タスクの状態、生成された成果物、最終結果を検証します。
 
-呼び出し可能な実行トレースはライブ実行時に提供され、メッセージ履歴からは復元されません。イベントのライフサイクルと永続化動作については [Trace ガイド](docs/trace.md) を参照してください。
+呼び出し可能な実行トレースはライブ実行時に提供され、メッセージ履歴からは復元されません。イベントのライフサイクルと永続化動作については [Trace ガイド](/docs/trace.md) を参照してください。
 
 
 ### 3. ビジュアルワークフローエディタ
@@ -279,7 +279,7 @@ LLM、ツール、データセット検索、コード、HTTP リクエスト、
 
 アプリを公開し、`POST /api/openapi/chat` 経由で標準レスポンスまたはストリーミングレスポンスで呼び出します。マルチターン会話の識別子にも対応しています。
 
-資格情報とサポートされている API Key スコープの管理は [API Key ガイド](docs/api-keys.md) を参照してください。
+資格情報とサポートされている API Key スコープの管理は [API Key ガイド](/docs/api-keys.md) を参照してください。
 
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 

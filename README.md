@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <strong>English</strong> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
+    <strong>English</strong> · <a href="docs/zh-CN/README.md">简体中文</a> · <a href="docs/zh-TW/README.md">繁體中文</a> · <a href="docs/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/ja-JP/README.md">日本語</a> · <a href="docs/de-DE/README.md">Deutsch</a> · <a href="docs/ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">

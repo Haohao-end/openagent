@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <strong>Deutsch</strong> · <a href="README_KO.md">한국어</a>
+    <a href="../README.md">English</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ja-JP/README.md">日本語</a> · <strong>Deutsch</strong> · <a href="../ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -73,9 +73,9 @@ Unter Einstellungen → Sprache stehen vereinfachtes Chinesisch, Englisch, tradi
 
 Klicken Sie auf das Diagramm, um die Architekturabbildung in voller Auflösung anzusehen.
 
-Sehen Sie sich den [Dokumentationsindex](docs/README.md) und den [chinesischen Dokumentationsindex](docs/README.zh-CN.md) an.
+Sehen Sie sich den [Dokumentationsindex](/docs/README.md) und den [chinesischen Dokumentationsindex](/docs/README.zh-CN.md) an.
 
-Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/architecture.md).
+Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](/docs/architecture.md).
 
 ### Verwendete Technologien
 
@@ -91,7 +91,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 #### Atlas Cloud
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent"><img src="../../ui/public/atlas-cloudXopenagent.jpg" alt="Atlas Cloud" width="560" /></a>
 </p>
 
 - Atlas Cloud ist ein Modellanbieter auf OpenRouter. Integrieren Sie es in diesem Projekt über `ATLASCLOUD_API_KEY` und `ATLASCLOUD_API_BASE`.
@@ -101,26 +101,26 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
 #### EveryInfra
 
 <p align="center">
-  <a href="https://everyinfra.com/?ref=openagent"><img src="ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
+  <a href="https://everyinfra.com/?ref=openagent"><img src="../../ui/public/everyinfra-x-openagent.png" alt="EveryInfra" width="850" /></a>
 </p>
 
 - [EveryInfra](https://everyinfra.com/?ref=openagent) Echtzeit-Web-Suche und strukturierte öffentliche Daten-APIs für OpenAgent-Agenten und Workflows. Die optionale integrierte Lösung unterstützt KI-Suche, Plattformdaten-Zugriff und einen API-Key-freien Katalog-Durchsuchung.
-- Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](docs/everyinfra.md).
+- Um authentifizierte Tools zu nutzen, legen Sie `EVERYINFRA_API_KEY` fest. Details finden Sie im [EveryInfra-Integrationsleitfaden](/docs/everyinfra.md).
 
 #### Boxd
 
 <p align="center">
   <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
-    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+    <img src="../../ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
   </a>
 </p>
 
-- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) stellt Cloud-VM-Sandboxes für OpenAgent bereit. Mit `SANDBOX_PROVIDER=boxd` können Sie diese verwenden. Siehe [Integrationsanleitung](https://docs.boxd.sh/use-cases/oss-integrations/openagent) und [Sandbox-Dokumentation](docs/sandbox.md).
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) stellt Cloud-VM-Sandboxes für OpenAgent bereit. Mit `SANDBOX_PROVIDER=boxd` können Sie diese verwenden. Siehe [Integrationsanleitung](https://docs.boxd.sh/use-cases/oss-integrations/openagent) und [Sandbox-Dokumentation](/docs/sandbox.md).
 
 #### Bloome
 
 <p align="center">
-  <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
+  <img src="../../ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
 - Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können.
@@ -258,7 +258,7 @@ Wichtige Fähigkeiten:
 - Sandbox und Artefakt-Ausgabe: Unterstützen Sie Script-Ausführung, Code-Handhabung, Dateigenerierung und Anhangsexport für Aufgaben, die konkrete Ausgaben benötigen.
 - Debugging und Ergebnisüberprüfung: Nutzen Sie den rechten Bereich, um echte Gespräche auszuführen und tiefe Ausführungszeitlinien, Aufgabenstatus, erzeugte Artefakte und Endergebnisse zu inspizieren.
 
-Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
+Aufrufbare Ausführungsprotokolle werden bei Live-Sitzungen bereitgestellt und werden nicht aus dem Nachrichtenverlauf wiederhergestellt. Sehen Sie sich den [Trace-Leitfaden](/docs/trace.md) für den Ereignis-Lebenszyklus und das Persistenzverhalten an.
 
 
 ### 3. Visueller Workflow-Editor
@@ -279,7 +279,7 @@ Erstellen Sie Datensätze, laden Sie Dokumente hoch, inspizieren Sie Segmente un
 
 Veröffentlichen Sie eine App und rufen Sie sie über `POST /api/openapi/chat` mit standard- oder Streaming-Antworten auf, einschließlich Unterstützung für Mehrturn-Konversations-Identifikatoren.
 
-Verwalten Sie Anmeldeinformationen und unterstützte API-Key-Bereiche im [API-Key-Leitfaden](docs/api-keys.md).
+Verwalten Sie Anmeldeinformationen und unterstützte API-Key-Bereiche im [API-Key-Leitfaden](/docs/api-keys.md).
 
 <p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 
