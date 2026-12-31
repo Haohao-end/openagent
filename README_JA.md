@@ -123,7 +123,7 @@ OpenAgent は、単なるチャットデモではなく、AI アプリケーシ�
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。本サービスはメンテナンスを終了しました（公式ウェブサイトへのリンクは削除）。
+- Bloome は、AI エージェントと対話し、協働型コミュニティを構築できる AI エージェント向け IM プラットフォームです。
 
 <p align="right">(<a href="#readme-top">トップに戻る</a>)</p>
 

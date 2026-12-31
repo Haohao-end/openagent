@@ -123,7 +123,7 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).
+- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

@@ -124,7 +124,7 @@ OpenAgent 不是单一的聊天 Demo，而是一个面向团队和产品化场�
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。该服务已停止维护（官网链接已失效，此处仅作历史保留）。
+- Bloome 是一个 AI Agent 即时通讯平台，你可以与 AI Agent 互动并构建协作社区。
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 

@@ -123,7 +123,7 @@ Detaillierte Informationen zur Quellcode-Ebene: [Architekturdokumentation](docs/
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können. Dieser Dienst wird nicht mehr gepflegt (die offizielle Website-Verlinkung wurde entfernt).
+- Bloome ist eine KI-Agenten-IM-Plattform, auf der Sie mit KI-Agenten interagieren und kollaborative Gemeinschaften aufbauen können.
 
 <p align="right">(<a href="#readme-top">zurück nach oben</a>)</p>
 

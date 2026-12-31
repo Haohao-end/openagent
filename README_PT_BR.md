@@ -123,7 +123,7 @@ Guia detalhado em nível de código-fonte: [Documentação de Arquitetura](docs/
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas. Este serviço não é mais mantido (o link para o site oficial foi removido).
+- Bloome é uma plataforma de IM com agentes de IA onde você pode interagir com agentes e construir comunidades colaborativas.
 
 <p align="right">(<a href="#readme-top">Voltar ao topo</a>)</p>
 
