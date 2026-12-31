@@ -1,6 +1,6 @@
 import time
 from typing import Optional
-from jinja2 import Template
+from jinja2.sandbox import ImmutableSandboxedEnvironment
 from langchain_core.runnables import RunnableConfig
 from langchain_openai import ChatOpenAI
 from internal.core.workflow.entities.node_entity import NodeResult, NodeStatus
@@ -14,6 +14,9 @@ class LLMNode(BaseNode):
     """大语言模型节点"""
     node_data: LLMNodeData
 
+    # 使用沙箱环境渲染模板，防止 SSTI 攻击
+    _env = ImmutableSandboxedEnvironment()
+
     def invoke(self, state: WorkflowState, config: Optional[RunnableConfig] = None) -> WorkflowState:
         """大语言模型节点调用工具，根据输入字段+预设prompt生成对应内容后输出"""
         # 1.提取节点中的输入数据
@@ -21,7 +24,7 @@ class LLMNode(BaseNode):
         inputs_dict = extract_variables_from_state(self.node_data.inputs, state)
 
         # 2.使用jinja2格式模板信息
-        template = Template(self.node_data.prompt)
+        template = self._env.from_string(self.node_data.prompt)
         prompt_value = template.render(**inputs_dict)
 
         # 3.通过以来管理器获取language_model_service并加载模型
