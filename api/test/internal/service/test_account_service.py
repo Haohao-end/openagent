@@ -892,7 +892,8 @@ class TestAccountService:
         assert result["access_token"] == "jwt-token"
         assert result["expire_at"] == 123
         assert update_calls == [account]
-        assert len(redis_stub.delete_calls) == 0
+        assert service._login_email_fail_key("demo@example.com") in redis_stub.delete_calls
+        assert service._login_ip_fail_key("10.0.0.5") in redis_stub.delete_calls
 
     def test_password_login_should_return_login_challenge_when_ip_changes(self, monkeypatch):
         redis_stub = _RedisStub()
@@ -934,7 +935,8 @@ class TestAccountService:
         assert result["masked_email"].startswith("de")
         assert email_calls == ["demo@example.com"]
         assert service._login_challenge_key(result["challenge_id"]) in redis_stub.values
-        assert len(redis_stub.delete_calls) == 0
+        assert service._login_email_fail_key("demo@example.com") in redis_stub.delete_calls
+        assert service._login_ip_fail_key("10.0.0.8") in redis_stub.delete_calls
 
     def test_resend_login_challenge_should_reuse_pending_challenge(self, monkeypatch):
         redis_stub = _RedisStub()
@@ -1054,6 +1056,56 @@ class TestAccountService:
                 service.password_login(email, "pwd")
 
         assert "账号不存在或者密码错误" in str(exc_info.value)
+        assert len(redis_stub.setex_calls) == 0
+
+    def test_password_login_should_reject_when_login_locked(self, monkeypatch):
+        service = self._build_service()
+        email = "demo@example.com"
+        ip = "10.0.0.11"
+        redis_stub = _RedisStub(exists_keys={service._login_email_lock_key(email)})
+        monkeypatch.setattr("internal.service.account_service.redis_client", redis_stub)
+        monkeypatch.setattr(
+            service,
+            "get_account_by_email",
+            lambda _email: (_ for _ in ()).throw(AssertionError("should not query account when locked")),
+        )
+
+        app = Flask(__name__)
+        with app.test_request_context("/", environ_base={"REMOTE_ADDR": ip}):
+            with pytest.raises(FailException) as exc_info:
+                service.password_login(email, "pwd")
+
+        assert "登录失败次数过多" in str(exc_info.value)
+        assert exc_info.value.data["reason_code"] == service.LOGIN_LOCKED_REASON_CODE
+
+    def test_password_login_should_record_failure_when_password_wrong(self, monkeypatch):
+        service = self._build_service()
+        email = "demo@example.com"
+        ip = "10.0.0.12"
+        redis_stub = _RedisStub()
+        monkeypatch.setattr("internal.service.account_service.redis_client", redis_stub)
+        monkeypatch.setattr(
+            service,
+            "get_account_by_email",
+            lambda _email: SimpleNamespace(
+                id=uuid4(),
+                password="hashed",
+                password_salt="salt",
+                is_password_set=True,
+            ),
+        )
+        monkeypatch.setattr(
+            "internal.service.account_service.compare_password",
+            lambda *_args, **_kwargs: False,
+        )
+
+        app = Flask(__name__)
+        with app.test_request_context("/", environ_base={"REMOTE_ADDR": ip}):
+            with pytest.raises(FailException):
+                service.password_login(email, "wrong")
+
+        assert redis_stub.incr_values[service._login_email_fail_key(email)] == 1
+        assert redis_stub.incr_values[service._login_ip_fail_key(ip)] == 1
         assert len(redis_stub.setex_calls) == 0
 
     def test_is_login_locked_should_fallback_to_false_when_redis_unavailable(self, monkeypatch):
