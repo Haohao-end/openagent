@@ -123,7 +123,7 @@ OpenAgent 不是單一的聊天 Demo，而是一套面向團隊與產品化場�
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。該服務已停止維護（官方網站連結已失效，此處僅保留歷史記錄）。
+- Bloome 是一套 AI Agent 即時通訊平台，您可以在平台上與 AI Agent 互動並建立協作社群。
 
 <p align="right">(<a href="#readme-top">回到頂部</a>)</p>
 
