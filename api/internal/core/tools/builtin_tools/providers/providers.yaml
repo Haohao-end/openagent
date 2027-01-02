@@ -68,6 +68,13 @@
   background: "#F3F4F6"
   category: search
   created_at: 1798344000
+- name: fetchgrid
+  label: FetchGrid
+  description: Instagram 达人公开邮箱、Reels 收藏数（save_count）、账号真实国家核验、Meta 广告库与 LinkedIn 公开数据 API（失败调用零计费）
+  icon: icon.svg
+  background: "#0F172A"
+  category: search
+  created_at: 1798888800
 - name: stability
   label: Stability AI
   description: Stable Diffusion图像生成工具
