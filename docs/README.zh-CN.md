@@ -13,6 +13,7 @@
 - [深度思考沙箱](sandbox.zh-CN.md)：通过 `SANDBOX_PROVIDER` 选择沙箱后端（百度 CFC 或 boxd）及相关配置。
 - [使用 Agent Nexus 发现服务（可选）](agent-nexus.zh-CN.md)：利用现有 MCP provider 支持，三步完成可选的服务发现设置，免费可用且无需新增依赖。
 - [EveryInfra 内置工具与可选 MCP 配置指南](everyinfra.zh-CN.md)：使用 `EVERYINFRA_API_KEY` 接入 176 平台 / 1,826 公开数据能力（截至 2026-12-28）与 17 项 AI 搜索工具，零新增依赖。
+- [FetchGrid 内置 Instagram 与广告情报工具配置（可选）](fetchgrid.zh-CN.md) — 通过 `FETCHGRID_API_KEY` 按需接入公开 Instagram 达人邮箱、Reels 收藏数、账号国家核验、LinkedIn 与 Meta 广告库，零新增依赖。
 
 ## 文档维护约定
 

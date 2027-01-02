@@ -1,0 +1,20 @@
+name: fetchgrid_instagram
+label: FetchGrid Instagram 数据分析
+description: 免绑 IG 账号查询公开达人主页与商务邮箱、Reels 播放与收藏数（save_count）、账号真实所属国家/地区、关键词搜 Reels 及相似达人
+params:
+  - name: action
+    label: 默认动作
+    type: select
+    default: profile
+    required: false
+    options:
+      - value: profile
+        label: 账号主页与商务邮箱 (profile)
+      - value: reels
+        label: Reels 播放量与收藏数 (reels)
+      - value: about
+        label: 账号真实所属国家核验 (about)
+      - value: search_reels
+        label: 关键词搜 Reels (search_reels)
+      - value: similar_creators
+        label: 相似达人推荐 (similar_creators)

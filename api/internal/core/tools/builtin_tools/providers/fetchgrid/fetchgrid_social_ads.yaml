@@ -1,0 +1,18 @@
+name: fetchgrid_social_ads
+label: FetchGrid Meta 广告与 LinkedIn 情报
+description: 检索 Meta 广告资料库在投创意、LinkedIn 公司/个人公开档案与 Facebook 公共主页信息
+params:
+  - name: source
+    label: 默认数据源
+    type: select
+    default: meta_ads_search
+    required: false
+    options:
+      - value: meta_ads_search
+        label: Meta 广告库关键词检索 (meta_ads_search)
+      - value: linkedin_company
+        label: LinkedIn 公司主页 (linkedin_company)
+      - value: linkedin_profile
+        label: LinkedIn 个人档案 (linkedin_profile)
+      - value: facebook_page
+        label: Facebook 公共主页 (facebook_page)
